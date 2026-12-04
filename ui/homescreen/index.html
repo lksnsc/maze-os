@@ -34,7 +34,17 @@ svg{display:block}
 @media(min-width:521px){.phone{width:min(100vw,430px);height:min(100dvh,932px)}}
 @media(max-width:520px){.phone{border-radius:0!important}}
 @media(min-width:500px){body{display:flex;align-items:center;justify-content:center}.phone{border-radius:48px;box-shadow:0 0 0 10px #222,0 0 0 12px #444,0 40px 80px rgba(0,0,0,.6)}}
-.statusbar{position:absolute;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top, 0px)) 22px 4px;font-size:13px;font-weight:600;pointer-events:none}
+.statusbar{position:absolute;top:0;left:0;right:0;z-index:15;display:flex;justify-content:flex-start;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top, 0px)) 22px 4px;font-size:13px;font-weight:600;pointer-events:none}
+.statusbar .sb-cluster{display:flex;align-items:center;gap:10px}
+.statusbar .sb-power{margin-left:auto}
+.sb-mini{background:none;border:0;color:inherit;display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px;pointer-events:auto;font:inherit}
+.sb-popover{position:absolute;top:calc(52px + env(safe-area-inset-top, 0px));right:12px;z-index:48;width:min(300px,calc(100% - 24px));background:var(--bg);border-radius:16px;padding:14px 16px;display:none}
+.sb-popover.show{display:block}
+.sb-popover h4{margin:0 0 6px;font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px}
+.sb-popover h4 button{margin-left:auto;background:none;border:0;cursor:pointer;color:var(--ink2);font-size:16px;padding:2px 6px}
+.sb-popover .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
+.sb-popover .row span:first-child{color:var(--ink2)}
+.sb-popover .row b{font-weight:600;text-align:right}
 .statusbar .icons{display:flex;gap:6px;align-items:center}
 .pages{flex:1;position:relative;overflow:hidden}
 .page{position:absolute;inset:0;padding:calc(42px + env(safe-area-inset-top, 0px)) 20px 8px;overflow-y:auto;transition:transform .35s cubic-bezier(.32,.72,.35,1),opacity .35s}
@@ -45,6 +55,33 @@ svg{display:block}
 .widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .widget{background:transparent;border:0;border-radius:0;padding:14px 4px;box-shadow:none;min-height:96px}
 .widget.wide{grid-column:1/-1}
+.widget{position:relative}
+.widget-slot{border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink2);cursor:pointer;min-height:96px}
+.widget-slot.wide{grid-column:1/-1}
+.widget-slot .plus{font-size:22px;font-weight:300}
+.widget-slot span{font-size:12px;font-weight:600}
+.w-minus{display:none;position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0;z-index:2}
+#phone.editing .w-minus{display:flex}
+.app{position:relative}
+.app .badge{position:absolute;top:2px;right:calc(50% - 36px);background:var(--ink);color:var(--bg);font-size:10.5px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.app .badge.dot{min-width:9px;width:9px;height:9px;padding:0;font-size:0;border-radius:50%}
+.apps-icon-btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;background:var(--surface2);color:var(--ink2);padding:0;margin-left:8px;vertical-align:middle}
+.dots{display:flex;align-items:center;justify-content:center}
+.folder-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin-top:14px}
+.folder-apps>div{position:relative}
+.folder-apps .fminus{position:absolute;top:-6px;right:calc(50% - 36px);width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
+.lock-layout .w-minus{display:none!important}
+@media (orientation:landscape){.phone.lock-portrait{width:min(430px,100vw);margin-left:auto;margin-right:auto}}
+.lp-sheet{position:absolute;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:22px 22px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.32,.72,.35,1);max-height:82%;overflow-y:auto}
+.lp-sheet.open{transform:none}
+.lp-sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--surface2);margin:0 auto 12px}
+.lp-sheet h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif}
+.lp-sheet .sub{font-size:12px;color:var(--ink2);margin:0 0 10px}
+.lp-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer}
+.lp-row .lp-ic{width:40px;height:40px;border-radius:12px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;font-size:18px;font-weight:600}
+.lp-row b{font-size:14.5px;display:block}
+.lp-row span{font-size:12px;color:var(--ink2)}
+.lp-row .chev{margin-left:auto;color:var(--ink2);font-size:18px}
 .widget h4{margin:0 0 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
 .widget .big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700}
 .widget .sub{font-size:12px;color:var(--ink2);margin-top:2px}
@@ -292,10 +329,47 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .lock-status .icons{display:flex;gap:6px;align-items:center}
 .lock-clock{position:relative;z-index:2;padding:18px 22px 0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .lock-clock .t{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1}
-.lock-clock .d{font-size:14px;margin-top:6px;opacity:.92}
-.lock-notifs{display:flex;gap:5px;flex:none}
-.lock-notifs .ln{display:flex;color:var(--ink2);opacity:.7}
-.lock-foot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.lock-clock .d{font-size:14px;margin:0 0 2px;opacity:.92}
+.lock-ncards{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;margin:16px 14px 0}
+.lock-ncard{display:flex;gap:10px;align-items:flex-start;background:rgba(252,250,245,.88);color:#27241E;border-radius:18px;padding:10px 12px;cursor:pointer;touch-action:pan-y;user-select:none;will-change:transform,opacity}
+.lock-ncard .lnc-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.lock-ncard .lnc-ic svg{width:19px;height:19px}
+.lock-ncard .lnc-body{flex:1;min-width:0}
+.lock-ncard .lnc-top{display:flex;align-items:baseline;gap:8px}
+.lock-ncard .lnc-top b{font-size:13px;font-weight:600}
+.lock-ncard .lnc-time{margin-left:auto;font-size:11px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.lock-ncard .lnc-title{font-size:13px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lock-ncard .lnc-text{font-size:12.5px;line-height:1.45;color:var(--ink2);margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lock-ncard.dismissing{transition:transform .25s ease,opacity .25s ease}
+.lock-bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;margin:0 14px calc(12px + env(safe-area-inset-bottom, 0px))}
+.lock-shortcut{width:52px;height:52px;border-radius:50%;border:0;background:rgba(252,250,245,.85);color:#27241E;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.lock-shortcut:active{transform:scale(.9)}
+.lock-bottom .lock-hint{flex:1;margin:0 8px;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.face-ind.unavail{opacity:.35}
+.face-ind.unavail .face-ring{display:none}
+.lockscreen.cam-open{opacity:0;pointer-events:none}
+.fp-mini{align-self:center;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface2);color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;margin-top:14px}
+.fp-mini:active{transform:scale(.9)}
+.fp-mini.holding{background:var(--accent);color:var(--on-accent)}
+.lock-alt{align-self:center;border:0;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);padding:10px 16px;margin-top:4px}
+.enroll-steps{display:flex;gap:6px;margin:8px 0}
+.enroll-steps i{flex:1;height:4px;border-radius:2px;background:var(--surface2)}
+.enroll-steps i.done{background:var(--green)}
+.set-back{border:0;background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 0 10px}
+.bio-prompt{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.bio-prompt.show{display:flex}
+.bio-prompt-card{background:var(--bg);border-radius:22px;padding:22px 18px;text-align:center;max-width:300px;width:88%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.bio-prompt-card h3{margin:0;font-family:"Space Grotesk",sans-serif}
+.bio-prompt-card p{font-size:13px;color:var(--ink2);margin:0}
+.pw-flow{position:absolute;inset:0;z-index:71;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5)}
+.pw-flow.show{display:flex}
+.pw-flow-card{background:var(--bg);border-radius:22px;padding:22px 18px;text-align:center;max-width:320px;width:88%;display:flex;flex-direction:column;gap:10px}
+.pw-flow-card h3{margin:0;font-family:"Space Grotesk",sans-serif}
+.pw-flow-card p{font-size:13px;color:var(--ink2);margin:0}
+.pw-flow-card .pw-steps{display:flex;gap:6px}
+.pw-flow-card .pw-steps i{flex:1;height:4px;border-radius:2px;background:var(--surface2)}
+.pw-flow-card .pw-steps i.done{background:var(--green)}
+.pw-flow-card .btn-primary[disabled]{opacity:.45}
 .face-ind{position:relative;z-index:2;width:34px;height:34px;margin:calc(8px + env(safe-area-inset-top,0px)) auto 0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);cursor:pointer}
 .face-ind .face-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:facepulse 1.8s ease-out infinite}
 .face-ind.ok{color:#4ADE80}
@@ -309,30 +383,11 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 @keyframes checkpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes tickdraw{to{stroke-dashoffset:0}}
 .face-check span{font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.fp{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px;color:var(--ink2);font-size:12px;text-align:center}
-.fp-btn{position:relative;width:56px;height:56px;border-radius:50%;background:var(--surface2);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .9s,color .9s}
-.fp-btn.holding{background:var(--accent);color:var(--on-accent)}
-.lock-foot .lock-hint{margin-top:0;text-align:right;flex:1}
-.lock-card{position:relative;z-index:2;margin:auto 12px 12px;background:radial-gradient(circle 30px at calc(100% - 40px) 0px,transparent 29px,var(--surface) 30px);border-radius:28px;padding:18px 20px 16px;color:var(--ink)}
-.lock-day{display:flex;align-items:baseline;gap:6px}
-.lock-day-letter{border:2px solid var(--ink);padding:1px 8px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;line-height:1.1}
-.lock-day-rest{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;letter-spacing:.02em}
-.lock-more{margin-left:auto;letter-spacing:.35em;font-size:12px;color:var(--ink2)}
-.lock-plus{position:absolute;top:-8px;right:23px;width:34px;height:34px;border-radius:50%;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer;flex:none}
-.lock-body{display:flex;gap:14px;margin-top:12px}
-.lock-msg{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--ink2)}
-.lock-stats{flex:none;text-align:right;font-size:11px;letter-spacing:.06em;font-weight:600;line-height:1.9}
-.lock-extra{font-size:12px;color:var(--ink2);margin-top:10px}
-.lock-quick{display:flex;gap:10px;margin-top:14px}
-.lock-quick .lq{width:44px;height:44px;border-radius:14px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .lock-hint{text-align:center;font-size:11px;color:var(--ink2);margin-top:12px}
 .pinpad{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top, 0px)) 22px calc(16px + env(safe-area-inset-bottom, 0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
 .pinpad.open{transform:none}
 .pinpad h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif}
 .pinpad .sub{font-size:12px;color:var(--ink2);margin-bottom:14px}
-.pin-methods{display:flex;gap:8px;margin-bottom:16px}
-.pin-methods button{flex:1;padding:9px 4px;border-radius:99px;background:var(--surface2);font-weight:600;font-size:12px;cursor:pointer}
-.pin-methods button.on{background:var(--accent);color:var(--on-accent)}
 .pin-dots{display:flex;gap:12px;justify-content:center;margin:18px 0}
 .pin-dots i{width:12px;height:12px;border-radius:50%;background:var(--surface2)}
 .pin-dots i.on{background:var(--ink)}
@@ -441,24 +496,22 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 </svg>
 
 <div class="phone" id="phone" data-theme="light">
-  <div class="statusbar"><span style="display:flex;align-items:center;gap:6px"><span class="live-dot" title="Maze OS vivo"></span><span id="sb-time">09:41</span></span><span class="icons">
-    <svg class="ic16" title="Sinal"><use href="#i-signal"/></svg>
-    <span style="font-size:11px;font-weight:700">5G</span>
-    <svg class="ic16" title="Wi-Fi"><use href="#i-wifi"/></svg>
+  <div class="statusbar"><span class="sb-cluster"><span style="display:flex;align-items:center;gap:6px"><span class="live-dot" title="Maze OS vivo"></span><span id="sb-time">09:41</span></span><span class="icons">
+    <button class="sb-mini" id="sb-net-btn" aria-label="Detalhes da rede"><svg class="ic16" title="Sinal"><use href="#i-signal"/></svg><span style="font-size:11px;font-weight:700">5G</span><svg class="ic16" title="Wi-Fi"><use href="#i-wifi"/></svg></button>
     <svg class="ic16" id="sb-bt" title="Bluetooth" style="display:none"><use href="#i-bt"/></svg>
-    <svg class="ic20" viewBox="0 0 28 14" title="Bateria" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="22" height="10" rx="3"/><rect id="sb-batt-fill" x="3" y="4" width="18" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M25 5v4" stroke-linecap="round"/></svg>
-    <span id="sb-batt">100%</span><button class="sb-power" id="sb-power" aria-label="Botão de energia" title="Botão de energia"><svg class="ic16"><use href="#i-power"/></svg></button>
-  </span></div>
+    <button class="sb-mini" id="sb-batt-btn" aria-label="Detalhes da bateria"><svg class="ic20" viewBox="0 0 28 14" title="Bateria" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="22" height="10" rx="3"/><rect id="sb-batt-fill" x="3" y="4" width="18" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M25 5v4" stroke-linecap="round"/></svg><span id="sb-batt">100%</span></button>
+  </span></span><button class="sb-power" id="sb-power" aria-label="Botão de energia" title="Botão de energia"><svg class="ic16"><use href="#i-power"/></svg></button></div>
+  <div class="sb-popover" id="sb-popover" role="dialog" aria-label="Detalhes do sistema"></div>
 
   <div class="pages" id="pages">
     <div class="page" id="page0">
       <div class="clock-big" id="clock">09:41</div>
       <div class="date-line" id="dateline">sexta-feira, 4 de dezembro</div>
       <div class="widgets">
-        <div class="widget wide"><div class="row"><div><div class="big" id="w-clock">09:41</div><div class="sub" id="w-date">Taubaté · 24°C, nublado</div></div><button class="mini-btn icon-btn" id="btn-theme" aria-label="Alternar tema"><svg class="ic16"><use href="#i-moon"/></svg></button></div></div>
-        <div class="widget"><div class="big" id="w-batt">100%</div><div class="battery-bar"><div class="battery-fill" id="w-batt-fill" style="width:100%"></div></div><div class="sub" id="w-batt-sub">Carregando</div></div>
-        <div class="widget"><div class="big" style="font-size:16px">Westside 90s</div><div class="sub">Maze Player · faixa 3 de 12</div><div class="progress"><i id="music-prog"></i></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="btn-play">Pausar</button><button class="mini-btn" id="btn-next">Próxima</button></div></div>
-        <div class="widget wide"><div class="big" style="font-size:18px">Revisão do Maze OS — 15:00</div><div class="sub">Hoje · sem notificações de nuvem, só local</div></div>
+        <div class="widget wide" data-widget="clock"><button class="w-minus" data-remove="clock" aria-label="Remover widget Relógio">−</button><div class="row"><div><div class="big" id="w-clock">09:41</div><div class="sub" id="w-date">Taubaté · 24°C, nublado</div></div><button class="mini-btn icon-btn" id="btn-theme" aria-label="Alternar tema"><svg class="ic16"><use href="#i-moon"/></svg></button></div></div>
+        <div class="widget" data-widget="batt"><button class="w-minus" data-remove="batt" aria-label="Remover widget Bateria">−</button><div class="big" id="w-batt">100%</div><div class="battery-bar"><div class="battery-fill" id="w-batt-fill" style="width:100%"></div></div><div class="sub" id="w-batt-sub">Carregando</div></div>
+        <div class="widget" data-widget="music"><button class="w-minus" data-remove="music" aria-label="Remover widget Música">−</button><div class="big" style="font-size:16px">Westside 90s</div><div class="sub">Maze Player · faixa 3 de 12</div><div class="progress"><i id="music-prog"></i></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="btn-play">Pausar</button><button class="mini-btn" id="btn-next">Próxima</button></div></div>
+        <div class="widget wide" data-widget="cal"><button class="w-minus" data-remove="cal" aria-label="Remover widget Agenda">−</button><div class="big" style="font-size:18px">Revisão do Maze OS — 15:00</div><div class="sub">Hoje · sem notificações de nuvem, só local</div></div>
       </div>
       <div class="grid" id="grid0"></div>
     </div>
@@ -468,10 +521,40 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="grid" id="grid1"></div>
       <div class="card" style="margin-top:20px"><h3>Widgets dinâmicos</h3><p>Relógio, bateria, música e agenda atualizam sozinhos. Toque longo num widget para configurar. Nenhum widget envia dados para fora do aparelho.</p></div>
     </div>
+    <div class="page hidden-right" id="page2" hidden>
+      <div class="clock-big" style="font-size:28px">Mídia Maze</div>
+      <div class="date-line">Notícias, música e vídeos — sem conta, sem rastreamento</div>
+      <div class="widgets"><div class="widget wide"><div class="big" style="font-size:18px">Hoje no Maze</div><div class="sub">Kernel 6.12 LTS no emulador · Maze Player com equalizador</div></div></div>
+      <div class="grid" id="gridMedia"></div>
+    </div>
   </div>
 
-  <div class="dots"><i class="on" id="dot0"></i><i id="dot1"></i></div>
+  <div class="dots"><i class="on" id="dot0"></i><i id="dot1"></i><i id="dot2" hidden></i><button class="apps-icon-btn" id="appsIconBtn" hidden aria-label="Biblioteca de apps"><svg width="14" height="14" viewBox="0 0 16 16"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></g></svg></button></div>
   <div class="dock" id="dock"></div>
+  <div class="lp-sheet" id="launcher-panel" role="dialog" aria-label="Opções da tela inicial">
+    <div class="grab"></div>
+    <h3>Tela inicial</h3>
+    <p class="sub">Launcher Maze — toque num canto vazio para abrir este painel.</p>
+    <div class="lp-row" id="lp-widgets"><span class="lp-ic">+</span><div><b>Adicionar widget</b><span>relógio, bateria, música, agenda</span></div><span class="chev">›</span></div>
+    <div class="lp-row" id="lp-folder"><span class="lp-ic"><svg class="ic24"><use href="#i-files"/></svg></span><div><b>Criar pasta</b><span>agrupar apps numa pasta da tela inicial</span></div><span class="chev">›</span></div>
+    <div class="lp-row" id="lp-grid"><span class="lp-ic"><svg class="ic24"><use href="#i-menu"/></svg></span><div><b>Grade da tela inicial</b><span id="lp-grid-val">4 × 5</span></div><span class="chev">›</span></div>
+    <div class="lp-row" id="lp-settings"><span class="lp-ic"><svg class="ic24"><use href="#i-gear"/></svg></span><div><b>Ajustes do launcher</b><span>grade, selos, pastas, aparência e gestos</span></div><span class="chev">›</span></div>
+    <div id="lp-folder-create" hidden style="margin-top:10px">
+      <input class="secure" id="lp-folder-name" placeholder="Nome da pasta" maxlength="24" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink)" />
+      <button class="btn-primary" id="lp-folder-create-btn" style="width:100%;margin-top:8px">Criar pasta</button>
+    </div>
+  </div>
+  <div class="lp-sheet" id="folder-sheet" role="dialog" aria-label="Pasta">
+    <div class="grab"></div>
+    <h3 id="folder-sheet-title">Pasta</h3>
+    <p class="sub" id="folder-sheet-sub"></p>
+    <div class="folder-apps" id="folder-apps"></div>
+    <div id="folder-picker" hidden style="margin-top:12px"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="mini-btn" id="folder-add-btn" style="flex:1">Adicionar apps</button>
+      <button class="mini-btn" id="folder-delete-btn" style="flex:1">Excluir pasta</button>
+    </div>
+  </div>
   <div class="indicator" id="indicator"><svg class="ic16" style="width:22px;height:22px;opacity:.85"><use href="#i-maze"/></svg></div>
 
   <div class="hint" id="hint"><b>Maze OS</b> · ↑ Recentes · ← Voltar · ↓ Gaveta <button class="mini-btn" id="hint-ok">Entendi</button></div>
@@ -485,25 +568,22 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     <div class="lock-scrim"></div>
     <div class="lock-status"><svg class="ic16" style="width:20px;height:20px"><use href="#i-maze"/></svg><span class="icons"><svg class="ic16"><use href="#i-wifi"/></svg><span id="lock-batt-top">100%</span></span></div>
     <div class="face-ind" id="face-ind" title="Reconhecimento facial — sempre ativo"><svg class="ic18"><use href="#i-face"/></svg><span class="face-ring"></span></div>
-    <div class="lock-clock"><div class="t" id="lock-time">09:41</div><div class="d" id="lock-date">segunda-feira, 4 de dezembro</div></div>
-    <div class="lock-card">
-      <div class="lock-day"><span class="lock-day-letter" id="lock-day-letter">S</span><span class="lock-day-rest" id="lock-day-rest">EGUNDA</span><span class="lock-more">mais</span><button class="lock-plus" id="lock-plus" aria-label="Mais">+</button></div>
-      <div class="lock-body">
-        <div class="lock-msg" id="lock-msg">Olá, Lucas. Hoje é 4 de dezembro de 2026. Próximo compromisso: Revisão do Maze OS, às 15:00.</div>
-        <div class="lock-stats"><span>CHAMADAS PERDIDAS: <b id="lock-missed">0</b></span><br><span>MENSAGENS NÃO LIDAS: <b id="lock-unread">0</b></span><br><span id="lock-batt-row">BATERIA: <b id="lock-batt">100%</b></span></div>
-      </div>
-      <div class="lock-extra" id="lock-extra" hidden>Alarme 07:00 · 24°C nublado · Armazenamento 62% livre · Nenhum app acessou câmera ou microfone hoje.</div>
-      <div class="lock-quick" id="lock-quick"></div>
-      <div class="lock-foot"><div class="lock-notifs" id="lock-notifs"></div><div class="lock-hint" id="lock-hint">Deslize para cima para desbloquear</div></div>
+    <div class="lock-clock"><div class="d" id="lock-date">segunda-feira, 4 de dezembro</div><div class="t" id="lock-time">09:41</div></div>
+    <div class="lock-ncards" id="lock-ncards" aria-label="Notificações"></div>
+    <div style="flex:1"></div>
+    <div class="lock-bottom">
+      <button class="lock-shortcut" id="lock-phone-btn" aria-label="Telefone"><svg class="ic24"><use href="#i-phone"/></svg></button>
+      <div class="lock-hint" id="lock-hint">Deslize para cima para desbloquear</div>
+      <button class="lock-shortcut" id="lock-cam-btn" aria-label="Câmera"><svg class="ic24"><use href="#i-camera"/></svg></button>
     </div>
     <div class="face-check" id="face-check" hidden><svg viewBox="0 0 72 72"><circle class="fc-ring" cx="36" cy="36" r="30"/><path class="fc-tick" d="M23 37l9 9 17-18"/></svg><span>Rosto reconhecido</span></div>
     <div class="pinpad secure" id="pinpad">
       <h3 id="pin-title">Digite o PIN</h3>
       <div class="sub" id="pin-sub">Desbloqueio automático ao completar · 3 erros bloqueiam por 15 s</div>
       <span class="secure-tag"><svg class="ic16"><use href="#i-lock"/></svg> Criptografado · só neste aparelho</span>
-      <div class="pin-methods"><button data-method="pin" class="on" onclick="setPinMethod('pin')">PIN</button><button data-method="pass" onclick="setPinMethod('pass')">Senha</button></div>
       <div id="pin-panel"></div>
-      <div class="fp"><button class="fp-btn" id="fp-btn" aria-label="Impressão digital"><svg class="ic28"><use href="#i-finger"/></svg></button><span id="fp-label">Toque e segure para desbloquear com a digital</span></div>
+      <button class="fp-mini" id="fp-mini" aria-label="Desbloquear com impressão digital" hidden><svg class="ic28"><use href="#i-finger"/></svg></button>
+      <button class="lock-alt" id="pin-alt" hidden>Outro método</button>
       <button class="mini-btn" style="margin-top:14px;align-self:center" onclick="closePinpad()">Cancelar</button>
     </div>
   </div>
@@ -627,7 +707,15 @@ function renderGuides(){const zl=$('#zone-left'),zb=$('#zone-bottom');const on=s
 function setSafeMargins(p){safePreset=p;safeMargins={...SAFE_PRESETS[p]};document.querySelectorAll('[data-margin]').forEach(x=>x.classList.toggle('on',x.dataset.margin===p));renderGuides();toast(p==='off'?'Margens seguras desligadas':'Margens seguras: '+p.toUpperCase()+' ('+safeMargins.left+'px esquerda · '+safeMargins.bottom+'px base)')}
 function toggleGuides(btn){showGuides=!showGuides;btn.textContent='Mostrar zonas: '+(showGuides?'ligado':'desligado');renderGuides()}
 /* ---- Tela de bloqueio ---- */
-let locked=true, lockMethod='pin', storedPin='1234', storedPass='maze', pinEntry='', pinAttempts=0, lockBlockedUntil=0, lockWall='praca', faceTimer=0, fingerTimer=0, faceUnlocked=false, faceScanTimer=0;
+let locked=true, lockMethod='pin', storedPin='1234', storedPass='maze', pinEntry='', pinAttempts=0, lockBlockedUntil=0, lockWall='praca', faceTimer=0, fingerTimer=0, faceUnlocked=false, faceScanTimer=0, faceSavedFilter=null, powerSavedFilter=null, pinReady=false;
+let lockPrefs={showPrivate:false,showNotifs:true,lockTimeout:30,autoUnlockPin:true,powerLock:'immediate',faceAutoUnlock:false,faceBright:false,storeFinger:false,clock:{font:'grotesk',size:'grande',color:'claro',weight:700}};
+let masterPass=null;
+let battLevel=100, battCharging=true;
+let protoVersion=22, protoLatestVersion=22; window.__mazeSetLatestVersion=v=>{protoLatestVersion=v;};
+let lockMethods={swipe:false,pin:true,pass:false};
+let lockFingers=['Digital 1'], lockFaces=['Rosto 1'];
+let firstUnlock=true, savedLockMethod='pin', afterUnlockApp=null, lockCam=false, lockIdleLast=Date.now();
+const NOTIF_APP_NAMES={messages:'Mensagens',calendar:'Agenda',store:'Loja Maze',settings:'Privacidade',music:'Maze Player',phone:'Telefone',mail:'E-mail'};
 const LOCK_WALLS={
 praca:`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg-praca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C6A8"/><stop offset=".55" stop-color="#B39B78"/><stop offset="1" stop-color="#7D6B52"/></linearGradient><radialGradient id="lg-sun" cx=".7" cy=".18" r=".7"><stop offset="0" stop-color="#FFF6E0" stop-opacity=".8"/><stop offset="1" stop-color="#FFF6E0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="800" fill="url(#lg-praca)"/><rect width="400" height="800" fill="url(#lg-sun)"/><g stroke="#6B5B43" stroke-opacity=".35" stroke-width="2"><path d="M200 180L120 800M200 180L280 800M200 180L40 800M200 180L360 800M200 180L200 800"/></g><g stroke="#6B5B43" stroke-opacity=".3" stroke-width="2"><path d="M0 300h400M0 380h400M0 470h400M0 570h400M0 680h400"/></g><ellipse cx="205" cy="520" rx="34" ry="7" fill="#4A3E2C" fill-opacity=".45"/><g fill="#3A2F22"><circle cx="205" cy="420" r="13"/><path d="M192 436q13-8 26 0l4 44q-17 6-34 0z"/><path d="M196 480l-3 42M214 480l3 42"/></g></svg>`,
 mar:`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="lg-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8C9C9"/><stop offset=".5" stop-color="#7E97A0"/><stop offset="1" stop-color="#3E5A66"/></linearGradient></defs><rect width="400" height="800" fill="url(#lg-mar)"/><circle cx="290" cy="180" r="46" fill="#F2EDE3" fill-opacity=".9"/><g stroke="#F2EDE3" stroke-opacity=".35" stroke-width="2"><path d="M0 430h400M0 470h400M0 520h400M0 580h400M0 650h400M0 730h400"/></g><path d="M0 430h400" stroke="#F2EDE3" stroke-opacity=".6" stroke-width="2"/></svg>`,
@@ -636,50 +724,117 @@ function shadeHex(hex,f){const n=parseInt(hex.slice(1),16);const r=Math.round(((
 function renderLockWall(){const w=$('#lock-wall');if(lockWall==='custom'){w.innerHTML='';w.style.background='';return}w.innerHTML=LOCK_WALLS[lockWall]}
 function setLockWall(name){lockWall=name;renderLockWall();document.querySelectorAll('[data-wall]').forEach(x=>x.classList.toggle('on',x.dataset.wall===name));toast('Papel de parede da tela de bloqueio: '+name)}
 function setCustomWall(){const c=$('#wall-color').value;lockWall='custom';const w=$('#lock-wall');w.innerHTML='';w.style.background=`linear-gradient(165deg, ${c}, ${shadeHex(c,.55)})`;document.querySelectorAll('[data-wall]').forEach(x=>x.classList.remove('on'));toast('Papel de parede customizado aplicado')}
-function setLockMethod(m){lockMethod=m;document.querySelectorAll('[data-lockmethod]').forEach(x=>x.classList.toggle('on',x.dataset.lockmethod===m));setPinMethod(m);toast('Método principal: '+({pin:'PIN',pass:'Senha'})[m]+' · Rosto e Digital sempre ativos')}
-function changePin(){const v=$('#new-pin').value.trim();if(!/^\d{4}$/.test(v)){toast('O PIN precisa de 4 dígitos');return}storedPin=v;$('#new-pin').value='';toast('PIN alterado')}
+function setLockMethod(m){if(firstUnlock)m='pass';lockMethod=m;document.querySelectorAll('[data-lockmethod]').forEach(x=>x.classList.toggle('on',x.dataset.lockmethod===m));setPinMethod(m);toast('Método principal: '+({pin:'PIN',pass:'Senha'})[m])}
+function changePin(){openPasswordFlow('pin',{current:storedPin},(ok,v)=>{if(ok){storedPin=v;toast('PIN alterado')}})}
 function lockPhone(){locked=true;pinEntry='';$('#pinpad').classList.remove('open');$('#lockscreen').classList.remove('off');renderLock();startFaceScan()}
 function startFaceScan(){
   clearTimeout(faceScanTimer);clearTimeout(faceTimer);
-  faceUnlocked=false;
-  const ind=$('#face-ind');if(ind)ind.classList.remove('ok');
+  faceUnlocked=false;faceBrightOff();
+  const ind=$('#face-ind');if(ind){ind.classList.remove('ok');ind.classList.toggle('unavail',firstUnlock)}
   const h=$('#lock-hint');if(h)h.textContent='Deslize para cima para desbloquear';
+  if(!locked||firstUnlock||!lockFaces.length)return;
+  faceBrightOn();
   faceScanTimer=setTimeout(showFaceCheck,1400+Math.random()*1400);
 }
 function showFaceCheck(){
-  if(!locked)return;
+  if(!locked||firstUnlock)return;
   if($('#pinpad').classList.contains('open'))return;
-  faceUnlocked=true;
+  faceUnlocked=true;faceBrightOff();
   const ind=$('#face-ind');if(ind)ind.classList.add('ok');
   const c=$('#face-check');if(c){c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>{c.hidden=true;},1900);}
   const h=$('#lock-hint');if(h)h.textContent='Rosto reconhecido · arraste para cima para entrar';
+  if(lockPrefs.faceAutoUnlock)setTimeout(unlock,600);
 }
 
-function unlock(){if(window.hideKbd)hideKbd();locked=false;pinAttempts=0;faceUnlocked=false;clearTimeout(faceScanTimer);const fc=$('#face-check');if(fc)fc.hidden=true;const fi=$('#face-ind');if(fi)fi.classList.remove('ok');$('#pinpad').classList.remove('open');$('#lockscreen').classList.add('off')}
-function renderLock(){const un=NOTIFS.filter(n=>!n.read);$('#lock-notifs').innerHTML=un.slice(0,4).map(n=>`<span class="ln"><svg class="ic8"><use href="#${n.icon}"/></svg></span>`).join('');$('#lock-unread').textContent=un.length;$('#lock-quick').innerHTML=['phone','messages','camera'].map(id=>{const a=APPS.find(x=>x.id===id);return `<button class="lq" onclick="openPinpad()"><svg class="ic24"><use href="#${a.icon}"/></svg></button>`}).join('')}
+function unlock(){if(window.hideKbd)hideKbd();locked=false;pinAttempts=0;faceUnlocked=false;faceBrightOff();lockIdleLast=Date.now();clearTimeout(faceScanTimer);const fc=$('#face-check');if(fc)fc.hidden=true;const fi=$('#face-ind');if(fi)fi.classList.remove('ok');$('#pinpad').classList.remove('open');$('#lockscreen').classList.add('off');if(afterUnlockApp){const a=afterUnlockApp;afterUnlockApp=null;setTimeout(()=>{const app=APPS.find(x=>x.id===a);if(app)openApp(app)},400)}}
+function notifPrio(n){const k=n.app;if(k==='phone')return 0;if(k==='messages')return 1;if(k==='mail')return 2;return 3}
+function renderLock(){const box=$('#lock-ncards');if(!box)return;box.innerHTML='';applyLockClock();if(!lockPrefs.showNotifs)return;const un=NOTIFS.filter(n=>!n.read);const priv=lockPrefs.showPrivate;un.slice().sort((a,b)=>notifPrio(a)-notifPrio(b)).slice(0,4).forEach(n=>{const c=document.createElement('div');c.className='lock-ncard';c.innerHTML=`<span class="lnc-ic"><svg class="ic20"><use href="#${n.icon}"/></svg></span><div class="lnc-body"><div class="lnc-top"><b>${NOTIF_APP_NAMES[n.app]||n.app}</b><span class="lnc-time">${n.time}</span></div>${priv?`<div class="lnc-title">${n.title}</div><div class="lnc-text">${n.body}</div>`:''}</div>`;let sx=0,dx=0,dragging=false;c.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;dragging=false;try{c.setPointerCapture(e.pointerId)}catch(err){}});c.addEventListener('pointermove',e=>{dx=e.clientX-sx;if(Math.abs(dx)>20){dragging=true;e.stopPropagation();c.style.transform=`translateX(${dx}px)`;c.style.opacity=Math.max(.25,1-Math.abs(dx)/220)}});c.addEventListener('pointerup',e=>{e.stopPropagation();if(dragging&&Math.abs(dx)>70){c.classList.add('dismissing');c.style.transform=`translateX(${dx>0?120:-120}%)`;c.style.opacity='0';setTimeout(()=>{n.read=true;renderLock()},240)}else{c.style.transform='';c.style.opacity='';if(!dragging)openPinpad()}});box.appendChild(c)})}
+function applyLockClock(){const el=$('#lock-time');if(!el)return;const c=lockPrefs.clock;el.style.fontFamily=c.font==='inter'?'"Inter",sans-serif':c.font==='mono'?'"IBM Plex Mono",monospace':'"Space Grotesk",sans-serif';el.style.fontSize=c.size==='pequeno'?'48px':c.size==='medio'?'56px':'64px';el.style.color=c.color==='escuro'?'#111214':c.color==='cinza'?'#8A8D91':'#fff';el.style.fontWeight=String(c.weight)}
+function clearFirstUnlock(){if(!firstUnlock)return;firstUnlock=false;lockMethod=savedLockMethod||'pin';syncPinUI()}
+function enabledPinMethods(){return ['pin','pass'].filter(m=>lockMethods[m])}
+function syncPinUI(){const f=$('#fp-mini');if(f)f.hidden=!lockFingers.length||firstUnlock;const a=$('#pin-alt');if(a)a.hidden=enabledPinMethods().length<2||firstUnlock;const fi=$('#face-ind');if(fi)fi.style.display=lockFaces.length?'':'none'}
+function faceBrightOn(){if(!lockPrefs.faceBright)return;const p=$('#phone');if(!p)return;if(faceSavedFilter===null)faceSavedFilter=p.style.filter;p.style.filter='brightness(1)'}
+function faceBrightOff(){const p=$('#phone');if(!p)return;if(faceSavedFilter!==null){p.style.filter=faceSavedFilter;faceSavedFilter=null}}
+function powerTapLock(){if(lockPrefs.powerLock==='after5'){const p=$('#phone');if(p){powerSavedFilter=p.style.filter;p.style.filter='brightness(.45)'}toast('Tela escurecida — bloqueia em 5 s');let cancelled=false;const cancel=()=>{cancelled=true;clearTimeout(powerDimTimer);const ph=$('#phone');if(ph&&powerSavedFilter!==null){ph.style.filter=powerSavedFilter;powerSavedFilter=null}document.removeEventListener('pointerdown',cancel,true)};document.addEventListener('pointerdown',cancel,true);var powerDimTimer=setTimeout(()=>{document.removeEventListener('pointerdown',cancel,true);if(cancelled)return;const ph=$('#phone');if(ph&&powerSavedFilter!==null){ph.style.filter=powerSavedFilter;powerSavedFilter=null}lockPhone()},5000)}else lockPhone()}
+function openLockedCamera(){if(!locked){openApp(APPS.find(x=>x.id==='camera'));return}lockCam=true;$('#lockscreen').classList.add('cam-open');openApp(APPS.find(x=>x.id==='camera'))}
 function openPinpad(){if(Date.now()<lockBlockedUntil){toast('Bloqueado por segurança — tente em '+Math.ceil((lockBlockedUntil-Date.now())/1000)+' s');return}$('#pinpad').classList.add('open');const _fc=$('#face-check');if(_fc)_fc.hidden=true;setPinMethod(lockMethod)}
 function closePinpad(){$('#pinpad').classList.remove('open');if(locked&&faceUnlocked)showFaceCheck()}
-function setPinMethod(m){lockMethod=m;clearTimeout(faceTimer);clearInterval(fingerTimer);document.querySelectorAll('[data-method]').forEach(x=>x.classList.toggle('on',x.dataset.method===m));document.querySelectorAll('[data-lockmethod]').forEach(x=>x.classList.toggle('on',x.dataset.lockmethod===m));const titles={pin:'Digite o PIN',pass:'Digite a senha'};$('#pin-title').textContent=titles[m];const P={
-pin:`<div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div><div class="pin-keys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`,
+function setPinMethod(m){if(firstUnlock)m='pass';lockMethod=m;clearTimeout(faceTimer);clearInterval(fingerTimer);document.querySelectorAll('[data-lockmethod]').forEach(x=>x.classList.toggle('on',x.dataset.lockmethod===m));const titles={pin:'Digite o PIN',pass:'Digite a senha'};$('#pin-title').textContent=titles[m];const P={
+pin:`<div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div><div class="pin-keys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div><button class="btn-primary" style="width:100%;margin-top:12px" id="pin-confirm" hidden>Desbloquear</button>`,
 pass:`<input class="pin-pass secure" id="pin-pass" type="password" placeholder="Senha alfanumérica" autocomplete="off"><button class="btn-primary" style="width:100%;margin-top:12px" id="pin-enter">Desbloquear</button>`,
 };
-$('#pin-panel').innerHTML=P[m];wirePinPanel(m)}
+$('#pin-panel').innerHTML=P[m];wirePinPanel(m);syncPinUI()}
 function wirePinPanel(m){
-if(m==='pin'){pinEntry='';$$('#pin-panel [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫'){pinEntry=pinEntry.slice(0,-1)}else if(pinEntry.length<4){pinEntry+=k}$$('#pin-dots i').forEach((d,i)=>d.classList.toggle('on',i<pinEntry.length));if(pinEntry.length===4){if(pinEntry===storedPin){unlock()}else{pinAttempts++;const dots=$('#pin-dots');dots.classList.add('shake');setTimeout(()=>dots.classList.remove('shake'),320);pinEntry='';setTimeout(()=>$$('#pin-dots i').forEach(d=>d.classList.remove('on')),320);if(pinAttempts>=3){pinAttempts=0;lockBlockedUntil=Date.now()+15000;closePinpad();toast('3 tentativas erradas — bloqueado por 15 s')}else toast('PIN incorreto ('+pinAttempts+'/3)')}}})}
-if(m==='pass'){const inp=$('#pin-pass');inp.focus();inp.oninput=()=>{if(inp.value===storedPass)unlock()};$('#pin-enter').onclick=()=>{if(inp.value===storedPass)unlock();else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),320);toast('Senha incorreta')}}}
+if(m==='pin'){pinEntry='';pinReady=false;$$('#pin-panel [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫'){pinEntry=pinEntry.slice(0,-1)}else if(pinEntry.length<4){pinEntry+=k}$$('#pin-dots i').forEach((d,i)=>d.classList.toggle('on',i<pinEntry.length));if(pinEntry.length===4){if(pinEntry===storedPin){if(firstUnlock){pinEntry='';$$('#pin-dots i').forEach(d=>d.classList.remove('on'));toast('Use a senha alfanumérica no primeiro desbloqueio')}else if(lockPrefs.autoUnlockPin){unlock()}else{pinReady=true;const c=$('#pin-confirm');if(c)c.hidden=false;toast('PIN correto')}}else{pinAttempts++;const dots=$('#pin-dots');dots.classList.add('shake');setTimeout(()=>dots.classList.remove('shake'),320);pinEntry='';setTimeout(()=>$$('#pin-dots i').forEach(d=>d.classList.remove('on')),320);if(pinAttempts>=3){pinAttempts=0;lockBlockedUntil=Date.now()+15000;closePinpad();toast('3 tentativas erradas — bloqueado por 15 s')}else toast('PIN incorreto ('+pinAttempts+'/3)')}}});const pc=$('#pin-confirm');if(pc)pc.onclick=()=>{if(pinReady)unlock()}}
+if(m==='pass'){const inp=$('#pin-pass');inp.focus();inp.oninput=()=>{if(inp.value===storedPass&&lockPrefs.autoUnlockPin){clearFirstUnlock();unlock()}};$('#pin-enter').onclick=()=>{if(inp.value===storedPass){clearFirstUnlock();unlock()}else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),320);toast('Senha incorreta')}}}
 }
 function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast show'+(err?' err':'');setTimeout(()=>t.classList.remove('show'),2200)}
-function renderApps(){
-  const mk=(a,i)=>{const b=document.createElement('button');b.className='app anim-in';b.style.animationDelay=((i||0)*35)+'ms';b.innerHTML=`<span class="ic"><svg class="ic24"><use href="#${a.icon}"/></svg></span><span>${a.name}</span>`;b.onclick=()=>openApp(a);let t; b.addEventListener('pointerdown',()=>{t=setTimeout(()=>{toast(a.name+' — menu rápido: abrir, widgets, remover');b.classList.add('editing');setTimeout(()=>b.classList.remove('editing'),900)},600)});b.addEventListener('pointerup',()=>clearTimeout(t));return b};
-  $('#grid0').innerHTML='';APPS.slice(0,8).forEach((a,i)=>$('#grid0').appendChild(mk(a,i)));
-  $('#grid1').innerHTML='';APPS.forEach((a,i)=>$('#grid1').appendChild(mk(a,i)));
-  $('#dock').innerHTML='';APPS.filter(a=>a.dock).forEach((a,i)=>$('#dock').appendChild(mk(a,i)));
+function openPasswordFlow(kind,opts,onDone){
+  let ov=$('#pw-flow');
+  if(!ov){ov=document.createElement('div');ov.id='pw-flow';ov.className='pw-flow';ov.innerHTML=`<div class="pw-flow-card"><div class="pw-steps" id="pw-flow-steps"><i></i><i></i><i></i></div><h3 id="pw-flow-title"></h3><p id="pw-flow-text"></p><input class="secure" id="pw-flow-input" type="password" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><p id="pw-flow-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:0;text-align:center"></p><button class="btn-primary" id="pw-flow-ok" style="width:100%">Continuar</button><button class="lock-alt" id="pw-flow-cancel">Cancelar</button></div>`;$('#phone').appendChild(ov)}
+  const labels={master:'senha-mestre',pin:'PIN',pass:'senha alfanumérica'};
+  const label=labels[kind]||'senha';
+  const current=opts&&opts.current!=null?opts.current:null;
+  let step=current!=null?0:1,first='',finished=false,coolTimer=null,coolLeft=0;
+  const titleEl=$('#pw-flow-title'),textEl=$('#pw-flow-text'),inp=$('#pw-flow-input'),msgEl=$('#pw-flow-msg'),okBtn=$('#pw-flow-ok'),cancelBtn=$('#pw-flow-cancel'),stepsEl=$$('#pw-flow-steps i');
+  const close=(ok,val)=>{if(finished)return;finished=true;if(coolTimer)clearInterval(coolTimer);ov.classList.remove('show');okBtn.disabled=false;onDone(ok,val)};
+  const err=m=>{msgEl.textContent=m;inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),320);inp.value='';inp.focus()};
+  const paint=()=>{
+    stepsEl.forEach((x,i)=>x.classList.toggle('done',step>=1&&i<step-(current!=null?1:0)+(step===3?1:0)));
+    msgEl.textContent='';inp.style.display='';inp.value='';inp.removeAttribute('inputmode');inp.removeAttribute('maxlength');okBtn.disabled=false;
+    if(coolTimer){clearInterval(coolTimer);coolTimer=null}
+    if(step===0){titleEl.textContent='Digite a senha atual';textEl.textContent='Para alterar '+(kind==='pin'?'o PIN':'a '+label)+', digite a atual primeiro.';okBtn.textContent='Continuar'}
+    else if(step===1){titleEl.textContent=kind==='pin'?'Escolha o novo PIN':'Escolha a nova '+label;textEl.textContent=kind==='pin'?'4 dígitos. O PIN atual continua valendo até você confirmar a troca.':'Mínimo de 4 caracteres. A senha atual continua valendo até você confirmar a troca.';if(kind==='pin'){inp.setAttribute('inputmode','numeric');inp.setAttribute('maxlength','4')}okBtn.textContent='Continuar'}
+    else if(step===2){titleEl.textContent='Confirme '+(kind==='pin'?'o novo PIN':'a nova '+label);textEl.textContent='Digite novamente, exatamente igual.';if(kind==='pin'){inp.setAttribute('inputmode','numeric');inp.setAttribute('maxlength','4')}okBtn.textContent='Continuar'}
+    else{titleEl.textContent='Atenção — leia antes de confirmar';textEl.textContent='Se você perder '+(kind==='pin'?'este PIN':'esta '+label)+', não conseguirá mais acessar o aparelho, os seus dados ou estes ajustes. Não existe recuperação, redefinição ou desvio — nem por PIN, digital ou rosto.';inp.style.display='none';coolLeft=5;okBtn.disabled=true;okBtn.textContent='Confirmar ('+coolLeft+'s)';coolTimer=setInterval(()=>{coolLeft--;if(coolLeft<=0){clearInterval(coolTimer);coolTimer=null;okBtn.disabled=false;okBtn.textContent='Confirmar e salvar'}else okBtn.textContent='Confirmar ('+coolLeft+'s)'},1000)}
+    setTimeout(()=>{if(step!==3&&inp.style.display!=='none')inp.focus()},200);
+  };
+  const valid=v=>kind==='pin'?/^\d{4}$/.test(v):v.length>=4;
+  okBtn.onclick=()=>{
+    if(okBtn.disabled)return;
+    if(step===0){if(inp.value!==current){err('Senha atual incorreta');return}step=1;paint();return}
+    if(step===1){if(!valid(inp.value)){err(kind==='pin'?'O PIN precisa de 4 dígitos':'A senha precisa de ao menos 4 caracteres');return}first=inp.value;step=2;paint();return}
+    if(step===2){if(inp.value!==first){msgEl.textContent='Não coincide — volte e digite novamente';first='';step=1;setTimeout(paint,900);return}step=3;paint();return}
+    close(true,first);
+  };
+  inp.onkeydown=e=>{if(e.key==='Enter')okBtn.onclick()};
+  cancelBtn.onclick=()=>close(false);
+  ov.classList.add('show');paint();
 }
-function setPage(n){page=n;$('#page0').className='page'+(n===0?'':' hidden-left');$('#page1').className='page'+(n===1?'':' hidden-right');$('#dot0').className=n===0?'on':'';$('#dot1').className=n===1?'on':''}
+function showBioPrompt(done){let ov=$('#bio-prompt');if(!ov){ov=document.createElement('div');ov.id='bio-prompt';ov.className='bio-prompt';ov.innerHTML=`<div class="bio-prompt-card"><svg class="ic28"><use href="#i-finger"/></svg><h3>Confirme com a digital</h3><p>Toque no sensor para autorizar a compra na Maze Store.</p><button class="fp-mini" id="bio-prompt-btn" style="margin-top:6px"><svg class="ic28"><use href="#i-finger"/></svg></button><button class="lock-alt" id="bio-prompt-cancel">Cancelar</button></div>`;$('#phone').appendChild(ov)}ov.classList.add('show');let finished=false;const close=ok=>{if(finished)return;finished=true;ov.classList.remove('show');done(ok)};const btn=$('#bio-prompt-btn');let t=null;btn.onpointerdown=e=>{e.preventDefault();btn.classList.add('holding');t=setTimeout(()=>{btn.classList.remove('holding');close(true)},900)};btn.onpointerup=()=>{clearTimeout(t);btn.classList.remove('holding')};btn.onpointerleave=()=>{clearTimeout(t);btn.classList.remove('holding')};$('#bio-prompt-cancel').onclick=()=>close(false)}
+let launcher={homeGrid:{c:4,r:5},libGrid:{c:4,r:6},folderGrid:{c:3,r:4},lockLayout:false,badges:'dot',swipeDownDrawer:true,landscape:false,addNewApps:false,hideApps:[],mediaPage:false,showAppsIcon:false,appearance:'home+apps',folders:[]};
+let removedWidgets={}, currentFolder=null, editingProto=false;
+function maxPage(){return launcher.appearance==='home-only'?0:(launcher.mediaPage?2:1)}
+function badgeFor(a){return NOTIFS.filter(n=>!n.read&&n.app===a.id).length}
+function visibleApps(){return APPS.filter(a=>launcher.hideApps.indexOf(a.id)===-1&&!launcher.folders.some(f=>f.apps.indexOf(a.id)!==-1))}
+function applyLauncher(){
+  $('#phone').classList.toggle('lock-layout',launcher.lockLayout);
+  $('#phone').classList.toggle('lock-portrait',!launcher.landscape);
+  const p2=$('#page2');if(p2)p2.hidden=!launcher.mediaPage;
+  const d2=$('#dot2');if(d2)d2.hidden=!launcher.mediaPage;
+  const ai=$('#appsIconBtn');if(ai)ai.hidden=!(launcher.showAppsIcon&&launcher.appearance==='home+apps');
+  if(page>maxPage())setPage(maxPage());
+  const gv=$('#lp-grid-val');if(gv)gv.textContent=launcher.homeGrid.c+' × '+launcher.homeGrid.r;
+  const gm=$('#gridMedia');if(gm){gm.innerHTML='';gm.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;['music','gallery','camera','browser'].forEach(id=>{const a=APPS.find(x=>x.id===id);if(a&&launcher.hideApps.indexOf(id)===-1)gm.appendChild(mkApp(a))})}
+}
+function mkApp(a,i){const b=document.createElement('button');b.className='app anim-in';b.style.animationDelay=((i||0)*35)+'ms';const bc=badgeFor(a);b.innerHTML=`<span class="ic"><svg class="ic24"><use href="#${a.icon}"/></svg></span>${bc&&launcher.badges==='number'?`<span class="badge">${bc}</span>`:bc&&launcher.badges==='dot'?'<span class="badge dot"></span>':''}<span>${a.name}</span>`;b.onclick=()=>openApp(a);let t;b.addEventListener('pointerdown',()=>{t=setTimeout(()=>{toast(a.name+' — menu rápido: abrir, widgets, remover');b.classList.add('editing');setTimeout(()=>b.classList.remove('editing'),900)},600)});b.addEventListener('pointerup',()=>clearTimeout(t));return b}
+function folderBtn(f){const b=document.createElement('button');b.className='app anim-in';b.innerHTML=`<span class="ic"><svg class="ic24"><use href="#i-files"/></svg></span><span>${f.name}</span>`;b.onclick=()=>openFolderProto(f.id);return b}
+function renderApps(){
+  const vis=visibleApps();
+  const cap=launcher.appearance==='home-only'?Infinity:launcher.homeGrid.c*launcher.homeGrid.r;
+  const g0=$('#grid0');g0.innerHTML='';g0.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;
+  vis.slice(0,cap).forEach((a,i)=>g0.appendChild(mkApp(a,i)));
+  launcher.folders.forEach(f=>g0.appendChild(folderBtn(f)));
+  const g1=$('#grid1');g1.innerHTML='';g1.style.gridTemplateColumns=`repeat(${launcher.libGrid.c},1fr)`;
+  vis.forEach((a,i)=>g1.appendChild(mkApp(a,i)));
+  $('#dock').innerHTML='';APPS.filter(a=>a.dock&&launcher.hideApps.indexOf(a.id)===-1).forEach((a,i)=>$('#dock').appendChild(mkApp(a,i)));
+  applyLauncher();
+}
+function setPage(n){page=Math.max(0,Math.min(maxPage(),n));['page0','page1','page2'].forEach((id,i)=>{const el=$('#'+id);if(!el)return;el.className='page'+(i===page?'':(i<page?' hidden-left':' hidden-right'))});['dot0','dot1','dot2'].forEach((id,i)=>{const d=$('#'+id);if(d)d.className=i===page?'on':''})}
 function setTheme(t){theme=t;$('#phone').dataset.theme=t;$('#cc-theme').textContent=t==='dark'?'Tema claro':'Tema escuro'}
-function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;$('#w-clock').textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#w-date').textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const wd=d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');$('#lock-day-letter').textContent=wd[0].toUpperCase();$('#lock-day-rest').textContent=wd.slice(1).toUpperCase();$('#lock-batt-top').textContent=$('#sb-batt').textContent;$('#lock-batt').textContent=$('#sb-batt').textContent;const _lb=$('#lock-batt').textContent.trim();const _lr=$('#lock-batt-row');if(_lr)_lr.style.display=(_lb==='—'||!_lb)?'none':'';$('#lock-msg').textContent='Olá, Lucas. Hoje é '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' de '+d.getFullYear()+'. Próximo compromisso: Revisão do Maze OS, às 15:00.';if(playing){musicT=(musicT+1)%100;$('#music-prog').style.width=musicT+'%'}}
+function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;const _wc=$('#w-clock');if(_wc)_wc.textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const _wd=$('#w-date');if(_wd)_wd.textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#lock-batt-top').textContent=$('#sb-batt').textContent;if(playing){musicT=(musicT+1)%100;const _mp=$('#music-prog');if(_mp)_mp.style.width=musicT+'%'}if(!locked&&lockPrefs.lockTimeout>0&&Date.now()-lockIdleLast>lockPrefs.lockTimeout*1000)lockPhone();}
 setInterval(tick,1000);tick();
-function setBatt(p,charging){$('#w-batt').textContent=p+'%';$('#sb-batt').textContent=p+'%';$('#w-batt-fill').style.width=p+'%';$('#sb-batt-fill').setAttribute('width',String(Math.round(18*p/100)));$('#w-batt-sub').textContent=charging?'Carregando':'Na bateria'}
+function setBatt(p,charging){battLevel=p;battCharging=charging;const _wb=$('#w-batt');if(_wb)_wb.textContent=p+'%';$('#sb-batt').textContent=p+'%';const _wf=$('#w-batt-fill');if(_wf)_wf.style.width=p+'%';$('#sb-batt-fill').setAttribute('width',String(Math.round(18*p/100)));const _ws=$('#w-batt-sub');if(_ws)_ws.textContent=charging?'Carregando':'Na bateria'}
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>setBatt(Math.round(b.level*100),b.charging);b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);u()});
 $('#btn-theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
 $('#cc-theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
@@ -689,8 +844,53 @@ $('#brightness').oninput=e=>{$('#phone').style.filter=`brightness(${e.target.val
 $('#hint-ok').onclick=()=>$('#hint').remove();
 $('#cc-lock').onclick=()=>{closeDrawer();lockPhone()};
 $('#cc-power').onclick=()=>{closeDrawer();openPower()};
-(function(){const fp=$('#fp-btn');if(!fp)return;let t=null;const start=e=>{e.preventDefault();fp.classList.add('holding');$('#fp-label').textContent='Lendo digital…';t=setTimeout(()=>{fp.classList.remove('holding');$('#fp-label').textContent='Toque e segure para desbloquear com a digital';unlock();toast('Digital reconhecida');},900);};const stop=()=>{clearTimeout(t);fp.classList.remove('holding');$('#fp-label').textContent='Toque e segure para desbloquear com a digital';};fp.addEventListener('pointerdown',start);fp.addEventListener('pointerup',stop);fp.addEventListener('pointerleave',stop);})();
+(function(){const fp=$('#fp-mini');if(!fp)return;let t=null;const start=e=>{if(firstUnlock||!lockFingers.length)return;e.preventDefault();fp.classList.add('holding');t=setTimeout(()=>{fp.classList.remove('holding');unlock();toast('Digital reconhecida');},900);};const stop=()=>{clearTimeout(t);fp.classList.remove('holding');};fp.addEventListener('pointerdown',start);fp.addEventListener('pointerup',stop);fp.addEventListener('pointerleave',stop);})();
+$('#pin-alt').onclick=()=>{const list=enabledPinMethods();const next=list[(list.indexOf(lockMethod)+1)%list.length];setPinMethod(next)};
+$('#lock-phone-btn').onclick=()=>{afterUnlockApp='phone';if(faceUnlocked)unlock();else openPinpad()};
+$('#lock-cam-btn').onclick=()=>{openLockedCamera()};
+/* ---- Launcher: painel, pastas e modo de edição ---- */
+function openLauncherPanel(){closeLauncherSheets();const gv=$('#lp-grid-val');if(gv)gv.textContent=launcher.homeGrid.c+' × '+launcher.homeGrid.r;$('#lp-folder-create').hidden=true;$('#launcher-panel').classList.add('open')}
+function closeLauncherSheets(){$('#launcher-panel').classList.remove('open');$('#folder-sheet').classList.remove('open')}
+function openFolderProto(id){const f=launcher.folders.find(x=>x.id===id);if(!f)return;currentFolder=f;$('#folder-sheet-title').textContent=f.name;$('#folder-sheet-sub').textContent=f.apps.length+(f.apps.length===1?' app':' apps')+' · grade '+launcher.folderGrid.c+' × '+launcher.folderGrid.r;renderFolderAppsProto(f);$('#folder-picker').hidden=true;$('#folder-add-btn').textContent='Adicionar apps';closeLauncherSheets();$('#folder-sheet').classList.add('open')}
+function renderFolderAppsProto(f){const box=$('#folder-apps');box.innerHTML='';box.style.gridTemplateColumns=`repeat(${launcher.folderGrid.c},1fr)`;f.apps.forEach(id=>{const a=APPS.find(x=>x.id===id);if(!a)return;const wrap=document.createElement('div');const b=mkApp(a);const minus=document.createElement('button');minus.className='fminus';minus.textContent='−';minus.setAttribute('aria-label','Remover '+a.name+' da pasta');minus.onclick=e=>{e.stopPropagation();f.apps=f.apps.filter(x=>x!==id);renderFolderAppsProto(f);renderApps()};wrap.appendChild(b);wrap.appendChild(minus);box.appendChild(wrap)});if(!f.apps.length)box.innerHTML='<p style="color:var(--ink2);font-size:13px">Pasta vazia — toque em “Adicionar apps”.</p>'}
+function renderFolderPickerProto(f){const pk=$('#folder-picker');pk.innerHTML='';const avail=APPS.filter(a=>a.id!=='settings'&&launcher.hideApps.indexOf(a.id)===-1&&!launcher.folders.some(x=>x.apps.indexOf(a.id)!==-1));if(!avail.length){pk.innerHTML='<p style="color:var(--ink2);font-size:13px">Nenhum app disponível para adicionar.</p>';return}avail.forEach(a=>{const row=document.createElement('div');row.className='switch-row';row.innerHTML=`<span>${a.name}</span>`;const btn=document.createElement('button');btn.className='mini-btn';btn.textContent='Adicionar';btn.onclick=()=>{f.apps.push(a.id);renderFolderAppsProto(f);renderFolderPickerProto(f);renderApps();toast(a.name+' adicionado à pasta '+f.name)};row.appendChild(btn);pk.appendChild(row)})}
+$('#lp-widgets').onclick=()=>{closeLauncherSheets();toast('Toque longo num canto vazio edita os widgets — ou toque em − no modo de edição')};
+$('#lp-folder').onclick=()=>{$('#lp-folder-create').hidden=false;setTimeout(()=>$('#lp-folder-name').focus(),200)};
+$('#lp-folder-create-btn').onclick=()=>{const name=$('#lp-folder-name').value.trim();if(!name){toast('Dê um nome para a pasta');return}const f={id:'f'+Date.now(),name,apps:[]};launcher.folders.push(f);$('#lp-folder-name').value='';$('#lp-folder-create').hidden=true;renderApps();toast('Pasta '+name+' criada');openFolderProto(f.id)};
+$('#lp-grid').onclick=()=>{closeLauncherSheets();openApp(APPS.find(x=>x.id==='settings'))};
+$('#lp-settings').onclick=()=>{closeLauncherSheets();openApp(APPS.find(x=>x.id==='settings'))};
+$('#folder-add-btn').onclick=()=>{const pk=$('#folder-picker');if(pk.hidden){renderFolderPickerProto(currentFolder);pk.hidden=false;$('#folder-add-btn').textContent='Fechar lista'}else{pk.hidden=true;$('#folder-add-btn').textContent='Adicionar apps'}};
+$('#folder-delete-btn').onclick=()=>{if(!currentFolder)return;const name=currentFolder.name;launcher.folders=launcher.folders.filter(x=>x.id!==currentFolder.id);currentFolder=null;closeLauncherSheets();renderApps();toast('Pasta '+name+' excluída — os apps voltaram para a tela inicial')};
+$('#appsIconBtn').onclick=()=>{if(launcher.appearance==='home-only'){toast('Aparência: apenas a tela inicial');return}setPage(1)};
+function enterEditProto(){if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}editingProto=true;$('#phone').classList.add('editing');toast('Modo de edição — toque em − para remover um widget')}
+function exitEditProto(){editingProto=false;$('#phone').classList.remove('editing')}
+$$('[data-remove]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}const w=document.querySelector(`.widget[data-widget="${btn.dataset.remove}"]`);if(!w)return;const slot=document.createElement('div');slot.className='widget-slot '+(w.classList.contains('wide')?'wide':'');slot.dataset.slotFor=btn.dataset.remove;slot.innerHTML='<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';slot.onclick=()=>{slot.replaceWith(w);delete removedWidgets[btn.dataset.remove];toast('Widget adicionado novamente')};w.replaceWith(slot);removedWidgets[btn.dataset.remove]=w});
+let cornerTap=null,lpTimerProto=null;
+$('#pages').addEventListener('pointerdown',e=>{cornerTap={x:e.clientX,y:e.clientY,t:Date.now(),target:e.target};lpTimerProto=setTimeout(()=>{if(!locked&&!$('#appview').classList.contains('open')&&cornerTap&&!cornerTap.target.closest('.app,.widget,.dock'))enterEditProto()},560)});
+$('#pages').addEventListener('pointerup',e=>{clearTimeout(lpTimerProto);if(!cornerTap)return;const moved=Math.abs(e.clientX-cornerTap.x)>10||Math.abs(e.clientY-cornerTap.y)>10,dt=Date.now()-cornerTap.t,tg=cornerTap.target;cornerTap=null;if(moved||dt>400)return;if(editingProto){exitEditProto();return}if(locked||$('#appview').classList.contains('open'))return;if(tg.closest('.app,.widget,.dock,.dots'))return;openLauncherPanel()});
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lockIdleLast=Date.now()},true));
 $('#face-ind').onclick=()=>{if(locked)startFaceScan();};
+/* ---- Popover da statusbar: bateria e rede ---- */
+function fmtDurationProto(sec){if(sec==null||!isFinite(sec)||sec<=0)return null;const h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);return h>0?h+'h '+String(m).padStart(2,'0')+'min':m+' min'}
+function hideSbPopover(){const pop=$('#sb-popover');if(pop)pop.classList.remove('show')}
+function showSbPopover(kind){
+  const pop=$('#sb-popover');if(!pop)return;
+  let html='';
+  if(kind==='batt'){
+    const mins=Math.round(battLevel*16.8);
+    html=`<h4>Bateria<button id="sb-pop-close" aria-label="Fechar">✕</button></h4><div class="row"><span>Carga atual</span><b>${battLevel}%${battCharging?' · carregando':''}</b></div><div class="row"><span>Duração estimada</span><b>${fmtDurationProto(mins*60)}</b></div><div class="row"><span>Base</span><b>estimativa com o uso atual</b></div>`;
+  }else{
+    const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    const vel=c&&c.downlink?c.downlink+' Mb/s':null, lat=c&&c.rtt!=null?c.rtt+' ms':null, eff=c&&c.effectiveType?String(c.effectiveType).toUpperCase():null;
+    html=`<h4>Rede<button id="sb-pop-close" aria-label="Fechar">✕</button></h4><div class="row"><span>Rede conectada</span><b>Maze Wi-Fi (local)</b></div><div class="row"><span>Tipo</span><b>Wi-Fi${eff?' · '+eff:''}</b></div><div class="row"><span>Sinal</span><b>forte</b></div><div class="row"><span>Velocidade média</span><b>${vel||'não disponível neste ambiente'}</b></div>${lat?`<div class="row"><span>Latência</span><b>${lat}</b></div>`:''}`;
+  }
+  pop.innerHTML=html;pop.classList.add('show');
+  const x=$('#sb-pop-close');if(x)x.onclick=hideSbPopover;
+  clearTimeout(pop._t);pop._t=setTimeout(hideSbPopover,6000);
+}
+$('#sb-batt-btn').onclick=e=>{e.stopPropagation();showSbPopover('batt')};
+$('#sb-net-btn').onclick=e=>{e.stopPropagation();showSbPopover('net')};
+document.addEventListener('click',e=>{const pop=$('#sb-popover');if(pop&&pop.classList.contains('show')&&e.target.closest&&!e.target.closest('#sb-popover')&&!e.target.closest('#sb-batt-btn')&&!e.target.closest('#sb-net-btn'))hideSbPopover()});
 startFaceScan();
 /* ---- Gaveta ---- */
 function orderedShortcuts(){return [...mainShortcuts.map(id=>SHORTCUTS.find(s=>s.id===id)),...SHORTCUTS.filter(s=>!mainShortcuts.includes(s.id))]}
@@ -997,12 +1197,81 @@ function openApp(a){
   recents=[a,...recents.filter(x=>x.id!==a.id)].slice(0,5);
   $('#appview').classList.toggle('cam-full',a.id==='camera');
   $('#app-title').textContent=a.name;const b=$('#app-body');
-  if(a.id==='settings'){b.innerHTML=`<div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Rosto e Digital ficam sempre ativos como alternativa. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><input class="secure" id="new-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Novo PIN (4 dígitos)" style="flex:1;padding:10px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink)"><button class="mini-btn" onclick="changePin()">Salvar</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div><div class="card"><h3>Energia</h3><div class="switch-row"><span style="color:var(--red);font-weight:700">Desligar</span><button class="mini-btn" id="st-power">Abrir</button></div><p>Um só botão: segure 1 s para desligar, 5 s para reiniciar, 5 toques para o SOS.</p></div>`;
+  if(a.id==='settings'){b.innerHTML=`<div id="set-main-view"><div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Atualização</h3><p>Verifica se há uma versão nova da interface e aplica sem desinstalar.</p><div style="display:flex;gap:8px;align-items:center"><button class="mini-btn" id="set-check-update" style="flex:1">Verificar atualização</button></div><p id="set-update-status" style="color:var(--ink2);font-size:13px;margin:8px 0 0">Versão atual: v22</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div style="display:flex;gap:8px;margin:10px 0"><button class="mini-btn" id="set-open-lock" style="flex:1">Bloqueio de tela</button><button class="mini-btn" id="set-open-bio" style="flex:1">Biometria</button></div><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="mini-btn" onclick="changePin()" style="flex:1">Alterar PIN</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div><div class="card"><h3>Energia</h3><div class="switch-row"><span style="color:var(--red);font-weight:700">Desligar</span><button class="mini-btn" id="st-power">Abrir</button></div><p>Um só botão: segure 1 s para desligar, 5 s para reiniciar, 5 toques para o SOS.</p></div></div><div id="set-gate-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3 id="set-gate-title">Senha necessária</h3><p id="set-gate-hint" style="color:var(--ink2);font-size:13px">Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.</p><input class="secure" id="set-gate-pass" type="password" placeholder="Senha alfanumérica" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><button class="btn-primary" id="set-gate-ok" style="width:100%;margin-top:10px">Continuar</button><p id="set-gate-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0;text-align:center"></p></div></div><div id="set-lock-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Privacidade do bloqueio de tela</h3><div class="switch-row"><span>Exibir conteúdo privado das notificações com a tela bloqueada</span><div class="switch" data-pref="showPrivate"></div></div><div class="switch-row"><span>Ícones de notificações</span><div class="switch on" data-pref="showNotifs"></div></div></div><div class="card"><h3>Tempo de bloqueio</h3><div class="seg" id="lock-timeout-seg"><button data-to="15">15 s</button><button data-to="30" class="on">30 s</button><button data-to="60">1 min</button><button data-to="120">2 min</button><button data-to="300">5 min</button><button data-to="600">10 min</button><button data-to="1800">30 min</button><button data-to="0">Nunca</button></div><p style="color:var(--ink2);font-size:13px">Trava sozinho após esse tempo sem tocar na tela.</p></div><div class="card"><h3>Opções de segurança</h3><p style="color:var(--ink2);font-size:13px">Método principal</p><div class="seg" id="lock-primary-seg"><button data-seg="pin" class="on">PIN</button><button data-seg="pass">Senha</button><button data-seg="swipe">Deslizar</button></div><div class="switch-row"><span>Deslizar para cima</span><div class="switch" data-pref="mSwipe"></div></div><div class="switch-row"><span>PIN</span><div class="switch on" data-pref="mPin"></div></div><div class="switch-row"><span>Senha alfanumérica</span><div class="switch" data-pref="mSenha"></div></div><div class="switch-row"><span>Desbloquear automaticamente ao inserir PIN ou senha</span><div class="switch on" data-pref="autoUnlockPin"></div></div><p style="color:var(--ink2);font-size:13px">Bloquear ao pressionar o botão power</p><div class="seg" id="power-lock-seg"><button data-seg="immediate" class="on">Imediatamente</button><button data-seg="after5">Após 5 s ao escurecer</button></div><p style="color:var(--ink2);font-size:13px">Limite de tentativas: 3 erros bloqueiam por 15 s.</p></div><div class="card"><h3>Relógio da tela de bloqueio</h3><p style="color:var(--ink2);font-size:13px">Fonte</p><div class="seg" id="clock-font-seg"><button data-seg="grotesk" class="on">Grotesk</button><button data-seg="inter">Inter</button><button data-seg="mono">Mono</button></div><p style="color:var(--ink2);font-size:13px">Tamanho</p><div class="seg" id="clock-size-seg"><button data-seg="pequeno">Pequeno</button><button data-seg="medio">Médio</button><button data-seg="grande" class="on">Grande</button></div><p style="color:var(--ink2);font-size:13px">Cor</p><div class="seg" id="clock-color-seg"><button data-seg="claro" class="on">Claro</button><button data-seg="escuro">Escuro</button><button data-seg="cinza">Cinza</button></div><p style="color:var(--ink2);font-size:13px">Peso</p><div class="seg" id="clock-weight-seg"><button data-seg="300">Fino</button><button data-seg="500">Normal</button><button data-seg="700" class="on">Negrito</button></div></div><div class="card"><h3>Alterar códigos</h3><p style="color:var(--ink2);font-size:13px">Trocar o PIN ou a senha alfanumérica passa pelo fluxo de 3 passos: escolher, confirmar e o alerta obrigatório de 5 s.</p><div style="display:flex;gap:8px"><button class="mini-btn" id="lock-change-pin" style="flex:1">Alterar PIN</button><button class="mini-btn" id="lock-change-pass" style="flex:1">Alterar senha</button></div></div></div><div id="set-bio-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Senha-mestre</h3><p id="bio-master-status" style="color:var(--ink2);font-size:13px">Não definida</p><p style="color:var(--ink2);font-size:13px">A senha-mestre protege TODAS as alterações em Biometria. Ela não desbloqueia o aparelho — o desbloqueio continua com PIN, senha, rosto ou digital. Não existe “esqueci a senha”, recuperação ou redefinição: se perder a senha-mestre, não há como alterar nada em Biometria.</p><button class="btn-primary" id="bio-master-btn" style="width:100%;margin-top:8px">Definir senha-mestre</button></div><div class="card"><h3>Impressões digitais</h3><div id="bio-finger-list"></div><div id="bio-finger-enroll" hidden><div class="enroll-steps" id="bio-finger-steps"><i></i><i></i><i></i></div><p id="bio-finger-step-text" style="color:var(--ink2);font-size:13px">Toque o sensor</p><div style="display:flex;justify-content:center;margin:10px 0"><button class="fp-mini" id="bio-finger-btn" style="margin:0"><svg class="ic28"><use href="#i-finger"/></svg></button></div><p style="color:var(--ink2);font-size:13px;text-align:center">segure o sensor até vibrar</p></div><button class="btn-primary" id="bio-finger-add" style="width:100%;margin-top:10px">Adicionar digital</button><button class="mini-btn" id="bio-finger-remove-all" style="width:100%;margin-top:8px">Remover impressões digitais</button></div><div class="card"><h3>Compras</h3><div class="switch-row"><span>Exigir digital durante compras na Maze Store</span><div class="switch" data-pref="storeFinger"></div></div></div><div class="card"><h3>Reconhecimento facial</h3><div id="bio-face-list"></div><div id="bio-face-enroll" hidden><div class="enroll-steps" id="bio-face-steps"><i></i><i></i><i></i></div><p id="bio-face-step-text" style="color:var(--ink2);font-size:13px">Centralize o rosto no quadro</p><div style="display:flex;justify-content:center;margin:10px 0"><svg width="84" height="84" style="color:var(--ink2)"><use href="#i-face"/></svg></div><p style="color:var(--ink2);font-size:13px;text-align:center">a câmera está validando o rosto…</p></div><button class="btn-primary" id="bio-face-add" style="width:100%;margin-top:10px">Adicionar rosto</button><button class="mini-btn" id="bio-face-remove-all" style="width:100%;margin-top:8px">Remover rosto cadastrado</button><div class="switch-row"><span>Desbloquear automaticamente com o rosto</span><div class="switch" data-pref="faceAutoUnlock"></div></div><div class="switch-row"><span>Aumentar o brilho durante o reconhecimento facial</span><div class="switch" data-pref="faceBright"></div></div></div></div>`;
     $('#sw-theme').onclick=e=>{setTheme(theme==='dark'?'light':'dark');e.target.classList.toggle('on')};
     $('#sw-priv').onclick=e=>{privacy=!privacy;e.target.classList.toggle('on');toast(privacy?'Modo privacidade ligado':'Modo privacidade desligado')};
     $('#sw-kbd').onclick=e=>{kbdOn=!kbdOn;e.target.classList.toggle('on',kbdOn);if(!kbdOn)hideKbd();toast(kbdOn?'Teclado do sistema ligado':'Teclado do sistema desligado')};
     $('#sw-kbdsnd').onclick=e=>{kbdSound=!kbdSound;e.target.classList.toggle('on',kbdSound);toast(kbdSound?'Som das teclas ligado':'Som das teclas desligado')};
     $('#st-power').onclick=()=>{closeApp();openPower()};
+    /* Secoes de seguranca: portao de senha alfanumerica (o PIN nao abre) */
+    let gateTarget=null, gateAttempts=0, gateBlockEnd=0, faceEnrollTimer=null;
+    const setViews=(main,gate,lock,bio)=>{const m=$('#set-main-view'),g=$('#set-gate-view'),l=$('#set-lock-view'),b=$('#set-bio-view');if(m)m.hidden=!main;if(g)g.hidden=!gate;if(l)l.hidden=!lock;if(b)b.hidden=!bio};
+    const openGate=t=>{gateTarget=t;gateAttempts=0;const inp=$('#set-gate-pass');if(inp)inp.value='';const msg=$('#set-gate-msg');if(msg)msg.textContent='';const gt=$('#set-gate-title'),gh=$('#set-gate-hint');if(t==='bio'&&masterPass){if(gt)gt.textContent='Senha-mestre necessária';if(gh)gh.textContent='Digite a senha-mestre para abrir Biometria. O PIN não abre — nem digital ou rosto. Sem recuperação.'}else{if(gt)gt.textContent='Senha necessária';if(gh)gh.textContent='Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.'}setViews(false,true,false,false);setTimeout(()=>{if(inp)inp.focus()},320)};
+    const gateTry=()=>{if(Date.now()<gateBlockEnd){$('#set-gate-msg').textContent='Bloqueado por segurança · tente em '+Math.ceil((gateBlockEnd-Date.now())/1000)+' s';return}const v=$('#set-gate-pass').value;const expected=gateTarget==='bio'&&masterPass?masterPass:storedPass;if(v===expected){gateAttempts=0;setViews(false,false,gateTarget==='lock',gateTarget==='bio');if(gateTarget==='bio'){renderBioLists();syncMasterCardProto()}if(gateTarget==='lock')syncLockSegs()}else{gateAttempts++;if(gateAttempts>=3){gateBlockEnd=Date.now()+15000;$('#set-gate-msg').textContent='3 tentativas erradas — bloqueado por 15 s'}else $('#set-gate-msg').textContent='Senha incorreta · tentativa '+gateAttempts+' de 3'}};
+    $('#set-gate-ok').onclick=gateTry;
+    $('#set-gate-pass').onkeydown=e=>{if(e.key==='Enter')gateTry()};
+    $('#set-open-lock').onclick=()=>openGate('lock');
+    $('#set-open-bio').onclick=()=>openGate('bio');
+    $$('[data-setback]').forEach(b=>b.onclick=()=>{if(faceEnrollTimer){clearInterval(faceEnrollTimer);faceEnrollTimer=null;const fe=$('#bio-face-enroll');if(fe)fe.hidden=true}setViews(true,false,false,false)});
+    const prefVal=id=>({showPrivate:lockPrefs.showPrivate,showNotifs:lockPrefs.showNotifs,autoUnlockPin:lockPrefs.autoUnlockPin,storeFinger:lockPrefs.storeFinger,faceAutoUnlock:lockPrefs.faceAutoUnlock,faceBright:lockPrefs.faceBright,mSwipe:lockMethods.swipe,mPin:lockMethods.pin,mSenha:lockMethods.pass})[id];
+    const syncPrefSwitches=()=>{$$('#app-body [data-pref]').forEach(sw=>sw.classList.toggle('on',!!prefVal(sw.dataset.pref)))};
+    $$('#app-body [data-pref]').forEach(sw=>sw.onclick=()=>{const on=!sw.classList.contains('on');const id=sw.dataset.pref;if(id==='mSwipe'||id==='mPin'||id==='mSenha'){const key={mSwipe:'swipe',mPin:'pin',mSenha:'pass'}[id];const enabled=['pin','pass','swipe'].filter(m=>lockMethods[m]);if(!on&&enabled.length<=1){toast('Ao menos um método precisa ficar habilitado');return}lockMethods[key]=on;if(!on&&lockMethod===key){const first=['pin','pass','swipe'].filter(m=>lockMethods[m])[0];if(first)setLockMethod(first)}syncPinUI();syncLockSegs();sw.classList.toggle('on',on);return}sw.classList.toggle('on',on);if(id==='showPrivate')lockPrefs.showPrivate=on;else if(id==='showNotifs')lockPrefs.showNotifs=on;else if(id==='autoUnlockPin')lockPrefs.autoUnlockPin=on;else if(id==='storeFinger')lockPrefs.storeFinger=on;else if(id==='faceAutoUnlock')lockPrefs.faceAutoUnlock=on;else if(id==='faceBright')lockPrefs.faceBright=on;renderLock()});
+    const syncLockSegs=()=>{$$('#lock-timeout-seg [data-to]').forEach(x=>x.classList.toggle('on',+x.dataset.to===lockPrefs.lockTimeout));$$('#lock-primary-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockMethod));$$('#power-lock-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.powerLock));$$('#clock-font-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.font));$$('#clock-size-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.size));$$('#clock-color-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.color));$$('#clock-weight-seg [data-seg]').forEach(x=>x.classList.toggle('on',+x.dataset.seg===lockPrefs.clock.weight));syncPrefSwitches()};
+    $$('#lock-timeout-seg [data-to]').forEach(x=>x.onclick=()=>{$$('#lock-timeout-seg [data-to]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockPrefs.lockTimeout=+x.dataset.to;lockIdleLast=Date.now();toast('Tempo de bloqueio: '+x.textContent)});
+    $$('#lock-primary-seg [data-seg]').forEach(x=>x.onclick=()=>{$$('#lock-primary-seg [data-seg]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockMethods[x.dataset.seg]=true;setLockMethod(x.dataset.seg);syncLockSegs();toast('Método principal: '+x.textContent)});
+    $$('#power-lock-seg [data-seg]').forEach(x=>x.onclick=()=>{$$('#power-lock-seg [data-seg]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockPrefs.powerLock=x.dataset.seg;toast('Botão power: '+x.textContent)});
+    [['#clock-font-seg','font'],['#clock-size-seg','size'],['#clock-color-seg','color'],['#clock-weight-seg','weight']].forEach(pair=>{$$(pair[0]+' [data-seg]').forEach(x=>x.onclick=()=>{$$(pair[0]+' [data-seg]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockPrefs.clock[pair[1]]=pair[1]==='weight'?+x.dataset.seg:x.dataset.seg;applyLockClock();toast('Relógio da tela de bloqueio atualizado')})});
+    const renderBioLists=()=>{const fl=$('#bio-finger-list');if(fl)fl.innerHTML=lockFingers.map((f,i)=>`<div class="switch-row"><span><b>${f}</b><br><small style="color:var(--ink2)">digital registrada</small></span><button class="mini-btn" data-bio-rm="finger:${i}">Remover</button></div>`).join('')||'<p style="color:var(--ink2);font-size:13px">Nenhuma digital registrada.</p>';const fc=$('#bio-face-list');if(fc)fc.innerHTML=lockFaces.map((f,i)=>`<div class="switch-row"><span><b>${f}</b><br><small style="color:var(--ink2)">rosto registrado${i===1?' · aprimoramento do primeiro':''}</small></span><button class="mini-btn" data-bio-rm="face:${i}">Remover</button></div>`).join('')||'<p style="color:var(--ink2);font-size:13px">Nenhum rosto registrado.</p>';$$('[data-bio-rm]').forEach(x=>x.onclick=()=>{const p=x.dataset.bioRm.split(':');if(p[0]==='finger')lockFingers.splice(+p[1],1);else lockFaces.splice(+p[1],1);renderBioLists();syncPinUI();renderLock();toast(p[0]==='finger'?'Digital removida':'Rosto removido')})};
+    $('#bio-finger-add').onclick=()=>{if(lockFingers.length>=4){toast('Máximo de 4 digitais registradas');return}const en=$('#bio-finger-enroll');en.hidden=false;let step=0;const steps=['Toque o sensor','Levante e toque novamente','Toque uma última vez'];const txt=$('#bio-finger-step-text'),ind=$$('#bio-finger-steps i'),btn=$('#bio-finger-btn');const paint=()=>{ind.forEach((x,i)=>x.classList.toggle('done',i<step));txt.textContent=steps[step]||'Digital registrada'};paint();btn.onclick=()=>{if(btn.disabled)return;btn.classList.add('holding');btn.disabled=true;setTimeout(()=>{btn.classList.remove('holding');btn.disabled=false;step++;paint();if(step>=3){lockFingers.push('Digital '+(lockFingers.length+1));en.hidden=true;renderBioLists();syncPinUI();toast('Digital registrada')}},900)}};
+    $('#bio-face-add').onclick=()=>{if(lockFaces.length>=2){toast('Máximo de 2 rostos registrados');return}const en=$('#bio-face-enroll');en.hidden=false;let step=0;const steps=['Centralize o rosto no quadro','Vire levemente para os lados','Validação'];const txt=$('#bio-face-step-text'),ind=$$('#bio-face-steps i');const paint=()=>{ind.forEach((x,i)=>x.classList.toggle('done',i<step));txt.textContent=steps[step]||'Rosto registrado'};paint();faceEnrollTimer=setInterval(()=>{step++;paint();if(step>=3){clearInterval(faceEnrollTimer);faceEnrollTimer=null;lockFaces.push(lockFaces.length===0?'Rosto 1':'Rosto 2');en.hidden=true;renderBioLists();syncPinUI();toast('Rosto registrado')}},1400)};
+    $('#bio-finger-remove-all').onclick=()=>{lockFingers=[];renderBioLists();syncPinUI();toast('Impressões digitais removidas')};
+    $('#bio-face-remove-all').onclick=()=>{lockFaces=[];renderBioLists();syncPinUI();toast('Rosto cadastrado removido')};
+    syncLockSegs();
+    /* Launcher: cartao com os controles, criado na abertura de Ajustes */
+    const lc=document.createElement('div');lc.className='card';lc.id='launcher-card';
+    const seg=(id,opts,cur)=>`<div class="seg" id="${id}">`+opts.map(p=>`<button data-seg="${p[0]}" class="${p[0]===cur?'on':''}">${p[1]}</button>`).join('')+`</div>`;
+    lc.innerHTML=`<h3>Launcher</h3>
+    <p style="color:var(--ink2);font-size:13px">Grade da tela inicial</p>${seg('lp-home-seg',[['3x4','3 × 4'],['4x4','4 × 4'],['4x5','4 × 5'],['4x6','4 × 6'],['5x5','5 × 5'],['5x6','5 × 6']],launcher.homeGrid.c+'x'+launcher.homeGrid.r)}
+    <p style="color:var(--ink2);font-size:13px">Grade da tela de aplicativos</p>${seg('lp-lib-seg',[['3x4','3 × 4'],['4x5','4 × 5'],['4x6','4 × 6'],['5x6','5 × 6']],launcher.libGrid.c+'x'+launcher.libGrid.r)}
+    <p style="color:var(--ink2);font-size:13px">Grade de pastas</p>${seg('lp-folder-seg',[['3x3','3 × 3'],['3x4','3 × 4'],['4x4','4 × 4'],['4x5','4 × 5']],launcher.folderGrid.c+'x'+launcher.folderGrid.r)}
+    <p style="color:var(--ink2);font-size:13px">Selos nos ícones</p>${seg('lp-badge-seg',[['number','Com número'],['dot','Sem número'],['off','Desligado']],launcher.badges)}
+    <div class="switch-row"><span>Travar o layout</span><div class="switch ${launcher.lockLayout?'on':''}" data-lpref="lockLayout"></div></div>
+    <div class="switch-row"><span>Deslizar para baixo abre o painel de notificações</span><div class="switch ${launcher.swipeDownDrawer?'on':''}" data-lpref="swipeDownDrawer"></div></div>
+    <div class="switch-row"><span>Girar para modo paisagem</span><div class="switch ${launcher.landscape?'on':''}" data-lpref="landscape"></div></div>
+    <div class="switch-row"><span>Adicionar novos apps à tela inicial</span><div class="switch ${launcher.addNewApps?'on':''}" data-lpref="addNewApps"></div></div>
+    <div class="switch-row"><span>Página de mídia na tela inicial</span><div class="switch ${launcher.mediaPage?'on':''}" data-lpref="mediaPage"></div></div>
+    <div class="switch-row"><span>Exibir o ícone de aplicativos</span><div class="switch ${launcher.showAppsIcon?'on':''}" data-lpref="showAppsIcon"></div></div>
+    <p style="color:var(--ink2);font-size:13px">Aparência</p>${seg('lp-appearance-seg',[['home+apps','Tela inicial e de aplicativos'],['home-only','Apenas a tela inicial']],launcher.appearance)}
+    <p style="color:var(--ink2);font-size:13px">Ocultar aplicativos (Ajustes nunca pode ser oculto)</p><div id="lp-hide-list"></div>`;
+    $('#set-main-view').appendChild(lc);
+    const syncLpSegs=()=>{const mark=(sel,val)=>$$(sel+' [data-seg]').forEach(b=>b.classList.toggle('on',b.dataset.seg===val));mark('#lp-home-seg',launcher.homeGrid.c+'x'+launcher.homeGrid.r);mark('#lp-lib-seg',launcher.libGrid.c+'x'+launcher.libGrid.r);mark('#lp-folder-seg',launcher.folderGrid.c+'x'+launcher.folderGrid.r);mark('#lp-badge-seg',launcher.badges);mark('#lp-appearance-seg',launcher.appearance)};
+    $$('#lp-home-seg [data-seg]').forEach(b=>b.onclick=()=>{const p=b.dataset.seg.split('x');launcher.homeGrid={c:+p[0],r:+p[1]};renderApps();syncLpSegs();toast('Grade da tela inicial: '+b.textContent)});
+    $$('#lp-lib-seg [data-seg]').forEach(b=>b.onclick=()=>{const p=b.dataset.seg.split('x');launcher.libGrid={c:+p[0],r:+p[1]};renderApps();syncLpSegs();toast('Grade da tela de aplicativos: '+b.textContent)});
+    $$('#lp-folder-seg [data-seg]').forEach(b=>b.onclick=()=>{const p=b.dataset.seg.split('x');launcher.folderGrid={c:+p[0],r:+p[1]};syncLpSegs();toast('Grade de pastas: '+b.textContent)});
+    $$('#lp-badge-seg [data-seg]').forEach(b=>b.onclick=()=>{launcher.badges=b.dataset.seg;renderApps();syncLpSegs();toast('Selos nos ícones: '+b.textContent)});
+    $$('#lp-appearance-seg [data-seg]').forEach(b=>b.onclick=()=>{launcher.appearance=b.dataset.seg;renderApps();syncLpSegs();toast('Aparência: '+b.textContent)});
+    $$('[data-lpref]').forEach(sw=>sw.onclick=()=>{const on=!sw.classList.contains('on');sw.classList.toggle('on',on);const id=sw.dataset.lpref;if(id==='lockLayout'){launcher.lockLayout=on;applyLauncher();if(on&&editingProto)exitEditProto()}else if(id==='swipeDownDrawer')launcher.swipeDownDrawer=on;else if(id==='landscape'){launcher.landscape=on;applyLauncher()}else if(id==='addNewApps')launcher.addNewApps=on;else if(id==='mediaPage'){launcher.mediaPage=on;renderApps()}else if(id==='showAppsIcon'){launcher.showAppsIcon=on;applyLauncher()}});
+    const renderHideListProto=()=>{const box=$('#lp-hide-list');if(!box)return;box.innerHTML='';APPS.filter(a=>a.id!=='settings').forEach(a=>{const hidden=launcher.hideApps.indexOf(a.id)!==-1;const row=document.createElement('div');row.className='switch-row';row.innerHTML=`<span>${a.name}<br><small style="color:var(--ink2)">${hidden?'oculto':'visível'}</small></span>`;const btn=document.createElement('button');btn.className='mini-btn';btn.textContent=hidden?'Mostrar':'Ocultar';btn.onclick=()=>{if(hidden)launcher.hideApps=launcher.hideApps.filter(x=>x!==a.id);else launcher.hideApps.push(a.id);renderApps();renderHideListProto();toast(a.name+(hidden?' visível novamente':' oculto'))};row.appendChild(btn);box.appendChild(row)})};
+    renderHideListProto();
+    /* Senha-mestre: define/altera pelo fluxo de 3 passos */
+    const syncMasterCardProto=()=>{const st=$('#bio-master-status'),btn=$('#bio-master-btn');if(st)st.textContent=masterPass?'Definida — protege todas as alterações em Biometria.':'Não definida';if(btn)btn.textContent=masterPass?'Alterar senha-mestre':'Definir senha-mestre'};
+    const mb2=$('#bio-master-btn');if(mb2)mb2.onclick=()=>{if(masterPass){openPasswordFlow('master',{current:masterPass},(ok,v)=>{if(ok){masterPass=v;syncMasterCardProto();toast('Senha-mestre alterada')}})}else{openPasswordFlow('master',{},(ok,v)=>{if(ok){masterPass=v;syncMasterCardProto();toast('Senha-mestre definida — agora ela é o portão de Biometria')}})}};
+    const cp2=$('#lock-change-pin');if(cp2)cp2.onclick=()=>openPasswordFlow('pin',{current:storedPin},(ok,v)=>{if(ok){storedPin=v;toast('PIN alterado')}});
+    const cps2=$('#lock-change-pass');if(cps2)cps2.onclick=()=>openPasswordFlow('pass',{current:storedPass},(ok,v)=>{if(ok){storedPass=v;toast('Senha alfanumérica alterada')}});
+    /* Atualizacao manual (simulada contra o marcador de versao) */
+    const updBtn=$('#set-check-update'),updStatus=$('#set-update-status');
+    if(updStatus)updStatus.textContent='Versão atual: v'+protoVersion;
+    if(updBtn)updBtn.onclick=()=>{
+      updBtn.disabled=true;updStatus.textContent='Verificando…';
+      setTimeout(()=>{
+        updBtn.disabled=false;
+        if(protoLatestVersion>protoVersion){
+          updStatus.innerHTML='Nova versão disponível: <b>v'+protoLatestVersion+'</b> — toque em Atualizar para aplicar.';
+          let ab=$('#set-apply-update');
+          if(!ab){ab=document.createElement('button');ab.className='btn-primary';ab.id='set-apply-update';ab.style.width='100%';ab.style.marginTop='8px';ab.textContent='Atualizar agora';ab.onclick=()=>{protoVersion=protoLatestVersion;updStatus.textContent='Atualização aplicada — versão atual: v'+protoVersion;ab.remove();toast('Interface atualizada para v'+protoVersion)};updStatus.parentNode.appendChild(ab)}
+        }else{updStatus.textContent='Você já está na versão mais recente (v'+protoVersion+')'}
+      },800);
+    };
   }else if(a.id==='phone'){b.innerHTML=`<div class="card"><h3>Discar</h3><div style="font-family:'Space Grotesk';font-size:32px;text-align:center;min-height:40px">${dial||'&nbsp;'}</div><div class="dial">${[1,2,3,4,5,6,7,8,9,'*',0,'#'].map(n=>`<button data-d="${n}">${n}</button>`).join('')}</div><button class="btn-primary" id="call" style="width:100%;margin-top:14px">Ligar</button><button class="btn-ghost" id="to-contacts" style="width:100%;margin-top:8px">Contatos</button><p class="err-text" id="dial-err"></p></div>`;
     $$('#app-body .dial button').forEach(x=>x.onclick=()=>{dial+=x.dataset.d;openApp(a)});
     $('#call').onclick=()=>{if(!dial){$('#dial-err').textContent='Erro: digite um número antes de ligar.';toast('Erro: digite um número.',true)}else toast(`Ligando para ${dial}…`)};
@@ -1010,6 +1279,7 @@ function openApp(a){
   }else if(a.id==='messages'){b.innerHTML=`<div class="card"><h3>Tainara</h3><div class="msg">Oi! Viu a homescreen nova do Maze?</div><div class="msg me">Vi! Ficou limpa demais, só cinza.</div><div class="msg">Depois me mostra os gestos.</div></div><div class="card"><h3>Sara</h3><p>Pai, cadê meu jogo?</p></div>`;
   }else if(a.id==='camera'){b.innerHTML=`<div class="vf" id="vf"><div class="vf-scene" id="vf-scene"><div class="vf-sun"></div><svg class="vf-city" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V70h30V45h25v25h20V30h30v40h25V55h30v15h20V35h35v35h25V50h30v20h25V40h30v30h20V60h30v60z" fill="#14141a"/></svg></div><div class="vf-grid" id="vf-grid" hidden></div><div class="vf-frame" id="vf-frame"></div><div class="vf-focus" id="vf-focus" hidden></div><div class="vf-top"><button class="vf-pill" id="vf-fmt">4K · 60</button><div class="vf-top-r"><button class="vf-ic" id="vf-flash" aria-label="Flash"><svg class="ic20"><use href="#i-flash"/></svg></button><button class="vf-ic" id="vf-night" aria-label="Modo Noite"><svg class="ic20"><use href="#i-moon"/></svg></button></div></div><div class="vf-rec" id="vf-rec" hidden><i></i><span id="vf-rec-t">00:00</span></div><div class="vf-pano" id="vf-pano" hidden><i id="vf-pano-i"></i></div><div class="vf-bottom"><div class="vf-ctl" id="vf-ctl" hidden><div class="vf-ctl-row" id="vf-ctl-row"></div><div class="vf-ctl-opts" id="vf-ctl-opts"></div></div><div class="vf-light" id="vf-light" hidden></div><div class="vf-zoom" id="vf-zoom"></div><div class="vf-modes" id="vf-modes"></div><div class="vf-shoot"><button class="vf-thumb" id="vf-thumb" aria-label="Última foto"><span class="vf-thumb-n" id="vf-thumb-n">12</span></button><button class="vf-shutter" id="vf-shutter" aria-label="Capturar"></button><button class="vf-flip" id="vf-flip" aria-label="Virar câmera"><svg class="ic20"><use href="#i-flip"/></svg></button></div><button class="vf-chev" id="vf-chev">⌃ Controles</button></div><div class="vf-flashfx" id="vf-flashfx" hidden></div></div>`;wireCamera();
   }else if(a.id==='store'){b.innerHTML=APPS.map(x=>`<div class="card"><h3>${x.name}</h3><p>Pacote .mzp · <span class="tag tag-ok">Verificado</span> · 0 permissões por padrão</p><button class="mini-btn">Instalar</button></div>`).join('')+`<p style="color:var(--ink2);font-size:13px">A Loja Maze só instala pacotes .mzp assinados e verificados. Instalação concluída aparece como <span class="tag tag-done">Concluído</span>.</p>`;
+    $$('#app-body .mini-btn').forEach(btn=>btn.onclick=()=>{const finish=()=>{btn.textContent='Instalado';btn.disabled=true;toast('Instalação concluída');if(launcher.addNewApps){const card=btn.closest('.card');const nm=card?card.querySelector('h3'):null;const a=nm?APPS.find(x=>x.name===nm.textContent):null;if(a){launcher.hideApps=launcher.hideApps.filter(x=>x!==a.id);launcher.folders.forEach(f=>{f.apps=f.apps.filter(x=>x!==a.id)});renderApps();toast(a.name+' na tela inicial')}}};if(lockPrefs.storeFinger&&lockFingers.length){showBioPrompt(ok=>{if(ok)finish();else toast('Compra cancelada — digital não confirmada')})}else finish()});
   }else if(a.id==='browser'){b.innerHTML=`<div class="card"><input type="text" value="maze://inicio" readonly><p style="margin-top:10px">Navegador Maze — sem rastreadores, sem telemetria. Bloqueador ligado por padrão.</p></div><div class="card"><h3>Favoritos</h3><p>NSC Studios · Documentação Maze OS · Loja Maze</p></div>`;
   }else if(a.id==='files'){b.innerHTML=`<div class="card"><h3>launcher.mzp</h3><p>1,7 KB · <span class="tag tag-ok">Verificado</span> <span class="tag tag-done">Instalado</span></p></div><div class="card"><h3>foto-erro.mzp</h3><p><span class="tag tag-err">Erro: assinatura inválida</span> — pacote recusado, não instalado.</p></div><div class="card"><h3>Arquivos locais</h3><p>Documentos, fotos e downloads — tudo criptografado no aparelho.</p></div>`;
   }else if(a.id==='contacts'){b.innerHTML=`<div class="card"><input type="text" id="ct-search" placeholder="Buscar contatos…"><div id="ct-list" style="margin-top:10px"></div></div><button class="btn-primary" id="ct-new" style="width:100%">Novo contato</button>`;
@@ -1038,7 +1308,7 @@ function openApp(a){
   if(a.id==='camera')toast('Gesto de voltar fecha a câmera');
   renderRam();
 }
-function closeApp(){const v=$('#appview');v.classList.remove('open');v.classList.remove('cam-full');if(window.hideKbd)hideKbd();}
+function closeApp(){const v=$('#appview');v.classList.remove('open');v.classList.remove('cam-full');if(window.hideKbd)hideKbd();if(lockCam){lockCam=false;$('#lockscreen').classList.remove('cam-open');renderLock();startFaceScan();}}
 $('#app-close').onclick=closeApp;
 /* ---- Gestos ---- */
 const phone=$('#phone');let sx=0,sy=0,st=0,active=false,sTarget=null;
@@ -1047,7 +1317,7 @@ phone.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-sx
 phone.addEventListener('pointerup',e=>{
   if(!active)return;active=false;$('#back-peek').classList.remove('show');
   const dx=e.clientX-sx,dy=e.clientY-sy,dt=Date.now()-st;
-  if(locked){if(dy<-60){if(faceUnlocked)unlock();else openPinpad();}else if(dy>60&&$('#pinpad').classList.contains('open'))closePinpad();return}
+  if(locked){if(lockCam){const r=phone.getBoundingClientRect(),x=sx-r.left,y=sy-r.top;if(inBackZone(x)&&dx>40&&Math.abs(dx)>Math.abs(dy)){closeApp();return}if(dy<-60&&y>r.height-170){closeApp();return}}if(dy<-60){if(faceUnlocked)unlock();else openPinpad();}else if(dy>60&&$('#pinpad').classList.contains('open'))closePinpad();return}
   if(booting||$('#power').classList.contains('open')||$('#sos').classList.contains('open')||$('#vol').classList.contains('open')||$('#off-screen').classList.contains('on'))return;
   const r=phone.getBoundingClientRect(),x=sx-r.left,y=sy-r.top;
   const up=dy<-60,down=dy>60,left=dx<-60,right=dx>60;
@@ -1090,9 +1360,9 @@ phone.addEventListener('pointerup',e=>{
   // Abrir gaveta a partir do topo: rápido = 1 linha; segurado/longo = expandida
   if(!appOpen&&down&&nearTop){openDrawer((dt>450||dy>180)?'expanded':'quick');return}
   if(!appOpen&&up&&inNavbar){openSwitcher();return}
-  if(!appOpen&&down&&!nearTop&&page===0&&y>140){openSearch();return}
-  if(!appOpen&&left&&page===0){setPage(1);return}
-  if(!appOpen&&right&&page===1){setPage(0);return}
+  if(!appOpen&&down&&!nearTop&&page===0&&y>140){if(launcher.swipeDownDrawer)openDrawer('quick');else openSearch();return}
+  if(!appOpen&&left&&page<maxPage()){setPage(page+1);return}
+  if(!appOpen&&right&&page>0){setPage(page-1);return}
   if(!appOpen&&nearBottom&&(left||right)){if(recents.length){const a=recents[1]||recents[0];toast('Trocando para '+a.name);openApp(a)}return}
 });
 
@@ -1104,6 +1374,7 @@ let volLevel=70, volMode='ring';
 let powerState={holding:false,start:0,taps:0,tapTimer:0,raf:0,idle:0};
 const POWER_HOLD_OFF=1000, POWER_HOLD_RESTART=5000, POWER_IDLE_MS=8000;
 function startBoot(done){
+  if(!firstUnlock)savedLockMethod=lockMethod;firstUnlock=true;
   const b=$('#boot'); if(!b){booting=false;if(done)done();return}
   booting=true;
   b.classList.remove('done'); b.style.display='flex';
@@ -1157,7 +1428,7 @@ $('#off-screen').onclick=()=>{ $('#off-screen').classList.remove('on'); lockPhon
 (function(){
   const b=$('#sb-power'); if(!b) return; let t=null;
   b.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t=setTimeout(()=>{ t=null; openPower(); },600); });
-  const up=()=>{ if(t){ clearTimeout(t); t=null; lockPhone(); } };
+  const up=()=>{ if(t){ clearTimeout(t); t=null; powerTapLock(); } };
   b.addEventListener('pointerup',up);
   b.addEventListener('pointerleave',()=>{ if(t){ clearTimeout(t); t=null; } });
 })();
@@ -1192,7 +1463,6 @@ renderGuides();
 renderLockWall();
 renderLock();
 startBoot();
-$('#lock-plus').onclick=()=>{const e=$('#lock-extra');e.hidden=!e.hidden;$('#lock-plus').textContent=e.hidden?'+':'−'};
 </script>
 </body>
 </html>

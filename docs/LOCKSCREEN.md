@@ -1,5 +1,10 @@
 # Maze OS — Tela de bloqueio
 
+> **Nota (2026-12-04):** o desenho de card ambiental descrito nas
+> seções abaixo foi substituído pela tela estilo iOS + autenticação
+> mínima documentada em "Tela de bloqueio refeita (v20–v22)" no fim
+> deste arquivo. As seções antigas ficam como histórico.
+
 Referência visual: `workspace/user/files/1000002844_12_5nws.jpg`
 (papel de parede fotográfico ambiente + cartão inferior branco com
 dia em tipografia display, mensagem, resumo do sistema e ícones).
@@ -70,3 +75,132 @@ dia em tipografia display, mensagem, resumo do sistema e ícones).
   e **customizado**: escolha uma cor e o sistema gera o ambiente.
 - O papel de parede customizado nunca sai da área dedicada:
   não afeta homescreen, apps ou Recentes.
+
+## Tela de bloqueio refeita (v20–v22, 2026-12-04) — SUBSTITUI o card ambiental acima
+
+O print do usuário mostrava a tela de PIN com TUDO ao mesmo tempo:
+abas PIN/Senha/Rosto/Digital, ícone de digital no teclado + botão
+grande abaixo, textos "IMPRESSÃO DIGITAL" / "Toque no sensor" e o
+"PIN de demonstração: 1234" escrito na tela. O card ambiental da
+tela inicial ("S EXTA" cortado, saudação, estatísticas) também foi
+considerado ridículo. Tudo abaixo substitui esse desenho.
+
+### Regra central
+A tela de bloqueio mostra APENAS os métodos configurados em
+Ajustes — nunca todas as opções juntas. Minimalismo extremo: só o
+método ativo, sem textos explicativos, sem elementos duplicados, sem
+o PIN escrito em lugar nenhum. Valores de demo (PIN `1234`, senha
+`maze`) continuam valendo, mas nunca aparecem em nenhuma tela.
+
+### Tela inicial estilo iOS (substitui o card ambiental)
+- Sem card: sem caixa de dia da semana, sem saudação, sem bloco de
+  estatísticas. No lugar: **data + relógio grande no topo**,
+  notificações abaixo, atalhos nos cantos inferiores.
+- **Relógio personalizável** em Ajustes › Bloqueio de tela: fonte
+  (Grotesk/Inter/Mono), tamanho (Pequeno/Médio/Grande), cor
+  (Claro/Escuro/Cinza) e peso (Fino/Normal/Negrito).
+- **Atalhos iOS:** telefone (canto inferior esquerdo) e câmera
+  (canto inferior direito). A câmera abre direto da tela de
+  bloqueio, sem desbloquear (como no iOS); o telefone abre o
+  discador após o desbloqueio.
+- **Notificações deslizáveis:** um cartão por notificação, com
+  horário de chegada ("agora", "há 5 min", "ontem, 11:03") e ordem
+  por urgência (chamadas perdidas > mensagens > emails > resto).
+  Arrastar o cartão para o lado dispensa a notificação.
+- **Privacidade:** com a chave "Exibir conteúdo privado" DESLIGADA
+  (padrão), o cartão mostra só ícone, app e horário. Com ela
+  LIGADA, mostra título + texto. Nunca os dois formatos ao mesmo
+  tempo — ícones discretos OU resumos, nunca os dois.
+
+### Autenticação mínima
+- Padrão: PIN como método principal (teclado + bolinhas, sem abas).
+- Troca de método: UM único controle discreto ("Outro método"),
+  que só aparece se mais de um método estiver configurado.
+- Digital: UM único sensor discreto (40 px), só se houver digital
+  registrada; sem rótulo, sem texto, sem botão grande.
+- Rosto: só o ícone discreto no topo, se houver rosto registrado;
+  o selo de check continua pequeno (48 px) e some sozinho.
+- Trava de 15 s após 3 erros continua valendo.
+- Auto-desbloqueio obedece às chaves em todo o sistema: PIN/senha
+  (padrão SIM — vai direto ao launcher; com NÃO, o código correto
+  pede confirmação "Desbloquear") e rosto (padrão NÃO — o rosto só
+  pré-autentica e o swipe entra; com SIM, vai direto ao launcher).
+
+### Primeiro desbloqueio após ligar/reiniciar — A SENHA É EXIGIDA
+- Ao ligar/reiniciar (no PWA: ao abrir após o boot), digital e
+  rosto ficam DESATIVADOS até o primeiro desbloqueio com a senha
+  alfanumérica (`maze`). Implementado como flag de boot: enquanto
+  ativa, o indicador de rosto mostra indisponível e o sensor de
+  digital não desbloqueia; a tela de autenticação mostra só o campo
+  de senha. Após o primeiro desbloqueio com a senha, a biometria
+  volta a funcionar normalmente.
+- Depois da animação do labirinto, a tela de bloqueio já nasce
+  nesse estado de "primeiro desbloqueio".
+
+### Ajustes › Bloqueio de tela (com portão)
+- **Portão: SOMENTE a senha alfanumérica** — o PIN não abre as
+  configurações de segurança, nem digital ou rosto.
+- Privacidade: "Exibir conteúdo privado das notificações com a tela
+  bloqueada" (padrão NÃO) + "Ícones de notificações".
+- Tempo de bloqueio: 15 s / 30 s / 1 min / 2 min / 5 min / 10 min /
+  30 min / Nunca (padrão 30 s; controla o travamento por
+  inatividade).
+- Opções de segurança: métodos disponíveis (deslizar para cima,
+  PIN, senha alfanumérica — configuráveis, ao menos um ligado).
+- "Desbloquear a tela automaticamente ao inserir PIN ou senha
+  alfanumérica" (padrão SIM).
+- "Bloquear a tela ao pressionar o botão power": "Imediatamente"
+  (padrão) ou "Após 5 s ao escurecer".
+- Relógio da tela de bloqueio (fonte, tamanho, cor, peso).
+- Alterar PIN e Alterar senha (pelo fluxo de 3 passos, abaixo).
+
+### Ajustes › Biometria (com portão)
+- **Portão: senha alfanumérica — ou a senha-mestre, quando
+  definida** (a senha-mestre substitui a alfanumérica aqui;
+  Bloqueio de tela continua com a alfanumérica). PIN, digital e
+  rosto nunca abrem.
+- Impressões digitais: registro e validação em 3 passos guiados
+  (simulação), até 4 registros, com lista e remoção. Padrão: 1
+  digital registrada (demo).
+- "Exigir digital durante compras na Maze Store" (padrão NÃO).
+- "Desbloquear automaticamente com o rosto" (padrão NÃO).
+- Reconhecimento facial: registro em 3 passos, até 2 registros —
+  o segundo foca em aprimorar o primeiro e é opcional. Padrão: 1
+  rosto registrado (demo).
+- "Aumentar o brilho durante o reconhecimento facial" (padrão NÃO).
+- Remover digitais / remover rosto cadastrado.
+
+### Senha-mestre (v22, 2026-12-04)
+- Nova opção "Senha-mestre" em Ajustes › Biometria. Sem ela,
+  ninguém altera NADA em Biometria: qualquer alteração (cadastrar/
+  remover digital, cadastrar/remover rosto, qualquer chave) exige
+  a senha-mestre — ela é o portão da seção.
+- **NADA passa por cima dela:** sem desvio por PIN, digital,
+  rosto, recuperação ou redefinição. Não existe "esqueci a senha".
+  A única forma de alterá-la é digitando a senha-mestre atual +
+  o fluxo de 3 passos para a nova.
+- Estado inicial: NENHUMA senha-mestre definida (mostra "Não
+  definida" + "Definir senha-mestre"). A primeira definição passa
+  pelo portão atual (senha alfanumérica) + o fluxo de 3 passos.
+  Depois de definida, a senha-mestre passa a ser o portão de
+  Biometria.
+- A senha-mestre NÃO desbloqueia o aparelho (o desbloqueio
+  continua com PIN/senha/rosto/digital conforme as regras); ela
+  protege as ALTERAÇÕES de segurança.
+
+### Fluxo de 3 passos para TODAS as senhas (v22)
+Vale para criar OU alterar qualquer uma das três senhas
+(senha-mestre, PIN, senha alfanumérica), em qualquer lugar do
+sistema:
+1. **Escolher** a nova senha (PIN: 4 dígitos; demais: mínimo de
+   4 caracteres).
+2. **Confirmar** (redigitar; tem que coincidir — se não coincidir,
+   volta ao passo 1 com erro).
+3. **Alerta OBRIGATÓRIO com cooldown de 5 s** informando o risco
+   de perder o acesso ao aparelho, aos dados e aos ajustes. O
+   botão de confirmação fica DESATIVADO por 5 s, com contagem
+   regressiva visível; só depois dos 5 s o usuário pode confirmar
+   e a senha é salva.
+- Para ALTERAR, há um passo 0: digitar a senha atual primeiro.
+- Os valores de demo (PIN `1234`, senha `maze`) continuam até
+  serem alterados por esse fluxo.

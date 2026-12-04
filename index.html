@@ -20,7 +20,7 @@
          domínio dela. Por isso esta página só oferece o botão "Instalar"
          quando o Chrome dispara beforeinstallprompt de verdade; em qualquer
          outro contexto, o cartão é um aviso honesto — sem caminho inventado. -->
-    <meta name="maze-version" content="18" />
+    <meta name="maze-version" content="22" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, instalável em tela cheia." />
     <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F7F8F8" media="(prefers-color-scheme: light)" />
@@ -237,6 +237,21 @@
       .ramline.crit .ram-val { color: var(--red); }
       .ramline .ram-val { flex: none; font-variant-numeric: tabular-nums; }
       .statusbar .sb-time { min-width: 56px; font-variant-numeric: tabular-nums; }
+      /* Statusbar: relogio e icones agrupados num so bloco, com margem
+         segura (10px) entre os itens — sem o sensor no meio e sem
+         empurrar os icones para a borda oposta. */
+      .phone .statusbar .sensor { display: none; }
+      .statusbar .sb-cluster { display: flex; align-items: center; gap: 10px; }
+      .phone .statusbar .sb-btn { margin-left: 0; }
+      .statusbar .sb-keys { margin-left: auto; }
+      .sb-mini { background: none; border: 0; padding: 6px 2px; margin: -6px -2px; cursor: pointer; color: inherit; display: flex; align-items: center; gap: 6px; min-height: 36px; }
+      .sb-popover { position: absolute; top: calc(56px + var(--sat)); right: 12px; z-index: 48; width: min(300px, calc(100vw - 24px)); background: var(--bg); border-radius: 16px; padding: 14px 16px; display: none; }
+      .sb-popover.show { display: block; }
+      .sb-popover h4 { margin: 0 0 6px; font: 700 15px "Space Grotesk"; display: flex; align-items: center; gap: 8px; }
+      .sb-popover h4 button { margin-left: auto; background: none; border: 0; cursor: pointer; color: var(--ink-2); font-size: 16px; padding: 2px 6px; }
+      .sb-popover .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 3px 0; }
+      .sb-popover .row span:first-child { color: var(--ink-2); }
+      .sb-popover .row b { font-weight: 600; text-align: right; }
       .statusbar .sensor { margin: 0 auto 3px; width: 86px; height: 22px; border-radius: 12px; background: var(--tile-dark); opacity: .92; box-shadow: none; position: relative; }
       .statusbar .sensor::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: rgba(140,150,155,.55); }
       .statusbar .sb-icons { display: flex; align-items: center; gap: 6px; min-width: 76px; justify-content: flex-end; }
@@ -264,6 +279,19 @@
       .editing .widget .minus { display: flex; }
       .editing .widget .w-label { margin-left: 30px; transition: margin .25s; }
       .widget.gone { display: none; }
+      /* Launcher Maze: slot que segura o lugar do widget removido */
+      .widget-slot { border-radius: var(--r5); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); cursor: pointer; min-height: 96px; }
+      .widget-slot.span4 { grid-column: span 4; }
+      .widget-slot.span2 { grid-column: span 2; }
+      .widget-slot .plus { font-size: 22px; font-weight: 300; }
+      .widget-slot span { font-size: 12px; font-weight: 600; }
+      .app .badge.dot { min-width: 9px; width: 9px; height: 9px; padding: 0; font-size: 0; border-radius: 50%; }
+      .apps-icon-btn { border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; background: var(--surface); color: var(--ink-2); padding: 0; margin-left: 4px; }
+      .folder-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; }
+      .folder-apps > div { position: relative; }
+      .folder-apps .fminus { position: absolute; top: -6px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; border: 0; font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
+      .lock-layout .minus { display: none !important; }
+      @media (orientation: landscape) { .phone.lock-portrait { width: min(430px, 100vw); margin-left: auto; margin-right: auto; } }
 
       /* Widget relógio */
       .w-clock .big { font-family: "Space Grotesk"; font-size: clamp(38px, 11.7cqw, 62px); font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
@@ -1050,25 +1078,33 @@
       .lock-clock { font-family: "Space Grotesk"; font-weight: 700; font-size: clamp(64px, 19.5cqw, 96px); line-height: 1; letter-spacing: -.03em; color: #241F16; margin-top: 18px; font-variant-numeric: tabular-nums; }
       .lock-clock small { font-size: .38em; font-weight: 500; color: rgba(36,31,22,.55); letter-spacing: 0; }
       .lock-date { font-size: 15px; font-weight: 600; color: rgba(36,31,22,.78); margin-top: 6px; text-transform: capitalize; }
-      .lock-notifs { display: flex; gap: 10px; margin-top: 18px; }
-      .lock-notif { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(252,250,245,.82); color: #27241E; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-      .lock-notif svg { width: 24px; height: 24px; }
-      .lock-notif .ln-badge { position: absolute; top: -3px; right: -3px; min-width: 19px; height: 19px; border-radius: 10px; background: var(--red); color: #fff; font: 700 10.5px "Inter"; display: flex; align-items: center; justify-content: center; padding: 0 5px; }
       .lock-spacer { flex: 1; min-height: 12px; }
-      /* Cartão de resumo — o elemento-assinatura da referência */
-      .lock-card { background: #FCFAF5; color: #27241E; border-radius: 30px; padding: 20px 20px 16px; box-shadow: 0 22px 48px rgba(50,38,16,.22); }
-      .lock-day { display: flex; align-items: center; gap: 12px; }
-      .lock-day .day-box { width: 56px; height: 56px; flex: none; border: 3px solid #27241E; display: flex; align-items: center; justify-content: center; font: 700 36px "Space Grotesk"; line-height: 1; }
-      .lock-day .day-rest { font: 700 clamp(26px, 8cqw, 36px) "Space Grotesk"; letter-spacing: .015em; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
-      .lock-day .day-more { font: 500 14px "IBM Plex Mono", monospace; color: #5D574B; letter-spacing: .08em; }
-      .lock-day .day-plus { width: 42px; height: 42px; min-height: 42px; flex: none; border-radius: 50%; border: 0; background: #8A6D4A; color: #FCFAF5; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
-      .lock-cols { display: flex; gap: 16px; margin-top: 14px; align-items: flex-start; }
-      .lock-summary { flex: 1; min-width: 0; font: 400 12.5px/1.65 "IBM Plex Mono", monospace; color: #4A4436; margin: 0; text-transform: lowercase; }
-      .lock-stats { flex: none; text-align: right; font: 600 11px/1.9 "IBM Plex Mono", monospace; letter-spacing: .04em; color: #27241E; }
-      .lock-stats span { display: block; white-space: nowrap; }
-      .lock-card-icons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
-      .lock-card-icons .lci { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #FCFAF5; }
-      .lock-card-icons .lci svg { width: 24px; height: 24px; }
+      /* Notificacoes estilo iOS: cartoes deslizaveis, com horario de
+         chegada e ordem de urgencia (chamadas perdidas > mensagens >
+         emails > resto). Conteudo privado so com a chave ligada; com ela
+         desligada, o cartao mostra so icone, app e horario. */
+      .lock-ncards { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+      .lock-ncard { display: flex; gap: 10px; align-items: flex-start; background: rgba(252,250,245,.88); color: #27241E; border-radius: 18px; padding: 10px 12px; cursor: pointer; touch-action: pan-y; user-select: none; will-change: transform, opacity; }
+      .lock-ncard .lnc-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+      .lock-ncard .lnc-ic svg { width: 19px; height: 19px; }
+      .lock-ncard .lnc-body { flex: 1; min-width: 0; }
+      .lock-ncard .lnc-top { display: flex; align-items: baseline; gap: 8px; }
+      .lock-ncard .lnc-top b { font: 600 13px "Inter"; }
+      .lock-ncard .lnc-time { margin-left: auto; font: 500 11px "Inter"; color: var(--ink-2); white-space: nowrap; }
+      .lock-ncard .lnc-title { font: 600 13px "Inter"; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lock-ncard .lnc-text { font: 400 12.5px/1.45 "Inter"; color: var(--ink-2); margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .lock-ncard.dismissing { transition: transform .25s ease, opacity .25s ease; }
+      /* Atalhos inferiores estilo iOS: telefone e camera nos cantos */
+      .lock-bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 14px; }
+      .lock-bottom .lock-swipe { margin-top: 0; }
+      .lock-shortcut { width: 52px; height: 52px; min-height: 52px; border-radius: 50%; border: 0; background: rgba(252,250,245,.85); color: #27241E; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .18s; }
+      .lock-shortcut svg { width: 25px; height: 25px; }
+      .lock-shortcut:active { transform: scale(.9); }
+      .lt-face.unavail { opacity: .35; }
+      .lt-face.unavail .lf-dot { display: none; }
+      /* Camera aberta a partir do bloqueio: a tela de bloqueio some, mas
+         o aparelho continua travado por baixo. */
+      .lockscreen.cam-open { opacity: 0; pointer-events: none; }
       .lock-swipe { display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: 14px; color: rgba(36,31,22,.85); background: none; border: 0; cursor: pointer; font: 600 11.5px "Inter"; letter-spacing: .06em; padding: 4px 10px; align-self: center; }
       .lock-swipe svg { animation: swipe-bob 1.8s ease-in-out infinite; }
       @keyframes swipe-bob { 0%,100% { transform: translateY(2px); opacity: .55; } 50% { transform: translateY(-3px); opacity: 1; } }
@@ -1082,10 +1118,38 @@
       .lock-auth-head .la-ic { width: 58px; height: 58px; margin: 0 auto 8px; border-radius: 50%; background: var(--surface-2); display: flex; align-items: center; justify-content: center; }
       .lock-auth-head h3 { font: 700 21px "Space Grotesk"; margin: 0; }
       .lock-auth-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-3); }
-      .lock-methods { display: flex; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 4px; margin: 16px auto 4px; max-width: 340px; width: 100%; }
-      .lock-methods button { flex: 1; border: 0; background: none; cursor: pointer; border-radius: 999px; padding: 8px 2px; font: 600 12px "Inter"; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; }
-      .lock-methods button svg { width: 19px; height: 19px; }
-      .lock-methods button.on { background: var(--tile-dark); color: var(--tile-dark-ink); }
+      [hidden] { display: none !important; }
+      /* Autenticacao minima: so o metodo ativo. Um sensor discreto de
+         digital e UM controle "Outro metodo" - nunca as 4 abas. */
+      .lock-fp-mini { align-self: center; width: 40px; height: 40px; min-height: 40px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink-2); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; margin-top: 14px; transition: transform .18s, background .18s, color .18s; }
+      .lock-fp-mini svg { width: 22px; height: 22px; }
+      .lock-fp-mini:active { transform: scale(.9); }
+      .lock-fp-mini.scanning { animation: finger-pulse 1s ease-in-out infinite; color: var(--green); }
+      .lock-fp-mini.ok { background: var(--green-bg); color: var(--green); }
+      .lock-alt { align-self: center; border: 0; background: none; cursor: pointer; font: 600 13px "Inter"; color: var(--ink-2); padding: 10px 16px; margin-top: 4px; }
+      .lock-confirm { align-self: center; width: 100%; max-width: 320px; margin-top: 12px; }
+      /* Portao de senha e registros de biometria (Ajustes) */
+      .set-back { border: 0; background: none; cursor: pointer; font: 600 13px "Inter"; color: var(--ink-2); padding: 6px 0 10px; }
+      .enroll-steps { display: flex; gap: 6px; margin: 8px 0; }
+      .enroll-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); }
+      .enroll-steps i.done { background: var(--green); }
+      .bio-prompt { position: absolute; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+      .bio-prompt.show { display: flex; }
+      .bio-prompt-card { background: var(--bg); border-radius: 22px; padding: 22px 18px; text-align: center; max-width: 300px; width: 88%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .bio-prompt-card h3 { font: 700 17px "Space Grotesk"; margin: 0; }
+      .bio-prompt-card p { font: 500 13px "Inter"; color: var(--ink-2); margin: 0; }
+      /* Fluxo de 3 passos para senhas (mestre, PIN, alfanumerica) */
+      .pw-flow { position: absolute; inset: 0; z-index: 71; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.5); }
+      .pw-flow.show { display: flex; }
+      .pw-flow-card { background: var(--bg); border-radius: 22px; padding: 22px 18px; text-align: center; max-width: 320px; width: 88%; display: flex; flex-direction: column; gap: 10px; }
+      .pw-flow-card h3 { font: 700 17px "Space Grotesk"; margin: 0; }
+      .pw-flow-card p { font: 500 13px "Inter"; color: var(--ink-2); margin: 0; }
+      .pw-flow-card .field { width: 100%; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 0; color: var(--ink); text-align: center; font-size: 16px; }
+      .pw-flow-card .lock-msg { min-height: 18px; }
+      .pw-flow-card .pw-steps { display: flex; gap: 6px; }
+      .pw-flow-card .pw-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-2); }
+      .pw-flow-card .pw-steps i.done { background: var(--green); }
+      .pw-flow-card .btn[disabled] { opacity: .45; }
       .lock-panel { display: none; flex-direction: column; align-items: center; flex: 1; padding-top: 14px; min-height: 0; }
       .lock-panel.on { display: flex; }
       .pin-dots { display: flex; gap: 14px; margin: 8px 0 4px; }
@@ -1103,18 +1167,8 @@
       .shake { animation: shake-x .42s ease; }
       @keyframes shake-x { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-11px); } 38% { transform: translateX(10px); } 58% { transform: translateX(-7px); } 78% { transform: translateX(5px); } }
       .lock-pass { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-      .bio-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 12px; }
-      .face-frame { width: 148px; height: 148px; position: relative; display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
-      .face-frame svg { width: 118px; height: 118px; }
-      .face-frame .scanline { position: absolute; left: 10px; right: 10px; height: 3px; border-radius: 2px; background: var(--accent); opacity: 0; }
-      .face-frame.scanning .scanline { opacity: 1; animation: scan-y 1.1s ease-in-out infinite alternate; }
-      @keyframes scan-y { from { top: 14px; } to { top: 132px; } }
-      .finger-btn { width: 118px; height: 118px; min-height: 118px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; position: relative; }
-      .finger-btn svg { width: 74px; height: 74px; }
-      .finger-btn.scanning { animation: finger-pulse 1s ease-in-out infinite; color: var(--accent); }
       @keyframes finger-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
       .lock-cancel { align-self: center; border: 0; background: none; cursor: pointer; font: 600 13.5px "Inter"; color: var(--ink-2); padding: 10px 16px; display: flex; align-items: center; gap: 6px; }
-      .lock-secure { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--ink-3); margin-top: 2px; text-align: center; }
       /* Área de papel de parede nos Ajustes */
       .wp-preview { height: 118px; border-radius: 20px; background-size: cover; background-position: center; position: relative; overflow: hidden; margin-bottom: 10px; }
       .wp-preview span { position: absolute; left: 12px; bottom: 10px; font: 700 21px "Space Grotesk"; color: #241F16; background: rgba(252,250,245,.75); padding: 2px 10px; border-radius: 10px; }
@@ -1123,16 +1177,11 @@
       .wp-swatches button.on { outline: 3px solid var(--accent); outline-offset: 2px; }
       @container (max-height: 740px) {
         .lock-clock { font-size: clamp(54px, 17cqw, 76px); margin-top: 10px; }
-        .lock-card { padding: 15px 16px 12px; }
         .pin-grid button { height: 54px; width: 66px; min-height: 54px; }
         .pin-grid { grid-template-columns: repeat(3, 66px); gap: 8px 12px; }
-        .face-frame { width: 118px; height: 118px; } .face-frame svg { width: 94px; height: 94px; }
-        .finger-btn { width: 96px; height: 96px; min-height: 96px; }
       }
       @container (max-height: 560px) {
         .lock-main { padding-top: calc(44px + var(--sat)); }
-        .lock-notifs { margin-top: 10px; } .lock-notif { width: 40px; height: 40px; }
-        .lock-cols { margin-top: 9px; } .lock-summary { display: none; }
         .lock-auth { padding-top: calc(40px + var(--sat)); }
         .lock-auth-head .la-ic { display: none; }
         .pin-grid button { height: 46px; width: 60px; min-height: 46px; font-size: 20px; }
@@ -1200,8 +1249,6 @@
       .pagebar .dot.on { background: var(--ink); }
       :focus-visible { outline: 3px solid var(--surface-4); outline-offset: 2px; }
       .progress i, .prog-sm i { background: var(--ink); }
-      .face-frame .scanline { background: var(--ink); }
-      .finger-btn.scanning { color: var(--ink); }
       .wp-swatches button.on { outline: 3px solid var(--ink); outline-offset: 2px; }
 
       /* Dock flat no tom do sistema (sem pílula preta) */
@@ -1252,16 +1299,6 @@
       .lockscreen.wall-dark .lock-toprow { color: #EEF1F2; }
       .lockscreen.wall-dark .lock-date { color: rgba(238,241,242,.75); }
       .lockscreen.wall-dark .lock-swipe { color: rgba(238,241,242,.9); }
-      .lock-notifs { margin: 0 0 12px; }
-      .lock-notif { width: 44px; height: 44px; background: rgba(252,250,245,.88); }
-      .lock-card { position: relative; border-radius: 20px; padding: 24px 20px 16px; box-shadow: none; background: #FFFFFF; color: #191B1D; margin-top: 30px; }
-      .lock-day .day-box { border-color: #191B1D; color: #191B1D; }
-      .lock-day .day-rest { color: #191B1D; }
-      .lock-day .day-more { color: #6A7074; }
-      .day-notch { position: absolute; top: 0; right: 30px; transform: translateY(-50%); width: 56px; height: 56px; min-height: 56px; border-radius: 50%; border: 0; background: #8A6D4A; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
-      .day-notch span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #FFFFFF; color: #FFFFFF; font: 400 21px/30px "Inter"; display: block; text-align: center; }
-      .lock-summary { color: #43484C; }
-      .lock-stats { color: #191B1D; }
       .lock-swipe { color: rgba(36,31,22,.88); }
 
       /* ============ CÂMERA — FULLSCREEN (navegação estilo iPhone) ============ */
@@ -1324,15 +1361,6 @@
          MAZE OS v0.8 — GALERIA ONE UI · ÍCONES DE BLOQUEIO DISCRETOS ·
          TECLADO NATIVO COM MODO SEGURO
          ================================================================ */
-      /* Ícones da tela de bloqueio: metade do tamanho (44px -> 20px),
-         fixados à borda inferior esquerda do cartão, quase tom sobre tom */
-      .lock-card { padding-bottom: 24px; }
-      .lock-notifs { position: absolute; left: 16px; bottom: 13px; display: flex; gap: 5px; margin: 0; z-index: 3; }
-      /* min-height: 20px vence a regra global de botões (2rem), que
-         esticava o ícone de 20px para 32px de altura — um oval vertical */
-      .lock-notif { width: 20px; height: 20px; min-height: 20px; flex: none; background: rgba(25,27,29,.07); color: #6A7074; }
-      .lock-notif svg { width: 11px; height: 11px; }
-      .lock-notif .ln-badge { top: -4px; right: -4px; min-width: 13px; height: 13px; font-size: 8.5px; padding: 0 3px; border-radius: 7px; }
 
       /* Galeria estilo One UI: grade colada agrupada por data, álbuns,
          histórias e barra de navegação inferior própria do app */
@@ -1448,27 +1476,6 @@
       .lock-swipe.ready { color: var(--green); font-weight: 700; }
       .lockscreen.wall-dark .lock-swipe.ready { color: var(--green); }
 
-      /* Leitor de digitais logo abaixo do PIN / da senha */
-      .lock-finger-dock { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 16px; }
-      .finger-dock-btn { width: 62px; height: 62px; min-height: 62px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .18s, background .18s; }
-      .finger-dock-btn svg { width: 36px; height: 36px; }
-      .finger-dock-btn:active { transform: scale(.92); background: var(--surface-3); }
-      .finger-dock-btn.scanning { animation: finger-pulse 1s ease-in-out infinite; color: var(--green); }
-      .finger-dock-btn.ok { background: var(--green-bg); color: var(--green); }
-      .finger-dock-label { font: 600 11px "Inter"; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
-      .finger-dock-msg { min-height: 17px; font-size: 12px; font-weight: 600; color: var(--ink-3); margin: 0; text-align: center; }
-      .finger-dock-msg.ok { color: var(--green); } .finger-dock-msg.err { color: var(--red); }
-      @container (max-height: 740px) {
-        .lock-finger-dock { margin-top: 10px; }
-        .finger-dock-btn { width: 54px; height: 54px; min-height: 54px; }
-        .finger-dock-btn svg { width: 31px; height: 31px; }
-      }
-      @container (max-height: 560px) {
-        .lock-finger-dock { margin-top: 8px; gap: 4px; }
-        .finger-dock-btn { width: 46px; height: 46px; min-height: 46px; }
-        .finger-dock-btn svg { width: 27px; height: 27px; }
-        .finger-dock-label { display: none; }
-      }
 
       /* ================================================================
          MAZE OS v0.10 — CORREÇÃO VISUAL GERAL (todos os setores)
@@ -1760,16 +1767,14 @@
       <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
 
       <div class="statusbar">
-        <span class="sb-time"><span class="live-dot sm" aria-hidden="true"></span><span id="sbTime">--:--</span></span>
-        <span class="sensor" aria-hidden="true"></span>
-        <button class="sb-btn" id="sbIcons" aria-label="Abrir gaveta de atalhos e notificações">
-          <svg id="sbSignal" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4" opacity=".32"/></g></svg>
-          <span id="sbNet" style="font:700 11px 'Space Grotesk'">5G</span>
-          <svg id="sbWifi" width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>
-          <span id="sbBt" title="Bluetooth ligado" style="display:flex"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bt"/></svg></span>
-          <span id="sbBattPct" style="font-size:12.5px;font-variant-numeric:tabular-nums"></span>
-          <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="sbBatt" x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
-        </button>
+        <span class="sb-cluster">
+          <span class="sb-time"><span class="live-dot sm" aria-hidden="true"></span><span id="sbTime">--:--</span></span>
+          <span class="sb-btn" id="sbIcons" aria-label="Abrir gaveta de atalhos e notificações">
+            <button class="sb-mini" id="sbNetBtn" aria-label="Detalhes da rede"><svg id="sbSignal" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4" opacity=".32"/></g></svg><span id="sbNet" style="font:700 11px 'Space Grotesk'">5G</span><svg id="sbWifi" width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+            <span id="sbBt" title="Bluetooth ligado" style="display:flex"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bt"/></svg></span>
+            <button class="sb-mini" id="sbBattBtn" aria-label="Detalhes da bateria"><span id="sbBattPct" style="font-size:12.5px;font-variant-numeric:tabular-nums"></span><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="sbBatt" x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg></button>
+          </span>
+        </span>
         <!-- Teclas laterais simuladas (v18): volume e energia. A energia:
              toque bloqueia na hora; segurar abre o menu de energia. -->
         <span class="sb-keys">
@@ -1777,6 +1782,7 @@
           <button class="sb-key-btn" id="sbPowerBtn" aria-label="Tecla lateral: toque para bloquear, segure para abrir o menu de energia"><svg width="16" height="16"><use href="#i-power"/></svg></button>
         </span>
       </div>
+      <div class="sb-popover" id="sbPopover" role="dialog" aria-label="Detalhes do sistema"></div>
 
       <!-- Linha de RAM: consumo atual (sistema + apps abertos) -->
       <div class="ramline" id="ramLine" aria-label="Consumo atual de memória RAM">
@@ -1862,12 +1868,27 @@
               </div>
               <div class="apps" id="appsP2"></div>
             </section>
+
+            <!-- Página de mídia (opcional, ligada em Ajustes › Launcher) -->
+            <section class="page" data-page="2" id="mediaPage" hidden aria-label="Mídia">
+              <div class="widgets">
+                <div class="widget span4 raised w-media" data-widget="media">
+                  <p class="w-label">Mídia Maze</p>
+                  <div class="disp" style="font-size:20px;font-weight:700">Hoje no Maze</div>
+                  <p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-3)">Notícias, música e vídeos do aparelho — sem conta, sem rastreamento.</p>
+                  <div class="fact"><span>Destaque</span><b>Kernel 6.12 LTS no emulador</b></div>
+                  <div class="fact"><span>Música</span><b>Maze Player · equalizador</b></div>
+                </div>
+              </div>
+              <div class="apps" id="appsMedia"></div>
+            </section>
           </div>
         </div>
 
         <div class="pagebar">
           <button class="dot on" data-goto="0" aria-label="Página 1"></button>
           <button class="dot" data-goto="1" aria-label="Página 2"></button>
+          <button class="apps-icon-btn" id="appsIconBtn" hidden aria-label="Biblioteca de apps"><svg width="15" height="15" viewBox="0 0 16 16"><g fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.6"/></g></svg></button>
           <button class="search-pill raised-sm" id="searchPill" aria-label="Buscar apps"><svg width="13" height="13"><use href="#i-search"/></svg></button>
         </div>
         <nav class="dock" id="dock" aria-label="Dock"></nav>
@@ -1987,6 +2008,42 @@
         </div>
       </div>
 
+      <!-- ===== PAINEL DA TELA INICIAL (toque num canto vazio) ===== -->
+      <div class="overlay sheet-wrap" id="launcherPanelOverlay" role="dialog" aria-label="Opções da tela inicial">
+        <div class="scrim" data-close="launcherPanel"></div>
+        <div class="sheet raised">
+          <div class="grab"></div>
+          <h3>Tela inicial</h3>
+          <p class="sub">Launcher Maze — toque num canto vazio para abrir este painel.</p>
+          <div class="list" id="launcherPanelList">
+            <div class="list-row" id="lpWidgets" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-plus"/></svg></span><div class="grow"><b>Adicionar widget</b><span>relógio, pilha, pacotes, foco, privacidade, notas</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpFolder" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-folder"/></svg></span><div class="grow"><b>Criar pasta</b><span>agrupar apps numa pasta da tela inicial</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpGrid" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-sliders"/></svg></span><div class="grow"><b>Grade da tela inicial</b><span id="lpGridVal">4 × 5</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpSettings" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-gear"/></svg></span><div class="grow"><b>Ajustes do launcher</b><span>grade, selos, pastas, aparência e gestos</span></div><span class="chev">›</span></div>
+          </div>
+          <div id="lpFolderCreate" hidden style="margin-top:10px">
+            <input class="field" id="lpFolderName" data-nodrag placeholder="Nome da pasta" maxlength="24" />
+            <button class="btn primary block" id="lpFolderCreateBtn" style="margin-top:8px">Criar pasta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PASTA DO LAUNCHER ===== -->
+      <div class="overlay sheet-wrap" id="folderSheetOverlay" role="dialog" aria-label="Pasta">
+        <div class="scrim" data-close="folderSheet"></div>
+        <div class="sheet raised">
+          <div class="grab"></div>
+          <h3 id="folderSheetTitle">Pasta</h3>
+          <p class="sub" id="folderSheetSub"></p>
+          <div class="folder-apps" id="folderApps"></div>
+          <div id="folderPicker" hidden style="margin-top:12px"></div>
+          <div class="btn-row" style="margin-top:14px">
+            <button class="btn raised" id="folderAddBtn">Adicionar apps</button>
+            <button class="btn raised" id="folderDeleteBtn">Excluir pasta</button>
+          </div>
+        </div>
+      </div>
+
       <!-- ===== TELA DE APP ===== -->
       <div class="appview" id="appView" role="dialog" aria-label="Aplicativo">
         <div class="app-head">
@@ -2009,26 +2066,17 @@
               <svg width="17" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4"/></g></svg>
               <svg width="15" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>
               <svg width="24" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.2"/><rect x="2.2" y="2.2" width="13" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
-              <span class="lt-time"><span id="lockClock">--:--</span><small id="lockClockSec">:--</small></span>
             </span>
           </div>
           <div class="lock-date" id="lockDate">—</div>
+          <div class="lock-clock" id="lockBigClock">--:--</div>
+          <div class="lock-ncards" id="lockNotifCards" aria-label="Notificações"></div>
           <div class="lock-spacer"></div>
-          <div class="lock-card">
-            <button class="day-notch" id="lockMoreBtn" aria-label="Desbloquear"><span>+</span></button>
-            <div class="lock-day">
-              <span class="day-box" id="lockDayBox">–</span>
-              <span class="day-rest" id="lockDayRest">—</span>
-              <span class="day-more">mais</span>
-            </div>
-            <div class="lock-cols">
-              <p class="lock-summary" id="lockSummary">—</p>
-              <div class="lock-stats" id="lockStats"></div>
-            </div>
-            <div class="lock-card-icons" id="lockCardIcons" aria-hidden="true"></div>
-            <div class="lock-notifs" id="lockNotifRow" aria-label="Notificações"></div>
+          <div class="lock-bottom">
+            <button class="lock-shortcut" id="lockPhoneBtn" aria-label="Telefone"><svg><use href="#i-phone"/></svg></button>
+            <button class="lock-swipe" id="lockSwipeHint"><svg width="20" height="20"><use href="#i-chev-up"/></svg><span id="lockSwipeText">Deslize para cima</span></button>
+            <button class="lock-shortcut" id="lockCamBtn" aria-label="Câmera"><svg><use href="#i-camera"/></svg></button>
           </div>
-          <button class="lock-swipe" id="lockSwipeHint"><svg width="20" height="20"><use href="#i-chev-up"/></svg><span id="lockSwipeText">Deslize para cima</span></button>
         </div>
 
         <div class="face-check" id="faceCheck" aria-hidden="true">
@@ -2039,65 +2087,34 @@
         <div class="lock-auth" id="lockAuth">
           <div class="lock-auth-head">
             <div class="la-ic"><svg width="30" height="30"><use href="#i-lock"/></svg></div>
-            <h3 id="lockAuthTitle">Desbloquear</h3>
+            <h3 id="lockAuthTitle">Digite o PIN</h3>
             <p>Autenticação local · nada sai do aparelho</p>
-          </div>
-          <div class="lock-methods" role="tablist" aria-label="Método de desbloqueio">
-            <button data-method="pin" class="on" role="tab"><svg><use href="#i-lock"/></svg>PIN</button>
-            <button data-method="senha" role="tab"><svg><use href="#i-note"/></svg>Senha</button>
-            <button data-method="rosto" role="tab"><svg><use href="#i-face"/></svg>Rosto</button>
-            <button data-method="digital" role="tab"><svg><use href="#i-finger"/></svg>Digital</button>
           </div>
 
           <div class="lock-panel on" data-panel="pin">
             <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
-            <p class="lock-msg" id="pinMsg">Digite o PIN · desbloqueio automático</p>
+            <p class="lock-msg" id="pinMsg"></p>
             <div class="pin-grid" id="pinGrid">
               <button data-pin="1">1</button><button data-pin="2">2<small>ABC</small></button><button data-pin="3">3<small>DEF</small></button>
               <button data-pin="4">4<small>GHI</small></button><button data-pin="5">5<small>JKL</small></button><button data-pin="6">6<small>MNO</small></button>
               <button data-pin="7">7<small>PQRS</small></button><button data-pin="8">8<small>TUV</small></button><button data-pin="9">9<small>WXYZ</small></button>
-              <button class="ghost" data-pin="bio" aria-label="Usar biometria"><svg width="24" height="24"><use href="#i-finger"/></svg></button>
+              <span></span>
               <button data-pin="0">0</button>
               <button class="ghost" data-pin="del" aria-label="Apagar dígito"><svg width="26" height="26"><use href="#i-del"/></svg></button>
             </div>
-            <div class="lock-finger-dock">
-              <button class="finger-dock-btn" data-finger-dock aria-label="Desbloquear com impressão digital"><svg><use href="#i-finger"/></svg></button>
-              <span class="finger-dock-label">Impressão digital</span>
-              <p class="finger-dock-msg" data-finger-msg>Toque no sensor para desbloquear</p>
-            </div>
-            <p class="lock-secure"><svg width="12" height="12"><use href="#i-shield"/></svg><span id="pinHint">PIN de demonstração: 1 2 3 4</span></p>
+            <button class="btn primary block lock-confirm" id="pinConfirm" hidden>Desbloquear</button>
           </div>
 
           <div class="lock-panel" data-panel="senha">
             <div class="lock-pass">
               <input class="field" id="passInput" type="password" data-nodrag placeholder="Senha alfanumérica" autocomplete="off" style="text-align:center;font-size:17px;margin:0" />
               <button class="btn primary block" id="passBtn">Desbloquear</button>
-              <p class="lock-msg" id="passMsg">Senha de demonstração: maze</p>
-              <p class="lock-secure"><svg width="12" height="12"><use href="#i-shield"/></svg>Verificação local, com limite de tentativas</p>
-            </div>
-            <div class="lock-finger-dock">
-              <button class="finger-dock-btn" data-finger-dock aria-label="Desbloquear com impressão digital"><svg><use href="#i-finger"/></svg></button>
-              <span class="finger-dock-label">Impressão digital</span>
-              <p class="finger-dock-msg" data-finger-msg>Toque no sensor para desbloquear</p>
+              <p class="lock-msg" id="passMsg"></p>
             </div>
           </div>
 
-          <div class="lock-panel" data-panel="rosto">
-            <div class="bio-stage">
-              <div class="face-frame" id="faceFrame"><svg><use href="#i-face"/></svg><span class="scanline"></span></div>
-              <p class="lock-msg" id="faceMsg">Enquadre o rosto para desbloquear</p>
-              <button class="btn primary" id="faceBtn">Reconhecer rosto</button>
-              <p class="lock-secure"><svg width="12" height="12"><use href="#i-shield"/></svg>O mapa facial nunca sai do enclave seguro</p>
-            </div>
-          </div>
-
-          <div class="lock-panel" data-panel="digital">
-            <div class="bio-stage">
-              <button class="finger-btn" id="fingerBtn" aria-label="Ler impressão digital"><svg><use href="#i-finger"/></svg></button>
-              <p class="lock-msg" id="fingerMsg">Toque no sensor para desbloquear</p>
-              <p class="lock-secure"><svg width="12" height="12"><use href="#i-shield"/></svg>A digital é comparada no aparelho, nunca enviada</p>
-            </div>
-          </div>
+          <button class="lock-fp-mini" id="lockFpMini" aria-label="Desbloquear com impressão digital" hidden><svg><use href="#i-finger"/></svg></button>
+          <button class="lock-alt" id="lockAltMethod" hidden>Outro método</button>
 
           <button class="lock-cancel" id="lockCancel"><svg width="16" height="16" style="transform:rotate(180deg)"><use href="#i-chev-up"/></svg>Voltar</button>
         </div>
@@ -2182,6 +2199,26 @@
       </div>
 
       <div class="toasts" id="toasts" aria-live="polite"></div>
+      <div class="pw-flow" id="pwFlow" role="dialog" aria-label="Definir senha" aria-hidden="true">
+        <div class="pw-flow-card">
+          <div class="pw-steps" id="pwFlowSteps"><i></i><i></i><i></i></div>
+          <h3 id="pwFlowTitle">Escolha a nova senha</h3>
+          <p id="pwFlowText"></p>
+          <input class="field secure" id="pwFlowInput" type="password" autocomplete="off" style="text-align:center" />
+          <p class="lock-msg" id="pwFlowMsg"></p>
+          <button class="btn primary block" id="pwFlowOk">Continuar</button>
+          <button class="lock-alt" id="pwFlowCancel">Cancelar</button>
+        </div>
+      </div>
+      <div class="bio-prompt" id="bioPrompt" role="dialog" aria-label="Confirmar com digital" aria-hidden="true">
+        <div class="bio-prompt-card">
+          <svg width="34" height="34"><use href="#i-finger"/></svg>
+          <h3>Confirme com a digital</h3>
+          <p>Toque no sensor para autorizar a compra na Maze Store.</p>
+          <button class="lock-fp-mini" id="bioPromptBtn" aria-label="Ler impressão digital"><svg><use href="#i-finger"/></svg></button>
+          <button class="lock-alt" id="bioPromptCancel">Cancelar</button>
+        </div>
+      </div>
       <div class="brightness-veil" id="brightVeil"></div>
       <div class="flash-veil" id="flashVeil"></div>
       <button class="home-hit" id="homeHit" aria-label="Voltar à tela inicial"></button>
@@ -2246,6 +2283,99 @@
         setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 350); }, 2600);
       }
 
+      /* ---------- Prompt de digital (compras na Maze Store) ---------- */
+      window.__mazeBioPrompt = function (done) {
+        var ov = $("#bioPrompt"); if (!ov) { done(false); return; }
+        var btn = $("#bioPromptBtn"), cancel = $("#bioPromptCancel");
+        ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+        var finished = false;
+        function close(ok) { if (finished) return; finished = true; ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true"); btn.classList.remove("scanning"); btn.classList.remove("ok"); btn.disabled = false; done(ok); }
+        btn.onclick = function () {
+          if (btn.disabled) return;
+          btn.classList.add("scanning"); btn.disabled = true;
+          setTimeout(function () { btn.classList.remove("scanning"); btn.classList.add("ok"); btn.disabled = false; setTimeout(function () { close(true); }, 260); }, 900);
+        };
+        cancel.onclick = function () { close(false); };
+      };
+      /* ---------- Fluxo de 3 passos para senhas (mestre, PIN, alfanumerica) ----------
+         Passo 1 escolhe, passo 2 confirma (tem que coincidir, senao volta
+         ao passo 1 com erro), passo 3 e o alerta obrigatorio com 5 s de
+         cooldown antes de salvar. Para ALTERAR, primeiro pede a senha
+         atual (passo 0). Nao existe recuperacao nem desvio: perder a
+         senha e perder o acesso ao aparelho, aos dados e aos ajustes. */
+      window.__mazePasswordFlow = function (kind, opts, onDone) {
+        var ov = $("#pwFlow"); if (!ov) { onDone(false); return; }
+        var labels = { master: "senha-mestre", pin: "PIN", pass: "senha alfanumérica" };
+        var label = labels[kind] || "senha";
+        var current = opts && opts.current != null ? opts.current : null;
+        var step = current != null ? 0 : 1;
+        var first = "", finished = false, coolTimer = null, coolLeft = 0;
+        var titleEl = $("#pwFlowTitle"), textEl = $("#pwFlowText"), inp = $("#pwFlowInput"),
+            msgEl = $("#pwFlowMsg"), okBtn = $("#pwFlowOk"), cancelBtn = $("#pwFlowCancel"),
+            stepsEl = $$("#pwFlowSteps i");
+        function close(ok, val) {
+          if (finished) return; finished = true;
+          if (coolTimer) clearInterval(coolTimer);
+          ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true");
+          okBtn.disabled = false; onDone(ok, val);
+        }
+        function err(m) { lockMsg(msgEl, m, "err"); inp.classList.add("shake"); setTimeout(function () { inp.classList.remove("shake"); }, 320); inp.value = ""; inp.focus(); }
+        function paint() {
+          stepsEl.forEach(function (x, i) { x.classList.toggle("done", step >= 1 && i < step - (current != null ? 1 : 0) + (step === 3 ? 1 : 0)); });
+          lockMsg(msgEl, "", "");
+          inp.style.display = ""; inp.value = "";
+          inp.removeAttribute("inputmode"); inp.removeAttribute("maxlength");
+          okBtn.disabled = false;
+          if (coolTimer) { clearInterval(coolTimer); coolTimer = null; }
+          if (step === 0) {
+            titleEl.textContent = "Digite a senha atual";
+            textEl.textContent = "Para alterar " + (kind === "pin" ? "o PIN" : "a " + label) + ", digite a atual primeiro.";
+            okBtn.textContent = "Continuar";
+          } else if (step === 1) {
+            titleEl.textContent = kind === "pin" ? "Escolha o novo PIN" : "Escolha a nova " + label;
+            textEl.textContent = kind === "pin" ? "4 dígitos. O PIN atual continua valendo até você confirmar a troca." : "Mínimo de 4 caracteres. A senha atual continua valendo até você confirmar a troca.";
+            if (kind === "pin") { inp.setAttribute("inputmode", "numeric"); inp.setAttribute("maxlength", "4"); }
+            okBtn.textContent = "Continuar";
+          } else if (step === 2) {
+            titleEl.textContent = "Confirme " + (kind === "pin" ? "o novo PIN" : "a nova " + label);
+            textEl.textContent = "Digite novamente, exatamente igual.";
+            if (kind === "pin") { inp.setAttribute("inputmode", "numeric"); inp.setAttribute("maxlength", "4"); }
+            okBtn.textContent = "Continuar";
+          } else {
+            titleEl.textContent = "Atenção — leia antes de confirmar";
+            textEl.textContent = "Se você perder " + (kind === "pin" ? "este PIN" : "esta " + label) + ", não conseguirá mais acessar o aparelho, os seus dados ou estes ajustes. Não existe recuperação, redefinição ou desvio — nem por PIN, digital ou rosto.";
+            inp.style.display = "none";
+            coolLeft = 5; okBtn.disabled = true; okBtn.textContent = "Confirmar (" + coolLeft + "s)";
+            coolTimer = setInterval(function () {
+              coolLeft--;
+              if (coolLeft <= 0) { clearInterval(coolTimer); coolTimer = null; okBtn.disabled = false; okBtn.textContent = "Confirmar e salvar"; }
+              else okBtn.textContent = "Confirmar (" + coolLeft + "s)";
+            }, 1000);
+          }
+          setTimeout(function () { if (step !== 3 && inp.style.display !== "none") inp.focus(); }, 200);
+        }
+        function valid(v) { return kind === "pin" ? /^\d{4}$/.test(v) : v.length >= 4; }
+        okBtn.onclick = function () {
+          if (okBtn.disabled) return;
+          if (step === 0) {
+            if (inp.value !== current) { err("Senha atual incorreta"); return; }
+            step = 1; paint(); return;
+          }
+          if (step === 1) {
+            if (!valid(inp.value)) { err(kind === "pin" ? "O PIN precisa de 4 dígitos" : "A senha precisa de ao menos 4 caracteres"); return; }
+            first = inp.value; step = 2; paint(); return;
+          }
+          if (step === 2) {
+            if (inp.value !== first) { lockMsg(msgEl, "Não coincide — volte e digite novamente", "err"); first = ""; step = 1; setTimeout(paint, 900); return; }
+            step = 3; paint(); return;
+          }
+          close(true, first);
+        };
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") okBtn.onclick(); });
+        cancelBtn.onclick = function () { close(false); };
+        ov.classList.add("show"); ov.setAttribute("aria-hidden", "false");
+        paint();
+      };
       /* ---------- Dados dos apps ---------- */
       var APPS = [
         { id: "telefone", name: "Telefone", icon: "i-phone", cat: "suite" },
@@ -2270,6 +2400,17 @@
         { id: "terminal", name: "Terminal", icon: "i-term", dark: true, cat: "sistema" }
       ];
       var byId = {}; APPS.forEach(function (a) { byId[a.id] = a; });
+      /* ---------- Launcher Maze: grade, pastas, selos, aparência ---------- */
+      var launcher = {
+        homeGrid: { c: 4, r: 5 }, libGrid: { c: 4, r: 6 }, folderGrid: { c: 3, r: 4 },
+        lockLayout: false, badges: "dot",
+        swipeDownDrawer: true, landscape: false, addNewApps: false,
+        hideApps: [], mediaPage: false, showAppsIcon: false,
+        appearance: "home+apps",
+        folders: []
+      };
+      var removedWidgets = {};
+      var currentFolder = null;
       var PAGE1 = ["calendario", "arquivos", "loja", "ajustes", "galeria", "mapas", "email", "gravador"];
       var PAGE2 = ["relogio", "notas", "calc", "contatos", "musica", "pacotes", "privacidade", "terminal"];
       var DOCK = ["telefone", "mensagens", "web", "camera"];
@@ -2280,7 +2421,7 @@
         b.setAttribute("aria-label", "Abrir " + a.name);
         b.innerHTML = '<span class="tilewrap"><span class="tile' + (a.dark ? " dark" : "") + '">' +
           '<svg width="27" height="27"><use href="#' + a.icon + '"/></svg></span>' +
-          (a.badge ? '<span class="badge">' + a.badge + "</span>" : "") + "</span>" +
+          (a.badge && launcher.badges === "number" ? '<span class="badge">' + a.badge + "</span>" : a.badge && launcher.badges === "dot" ? '<span class="badge dot"></span>' : "") + "</span>" +
           (inDock ? "" : '<span class="lbl">' + a.name + "</span>");
         b.addEventListener("click", function () { openApp(a.id); });
         return b;
@@ -2291,6 +2432,144 @@
       APPS.filter(function (a) { return a.cat === "suite"; }).forEach(function (a) { $("#libSuite").appendChild(appButton(a)); });
       APPS.filter(function (a) { return a.cat === "sistema"; }).forEach(function (a) { $("#libSystem").appendChild(appButton(a)); });
 
+      /* ---------- Launcher: grade, biblioteca, dock, pastas, painel ---------- */
+      function homeAppIds() { return PAGE1.concat(PAGE2).filter(function (id) { return launcher.hideApps.indexOf(id) === -1 && !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); }
+      function folderButton(f) {
+        var b = document.createElement("button");
+        b.className = "app"; b.dataset.folder = f.id;
+        b.setAttribute("aria-label", "Abrir pasta " + f.name);
+        b.innerHTML = '<span class="tilewrap"><span class="tile"><svg width="27" height="27"><use href="#i-folder"/></svg></span></span><span class="lbl">' + f.name + "</span>";
+        b.addEventListener("click", function () { openFolder(f.id); });
+        return b;
+      }
+      function renderDots() {
+        var bar = document.querySelector(".pagebar");
+        $$(".pagebar .dot").forEach(function (d) { d.remove(); });
+        var ref = $("#appsIconBtn") || $("#searchPill");
+        for (var i = 0; i < pageCount; i++) {
+          (function (idx) {
+            var d = document.createElement("button");
+            d.className = "dot" + (idx === state.page ? " on" : "");
+            d.dataset.goto = idx;
+            d.setAttribute("aria-label", "Página " + (idx + 1));
+            d.addEventListener("click", function () { setPage(idx); });
+            bar.insertBefore(d, ref);
+          })(i);
+        }
+        dots = $$(".pagebar .dot");
+      }
+      function renderHomeGrids() {
+        var cap = launcher.homeGrid.c * launcher.homeGrid.r;
+        var items = homeAppIds().map(function (id) { return { kind: "app", id: id }; });
+        launcher.folders.forEach(function (f) { items.push({ kind: "folder", folder: f }); });
+        var cols = "repeat(" + launcher.homeGrid.c + ", 1fr)";
+        [["#appsP1", 0], ["#appsP2", 1]].forEach(function (pair) {
+          var box = $(pair[0]); box.innerHTML = ""; box.style.gridTemplateColumns = cols;
+          items.slice(pair[1] * cap, pair[1] * cap + cap).forEach(function (it) {
+            box.appendChild(it.kind === "app" ? appButton(byId[it.id]) : folderButton(it.folder));
+          });
+        });
+        var dk = $("#dock"); dk.innerHTML = "";
+        DOCK.filter(function (id) { return launcher.hideApps.indexOf(id) === -1; }).forEach(function (id) { dk.appendChild(appButton(byId[id], true)); });
+        renderDots();
+      }
+      function renderLibrary() {
+        var cols = launcher.appearance === "home+apps" ? "repeat(" + launcher.libGrid.c + ", 1fr)" : "repeat(4, 1fr)";
+        [["#libSuite", "suite"], ["#libSystem", "sistema"]].forEach(function (pair) {
+          var box = $(pair[0]); box.innerHTML = ""; box.style.gridTemplateColumns = cols;
+          APPS.filter(function (a) { return a.cat === pair[1] && launcher.hideApps.indexOf(a.id) === -1; }).forEach(function (a) { box.appendChild(appButton(a)); });
+        });
+      }
+      function applyLauncher() {
+        phone.classList.toggle("lock-layout", launcher.lockLayout);
+        phone.classList.toggle("lock-portrait", !launcher.landscape);
+        var mp = $("#mediaPage");
+        if (launcher.mediaPage) { mp.hidden = false; pageCount = 3; }
+        else { mp.hidden = true; if (state.page > 1) setPage(1); pageCount = 2; }
+        var ai = $("#appsIconBtn");
+        ai.hidden = !(launcher.showAppsIcon && launcher.appearance === "home+apps");
+        var mg = $("#appsMedia"); mg.innerHTML = ""; mg.style.gridTemplateColumns = "repeat(" + launcher.homeGrid.c + ", 1fr)";
+        ["musica", "galeria", "camera", "web"].forEach(function (id) { if (launcher.hideApps.indexOf(id) === -1) mg.appendChild(appButton(byId[id])); });
+        var gv = $("#lpGridVal"); if (gv) gv.textContent = launcher.homeGrid.c + " × " + launcher.homeGrid.r;
+        renderDots();
+      }
+      function openLauncherPanel() {
+        closeAll(true);
+        var gv = $("#lpGridVal"); if (gv) gv.textContent = launcher.homeGrid.c + " × " + launcher.homeGrid.r;
+        $("#lpFolderCreate").hidden = true;
+        overlays.launcherPanel.classList.add("open");
+      }
+      function openFolder(id) {
+        var f = null;
+        launcher.folders.forEach(function (x) { if (x.id === id) f = x; });
+        if (!f) return;
+        currentFolder = f;
+        $("#folderSheetTitle").textContent = f.name;
+        $("#folderSheetSub").textContent = f.apps.length + (f.apps.length === 1 ? " app" : " apps") + " · grade " + launcher.folderGrid.c + " × " + launcher.folderGrid.r;
+        renderFolderApps(f);
+        $("#folderPicker").hidden = true;
+        $("#folderAddBtn").textContent = "Adicionar apps";
+        overlays.folderSheet.classList.add("open");
+      }
+      function renderFolderApps(f) {
+        var box = $("#folderApps"); box.innerHTML = "";
+        box.style.gridTemplateColumns = "repeat(" + launcher.folderGrid.c + ", 1fr)";
+        f.apps.forEach(function (id) {
+          var a = byId[id]; if (!a) return;
+          var wrap = document.createElement("div");
+          var b = appButton(a);
+          var minus = document.createElement("button");
+          minus.className = "fminus"; minus.textContent = "−";
+          minus.setAttribute("aria-label", "Remover " + a.name + " da pasta");
+          minus.addEventListener("click", function (e) { e.stopPropagation(); f.apps = f.apps.filter(function (x) { return x !== id; }); renderFolderApps(f); renderHomeGrids(); });
+          wrap.appendChild(b); wrap.appendChild(minus);
+          box.appendChild(wrap);
+        });
+        if (!f.apps.length) box.innerHTML = '<p class="kbd-hint2">Pasta vazia — toque em “Adicionar apps”.</p>';
+      }
+      function renderFolderPicker(f) {
+        var pk = $("#folderPicker"); pk.innerHTML = "";
+        var avail = APPS.filter(function (a) { return a.id !== "ajustes" && launcher.hideApps.indexOf(a.id) === -1 && !launcher.folders.some(function (x) { return x.apps.indexOf(a.id) !== -1; }); });
+        if (!avail.length) { pk.innerHTML = '<p class="kbd-hint2">Nenhum app disponível para adicionar.</p>'; return; }
+        avail.forEach(function (a) {
+          var row = document.createElement("div");
+          row.className = "list-row";
+          row.innerHTML = '<span class="set-icon"><svg width="19" height="19"><use href="#' + a.icon + '"/></svg></span><div class="grow"><b>' + a.name + '</b></div>';
+          var btn = document.createElement("button");
+          btn.className = "mini-btn raised-sm"; btn.textContent = "Adicionar";
+          btn.addEventListener("click", function () { f.apps.push(a.id); renderFolderApps(f); renderFolderPicker(f); renderHomeGrids(); toast(a.name + " adicionado à pasta " + f.name, "gray"); });
+          row.appendChild(btn); pk.appendChild(row);
+        });
+      }
+      $("#lpWidgets").addEventListener("click", function () { closeAll(true); openOverlay("sheet"); });
+      $("#lpFolder").addEventListener("click", function () { $("#lpFolderCreate").hidden = false; setTimeout(function () { $("#lpFolderName").focus(); }, 200); });
+      $("#lpFolderCreateBtn").addEventListener("click", function () {
+        var name = $("#lpFolderName").value.trim();
+        if (!name) { toast("Dê um nome para a pasta", "red"); return; }
+        var f = { id: "f" + Date.now(), name: name, apps: [] };
+        launcher.folders.push(f);
+        $("#lpFolderName").value = ""; $("#lpFolderCreate").hidden = true;
+        closeAll(true); renderHomeGrids();
+        toast("Pasta " + name + " criada", "green");
+        openFolder(f.id);
+      });
+      function openLauncherSettings() { closeAll(true); openApp("ajustes"); setTimeout(function () { var b = $("#setOpenLauncher"); if (b) b.click(); }, 350); }
+      $("#lpGrid").addEventListener("click", openLauncherSettings);
+      $("#lpSettings").addEventListener("click", openLauncherSettings);
+      $("#folderAddBtn").addEventListener("click", function () {
+        var pk = $("#folderPicker");
+        if (pk.hidden) { renderFolderPicker(currentFolder); pk.hidden = false; $("#folderAddBtn").textContent = "Fechar lista"; }
+        else { pk.hidden = true; $("#folderAddBtn").textContent = "Adicionar apps"; }
+      });
+      $("#folderDeleteBtn").addEventListener("click", function () {
+        if (!currentFolder) return;
+        var name = currentFolder.name;
+        launcher.folders = launcher.folders.filter(function (x) { return x.id !== currentFolder.id; });
+        currentFolder = null; closeAll(true); renderHomeGrids();
+        toast("Pasta " + name + " excluída — os apps voltaram para a tela inicial", "gray");
+      });
+      $("#appsIconBtn").addEventListener("click", function () { openOverlay("library"); });
+
       /* ---------- Relógio + calendário (dinâmicos, tempo real) ---------- */
       var fmtDay = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
       var fmtTime = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -2300,25 +2579,27 @@
         $("#sbTime").textContent = fmtTime.format(now);
         var dc = $("#drawerClock");
         if (dc) { dc.textContent = fmtTime.format(now); $("#drawerDate").textContent = fmtDay.format(now); }
-        $("#wClockTime").textContent = fmtTime.format(now);
-        $("#wClockSec").textContent = ":" + String(now.getSeconds()).padStart(2, "0");
+        var wc = $("#wClockTime"); if (wc) wc.textContent = fmtTime.format(now);
+        var ws = $("#wClockSec"); if (ws) ws.textContent = ":" + String(now.getSeconds()).padStart(2, "0");
         var lk = $("#lockClock"); if (lk) { lk.textContent = fmtTime.format(now); $("#lockClockSec").textContent = ":" + String(now.getSeconds()).padStart(2, "0"); }
+        var big = $("#lockBigClock"); if (big) big.textContent = fmtTime.format(now);
         var d = now.toDateString();
         if (d !== lastDay) {
           lastDay = d;
-          $("#wClockDate").textContent = fmtDay.format(now);
+          var wd = $("#wClockDate"); if (wd) wd.textContent = fmtDay.format(now);
           buildCalendar(now);
         }
       }
       function buildCalendar(now) {
+        var ct = $("#calTitle"), cg = $("#calGrid"); if (!ct || !cg) return;
         var y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
-        $("#calTitle").textContent = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(now);
+        ct.textContent = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" }).format(now);
         var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
         var prevDays = new Date(y, m, 0).getDate(), cells = "";
         ["D", "S", "T", "Q", "Q", "S", "S"].forEach(function (d) { cells += "<b>" + d + "</b>"; });
         for (var i = first - 1; i >= 0; i--) cells += '<span class="dim">' + (prevDays - i) + "</span>";
         for (var d2 = 1; d2 <= days; d2++) cells += '<span class="' + (d2 === today ? "today" : "") + '">' + d2 + "</span>";
-        $("#calGrid").innerHTML = cells;
+        cg.innerHTML = cells;
       }
       var bootAt = Date.now();
       function tickUptime() {
@@ -2329,14 +2610,16 @@
       tickClock(); setInterval(tickClock, 1000); setInterval(tickUptime, 1000); tickUptime();
 
       /* ---------- Bateria (API real quando disponível) ---------- */
+      var battInfo = { level: null, charging: false, dischargingTime: null };
       function renderBattery(b) {
+        battInfo.level = b.level; battInfo.charging = b.charging; battInfo.dischargingTime = b.dischargingTime;
         var pct = Math.round(b.level * 100);
-        $("#battPct").textContent = pct + "%";
+        var bp = $("#battPct"); if (bp) bp.textContent = pct + "%";
         $("#sbBattPct").textContent = pct + "%";
-        $("#battFill").style.width = pct + "%";
+        var bf = $("#battFill"); if (bf) bf.style.width = pct + "%";
         $("#sbBatt").setAttribute("width", (17 * b.level).toFixed(1));
-        $("#battState").textContent = b.charging ? "carregando" : "na bateria";
-        $("#battNote").textContent = b.charging ? "Carregando — deslize ↕ para trocar de cartão" : "Deslize ↕ na pilha para trocar de cartão";
+        var bs = $("#battState"); if (bs) bs.textContent = b.charging ? "carregando" : "na bateria";
+        var bn = $("#battNote"); if (bn) bn.textContent = b.charging ? "Carregando — deslize ↕ para trocar de cartão" : "Deslize ↕ na pilha para trocar de cartão";
         /* o nível chegou depois do primeiro desenho do bloqueio: redesenha
            as estatísticas para a linha BATERIA aparecer com o valor real */
         if (lockState.locked) renderLock();
@@ -2346,22 +2629,23 @@
           renderBattery(b);
           b.addEventListener("levelchange", function () { renderBattery(b); });
           b.addEventListener("chargingchange", function () { renderBattery(b); });
-        }).catch(function () { $("#battState").textContent = "indisponível"; });
+        }).catch(function () { var bs = $("#battState"); if (bs) bs.textContent = "indisponível"; });
       } else {
-        $("#battPct").textContent = "—";
-        $("#battState").textContent = "API indisponível neste ambiente";
-        $("#battNote").textContent = "No aparelho, o nível vem da HAL de energia";
+        var bp2 = $("#battPct"); if (bp2) bp2.textContent = "—";
+        var bs2 = $("#battState"); if (bs2) bs2.textContent = "API indisponível neste ambiente";
+        var bn2 = $("#battNote"); if (bn2) bn2.textContent = "No aparelho, o nível vem da HAL de energia";
       }
 
       /* ---------- Overlays ---------- */
-      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay") };
+      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay"), launcherPanel: $("#launcherPanelOverlay"), folderSheet: $("#folderSheetOverlay") };
       var appView = $("#appView");
       function anyOverlayOpen() { return Object.keys(overlays).some(function (k) { return overlays[k].classList.contains("open"); }) || appView.classList.contains("open"); }
-      function openOverlay(k) { if (k === "drawer") { openDrawer("quick"); return; } closeAll(true); overlays[k].classList.add("open"); if (k === "search") setTimeout(function () { $("#searchInput").focus(); }, 280); }
+      function openOverlay(k) { if (k === "drawer") { openDrawer("quick"); return; } if (k === "library" && launcher.appearance === "home-only") { toast("Aparência: apenas a tela inicial — todos os apps estão nas páginas", "gray"); return; } closeAll(true); overlays[k].classList.add("open"); if (k === "search") setTimeout(function () { $("#searchInput").focus(); }, 280); }
       function closeAll(keepApp) {
         phone.classList.remove("show-ram");   /* a barra de RAM so existe nos Recentes */
         Object.keys(overlays).forEach(function (k) { overlays[k].classList.remove("open"); });
         if (!keepApp) appView.classList.remove("open");
+        if (!keepApp) restoreLockCam();
         if (document.activeElement) document.activeElement.blur();
       }
       function goHome() { kbHide(); closeAll(false); fgApp = null; appView.style.transition = ""; appView.style.transform = ""; if (state.editing) exitEdit(); }
@@ -2370,6 +2654,7 @@
          recentes → biblioteca → aba inicial do app → launcher → página 1.
          Voltar NUNCA fecha um app nem libera RAM: só desfaz a camada atual. */
       function goBack() {
+        if (overlays.launcherPanel.classList.contains("open") || overlays.folderSheet.classList.contains("open")) { closeAll(true); return; }
         if (overlays.sheet.classList.contains("open")) { closeAll(true); return; }
         if (overlays.drawer.classList.contains("open")) {
           var dm = drawerMode();
@@ -2394,6 +2679,57 @@
       $("#libSearchBtn").addEventListener("click", function () { openOverlay("search"); });
       $("#searchPill").addEventListener("click", function () { openOverlay("search"); });
       $("#sbIcons").addEventListener("click", function () { openDrawer("quick"); });
+      /* Popover da statusbar: bateria (carga + duracao estimada) e rede
+         (detalhes + velocidade media). Fecha sozinho em 6 s, no X ou ao
+         tocar fora. */
+      function fmtDuration(sec) {
+        if (sec == null || !isFinite(sec) || sec <= 0) return null;
+        var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+        return h > 0 ? h + "h " + String(m).padStart(2, "0") + "min" : m + " min";
+      }
+      function battEstimate() {
+        if (battInfo.dischargingTime && isFinite(battInfo.dischargingTime)) return { text: fmtDuration(battInfo.dischargingTime), note: "medido pelo sistema" };
+        if (battInfo.level != null) { var mins = Math.round(battInfo.level * 16.8); return { text: fmtDuration(mins * 60), note: "estimativa com o uso atual" }; }
+        return { text: "—", note: "sem dados" };
+      }
+      function netInfo() {
+        var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (!c) return { tipo: "Wi-Fi", rede: "Maze Wi-Fi (local)", sinal: "forte", vel: null, lat: null, eff: null };
+        return { tipo: c.type ? String(c.type) : "Wi-Fi", rede: "Maze Wi-Fi (local)", sinal: "forte",
+          vel: c.downlink ? c.downlink + " Mb/s" : null, lat: c.rtt != null ? c.rtt + " ms" : null,
+          eff: c.effectiveType ? String(c.effectiveType).toUpperCase() : null };
+      }
+      function hideSbPopover() { var pop = $("#sbPopover"); if (pop) pop.classList.remove("show"); }
+      function showSbPopover(kind) {
+        var pop = $("#sbPopover"); if (!pop) return;
+        var html = "";
+        if (kind === "batt") {
+          var est = battEstimate();
+          var pct = battInfo.level != null ? Math.round(battInfo.level * 100) + "%" : ($("#sbBattPct").textContent || "—");
+          html = '<h4>Bateria<button id="sbPopClose" aria-label="Fechar">✕</button></h4>' +
+            '<div class="row"><span>Carga atual</span><b>' + pct + (battInfo.charging ? " · carregando" : "") + '</b></div>' +
+            '<div class="row"><span>Duração estimada</span><b>' + est.text + '</b></div>' +
+            '<div class="row"><span>Base</span><b>' + est.note + '</b></div>';
+        } else {
+          var n = netInfo();
+          html = '<h4>Rede<button id="sbPopClose" aria-label="Fechar">✕</button></h4>' +
+            '<div class="row"><span>Rede conectada</span><b>' + n.rede + '</b></div>' +
+            '<div class="row"><span>Tipo</span><b>' + n.tipo + (n.eff ? " · " + n.eff : "") + '</b></div>' +
+            '<div class="row"><span>Sinal</span><b>' + n.sinal + '</b></div>' +
+            '<div class="row"><span>Velocidade média</span><b>' + (n.vel || "não disponível neste ambiente") + '</b></div>' +
+            (n.lat ? '<div class="row"><span>Latência</span><b>' + n.lat + '</b></div>' : "");
+        }
+        pop.innerHTML = html;
+        pop.classList.add("show");
+        var x = $("#sbPopClose"); if (x) x.addEventListener("click", hideSbPopover);
+        clearTimeout(pop._t); pop._t = setTimeout(hideSbPopover, 6000);
+      }
+      $("#sbBattBtn").addEventListener("click", function (e) { e.stopPropagation(); showSbPopover("batt"); });
+      $("#sbNetBtn").addEventListener("click", function (e) { e.stopPropagation(); showSbPopover("net"); });
+      document.addEventListener("click", function (e) {
+        var pop = $("#sbPopover");
+        if (pop && pop.classList.contains("show") && e.target.closest && !e.target.closest("#sbPopover") && !e.target.closest("#sbBattBtn") && !e.target.closest("#sbNetBtn")) hideSbPopover();
+      });
       $("#homeHit").addEventListener("click", goHome);
 
       /* ---------- Páginas ---------- */
@@ -2407,6 +2743,7 @@
         dots.forEach(function (d, i) { d.classList.toggle("on", i === state.page); });
       }
       dots.forEach(function (d) { d.addEventListener("click", function () { setPage(+d.dataset.goto); }); });
+      renderHomeGrids(); renderLibrary(); applyLauncher();
 
       /* ---------- Pilha inteligente (swipe vertical troca o cartão) ---------- */
       var stackIdx = 0, stackCards = $$("#stackWidget .stack-card"), stackDots = $$("#stackDots i");
@@ -2421,7 +2758,7 @@
       /* ---------- Widget Foco (cronômetro regressivo funcional) ---------- */
       var focus = { total: 25 * 60, left: 25 * 60, timer: null };
       function fmtMS(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
-      function focusRender() { $("#focusTime").textContent = fmtMS(focus.left); }
+      function focusRender() { var f = $("#focusTime"); if (f) f.textContent = fmtMS(focus.left); }
       $("#focusToggle").addEventListener("click", function () {
         if (focus.timer) { clearInterval(focus.timer); focus.timer = null; this.textContent = "Continuar"; return; }
         if (focus.left <= 0) focus.left = focus.total;
@@ -2630,7 +2967,7 @@
 
       /* Notificações */
       var NOTIFS = [
-        { app: "Telefone", icon: "i-phone", title: "Chamada perdida", body: "(12) 90000-4417 · ontem, 11:03", time: "ontem", dot: "red", appId: "telefone" },
+        { app: "Telefone", icon: "i-phone", title: "Chamada perdida", body: "(12) 90000-4417 · ontem, 11:03", time: "ontem, 11:03", dot: "red", appId: "telefone" },
         { app: "Mensagens", icon: "i-chat", title: "Tainara", body: "Oi! Viu a tela inicial nova do Maze OS?", time: "09:41", dot: "gray", appId: "mensagens" },
         { app: "Mensagens", icon: "i-chat", title: "Sara", body: "Pai, o labirinto de fundo ficou legal", time: "ontem", dot: "gray", appId: "mensagens" },
         { app: "Segurança", icon: "i-shield", dark: true, title: "Pacote recusado", body: "origem-desconhecida.mzp: erro de assinatura — instalação bloqueada", time: "08:12", dot: "red", appId: "pacotes" },
@@ -2743,6 +3080,7 @@
         if (i === -1) return;
         openAppsList.splice(i, 1);
         if (id === fgApp) { appView.classList.remove("open"); fgApp = null; clearTimers(); }
+        if (id === "camera") restoreLockCam();
         renderRam();   /* alívio imediato: a linha de RAM cai no mesmo instante */
         toast(byId[id].name + " fechado · " + (APP_RAM[id] || 90) + " MB de RAM liberados", "blue");
         if (overlays.recents.classList.contains("open")) renderRecents();
@@ -2847,62 +3185,139 @@
         entered: "", attempts: 0, lockoutEnd: 0, lockoutTimer: null,
         wp: "praca", wpCss: LOCK_WPS.praca, wpImg: false,
         showNotifs: true, showSummary: true,
-        faceUnlocked: false, faceTimer: null, faceCheckTimer: null
+        faceUnlocked: false, faceTimer: null, faceCheckTimer: null,
+        /* Preferencias de bloqueio (Ajustes > Bloqueio de tela / Biometria) */
+        prefs: { showPrivate: false, lockTimeout: 30, autoUnlockPin: true, powerLock: "immediate", faceAutoUnlock: false, faceBright: false, storeFinger: false, clock: { font: "grotesk", size: "grande", color: "escuro", weight: 700 } },
+        methods: { swipe: false, pin: true, senha: false },
+        fingers: ["Digital 1"], faces: ["Rosto 1"],
+        pinReady: false, idleTimer: null, powerDimTimer: null, savedDimVeil: null, savedFaceVeil: null,
+        /* Primeiro desbloqueio apos ligar/reiniciar: so a senha alfanumerica
+           abre; a biometria fica desativada ate ele. */
+        firstUnlock: true, savedMethod: "pin", lockCam: false, afterUnlock: null, masterPass: null
       };
       var lockEl = $("#lockscreen"), lockAuthEl = $("#lockAuth");
-      function lockMissed() { return NOTIFS.filter(function (x) { return x.appId === "telefone"; }).length; }
       function renderLock() {
         var now = new Date();
-        var days = ["DOMINGO", "SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO"];
-        var day = days[now.getDay()];
-        $("#lockDayBox").textContent = day.charAt(0);
-        $("#lockDayRest").textContent = day.slice(1);
         $("#lockDate").textContent = fmtDay.format(now);
-        /* Ícones de notificações: discretos, no canto inferior esquerdo
-           do cartão, agrupados das notificações NÃO LIDAS da gaveta.
-           Leu ou dispensou na gaveta -> renderLock() roda de novo e o
-           ícone some daqui na mesma hora. */
-        var row = $("#lockNotifRow"); row.innerHTML = "";
-        row.style.display = lockState.showNotifs ? "" : "none";
-        if (lockState.showNotifs) {
-          var groups = {}, order = [];
-          NOTIFS.forEach(function (x) {
-            if (!groups[x.appId]) { groups[x.appId] = { icon: x.icon, n: 0, label: x.app }; order.push(x.appId); }
-            groups[x.appId].n++;
+        applyClockStyle();
+        /* Notificacoes estilo iOS: um cartao por notificacao, com horario
+           de chegada e ordem de urgencia (chamadas perdidas > mensagens
+           > emails > resto). Conteudo privado so com a chave ligada; com
+           ela desligada, o cartao mostra so icone, app e horario. Arrastar
+           o cartao para o lado dispensa a notificacao. */
+        renderLockCards();
+      }
+      function notifPrio(n) {
+        if (n.appId === "telefone") return 0;
+        if (n.appId === "mensagens") return 1;
+        if (n.appId === "email" || n.appId === "mail") return 2;
+        return 3;
+      }
+      function renderLockCards() {
+        var box = $("#lockNotifCards"); if (!box) return;
+        box.innerHTML = "";
+        if (!lockState.showNotifs) return;
+        var priv = lockState.prefs.showPrivate;
+        var list = NOTIFS.slice().sort(function (a, b) { return notifPrio(a) - notifPrio(b); }).slice(0, 4);
+        list.forEach(function (n) {
+          var card = document.createElement("div");
+          card.className = "lock-ncard";
+          card.innerHTML = '<span class="lnc-ic"><svg><use href="#' + n.icon + '"/></svg></span>' +
+            '<div class="lnc-body"><div class="lnc-top"><b>' + n.app + '</b><span class="lnc-time">' + n.time + '</span></div>' +
+            (priv
+              ? '<div class="lnc-title">' + n.title + '</div><div class="lnc-text">' + n.body + '</div>'
+              : '') +
+            '</div>';
+          /* Arrastar para o lado dispensa; toque abre a autenticacao */
+          var sx = 0, dx = 0, dragging = false;
+          card.addEventListener("pointerdown", function (e) { sx = e.clientX; dx = 0; dragging = false; try { card.setPointerCapture(e.pointerId); } catch (err) {} });
+          card.addEventListener("pointermove", function (e) {
+            dx = e.clientX - sx;
+            if (Math.abs(dx) > 20) { dragging = true; e.stopPropagation(); card.style.transform = "translateX(" + dx + "px)"; card.style.opacity = String(Math.max(.25, 1 - Math.abs(dx) / 220)); }
           });
-          order.forEach(function (appId) {
-            var it = groups[appId];
-            var b = document.createElement("button");
-            b.className = "lock-notif"; b.setAttribute("aria-label", it.label + ": " + it.n + " não lidas — desbloqueie para abrir");
-            b.innerHTML = '<svg><use href="#' + it.icon + '"/></svg>' + (it.n > 1 ? '<span class="ln-badge">' + it.n + "</span>" : "");
-            b.addEventListener("click", function () { showAuth(lockState.method); toast("Desbloqueie para abrir " + it.label.toLowerCase(), "gray"); });
-            row.appendChild(b);
+          card.addEventListener("pointerup", function (e) {
+            e.stopPropagation();
+            if (dragging && Math.abs(dx) > 70) {
+              card.classList.add("dismissing");
+              card.style.transform = "translateX(" + (dx > 0 ? 120 : -120) + "%)";
+              card.style.opacity = "0";
+              setTimeout(function () {
+                var i = NOTIFS.indexOf(n); if (i !== -1) NOTIFS.splice(i, 1);
+                renderNotifs(); renderLock();
+              }, 240);
+            } else {
+              card.style.transform = ""; card.style.opacity = "";
+              if (!dragging) { showAuth(lockState.method, true); toast("Desbloqueie para abrir " + n.app.toLowerCase(), "gray"); }
+            }
+            dragging = false;
           });
-        }
-        /* Resumo básico do sistema, no formato da referência */
-        var battTxt = $("#battPct").textContent;
-        $("#lockSummary").textContent = "olá, lucas. hoje é " + fmtDay.format(now) + ". próximo compromisso às 10:00 — boot do maze os no qemu. sistema estável, telemetria nenhuma. tenha um bom dia.";
-        $("#lockSummary").style.display = lockState.showSummary ? "" : "none";
-        $("#lockStats").innerHTML =
-          "<span>CHAMADAS PERDIDAS : " + lockMissed() + "</span>" +
-          "<span>MENSAGENS NÃO LIDAS : " + (byId.mensagens.badge || 0) + "</span>" +
-          "<span>EMAILS NÃO LIDOS : " + (byId.email.badge || 0) + "</span>" +
-          (battTxt === "—" || !battTxt.trim() ? "" : "<span>BATERIA : " + battTxt + "</span>");
-        $("#lockStats").style.display = lockState.showSummary ? "" : "none";
-        var ci = $("#lockCardIcons"); ci.innerHTML = "";
-        [["i-phone", "#3A3630"], ["i-chat", "#C4742C"], ["i-mail", "#8A6D4A"]].forEach(function (p) {
-          var s = document.createElement("span"); s.className = "lci"; s.style.background = p[1];
-          s.innerHTML = '<svg><use href="#' + p[0] + '"/></svg>'; ci.appendChild(s);
+          box.appendChild(card);
         });
       }
-      function setLockMethod(m) {
-        lockState.method = m;
-        $$(".lock-methods [data-method]").forEach(function (b) { b.classList.toggle("on", b.dataset.method === m); });
-        $$(".lock-panel").forEach(function (p) { p.classList.toggle("on", p.dataset.panel === m); });
-        $("#lockAuthTitle").textContent = m === "pin" ? "Digite o PIN" : m === "senha" ? "Digite a senha" : m === "rosto" ? "Reconhecimento facial" : "Impressão digital";
-        if (m === "senha") setTimeout(function () { var i = $("#passInput"); if (i) i.focus(); }, 320);
+      /* Relogio da tela de bloqueio: fonte, tamanho, cor e peso vindos de
+         Ajustes > Bloqueio de tela. */
+      function applyClockStyle() {
+        var el = $("#lockBigClock"); if (!el) return;
+        var c = lockState.prefs.clock;
+        el.style.fontFamily = c.font === "inter" ? '"Inter", sans-serif' : c.font === "mono" ? '"IBM Plex Mono", monospace' : '"Space Grotesk", sans-serif';
+        el.style.fontSize = c.size === "pequeno" ? "clamp(48px,15cqw,64px)" : c.size === "medio" ? "clamp(56px,17cqw,80px)" : "clamp(64px,19.5cqw,96px)";
+        el.style.color = c.color === "claro" ? "#FCFAF5" : c.color === "cinza" ? "#6E6E6E" : "#241F16";
+        el.style.fontWeight = String(c.weight);
       }
-      $$(".lock-methods [data-method]").forEach(function (b) { b.addEventListener("click", function () { setLockMethod(b.dataset.method); }); });
+      /* Camera a partir do bloqueio (estilo iOS): abre sem desbloquear; o
+         aparelho continua travado por baixo e volta para a tela de
+         bloqueio ao fechar a camera. */
+      function openLockedCamera() {
+        if (!lockState.locked) { openApp("camera"); return; }
+        lockState.lockCam = true;
+        lockEl.classList.add("cam-open");
+        openApp("camera");
+      }
+      function restoreLockCam() {
+        if (!lockState.lockCam) return;
+        lockState.lockCam = false;
+        lockEl.classList.remove("cam-open");
+        renderLock();
+        if (lockState.locked) scheduleFaceScan();
+      }
+      /* Primeiro desbloqueio: so a senha alfanumerica limpa a trava e
+         devolve o metodo configurado e a biometria. */
+      function clearFirstUnlock() {
+        if (!lockState.firstUnlock) return;
+        lockState.firstUnlock = false;
+        lockState.method = lockState.savedMethod || "pin";
+        lockState.savedMethod = null;
+        syncAuthUI();
+      }
+      function enabledCodeMethods() { return ["pin", "senha"].filter(function (m) { return lockState.methods[m]; }); }
+      /* Sincroniza o que aparece na autenticacao: sensor de digital so
+         com digital registrada; "Outro metodo" so com 2 metodos de
+         codigo; icone de rosto no topo so com rosto registrado. */
+      function syncAuthUI() {
+        var fp = $("#lockFpMini"); if (fp) fp.hidden = !lockState.fingers.length || lockState.firstUnlock;
+        var alt = $("#lockAltMethod"); if (alt) alt.hidden = enabledCodeMethods().length < 2 || lockState.firstUnlock;
+        var fi = $("#lockFaceIndicator"); if (fi) fi.style.display = lockState.faces.length ? "" : "none";
+        if (!lockState.firstUnlock && !lockState.methods[lockState.method] && lockState.method !== "swipe") {
+          var first = enabledCodeMethods()[0]; if (first) setLockMethod(first);
+        }
+      }
+      function setLockMethod(m) {
+        if (lockState.firstUnlock) m = "senha";
+        if (m === "swipe") { lockState.method = "swipe"; return; }
+        if (!lockState.firstUnlock && !lockState.methods[m]) return;
+        lockState.method = m;
+        $$(".lock-panel").forEach(function (p) { p.classList.toggle("on", p.dataset.panel === m); });
+        $("#lockAuthTitle").textContent = m === "pin" ? "Digite o PIN" : "Digite a senha";
+        if (m === "senha") setTimeout(function () { var i = $("#passInput"); if (i) i.focus(); }, 320);
+        syncAuthUI();
+      }
+      /* UM unico controle discreto de troca de metodo - so existe quando
+         ha mais de um metodo de codigo configurado. */
+      $("#lockAltMethod").addEventListener("click", function () {
+        var list = enabledCodeMethods();
+        var next = list[(list.indexOf(lockState.method) + 1) % list.length];
+        setLockMethod(next);
+      });
       /* ---------- Reconhecimento facial SEMPRE ATIVO ----------
          O ícone discreto no topo (#lockFaceIndicator) fica em
          "scanning" enquanto a tela de bloqueio está visível. Ao
@@ -2913,17 +3328,32 @@
          a tela inicial, sem abrir o PIN. */
       function setFaceIndicator(mode) {
         var fi = $("#lockFaceIndicator"); if (!fi) return;
-        fi.classList.toggle("scanning", mode === "scanning");
-        fi.classList.toggle("recognized", mode === "recognized");
-        fi.setAttribute("aria-label", mode === "recognized" ? "Rosto reconhecido — deslize para entrar" : "Reconhecimento facial ativo");
+        var unavail = lockState.firstUnlock;
+        fi.classList.toggle("unavail", unavail);
+        fi.classList.toggle("scanning", mode === "scanning" && !unavail);
+        fi.classList.toggle("recognized", mode === "recognized" && !unavail);
+        fi.setAttribute("aria-label", unavail ? "Reconhecimento facial indisponível até o primeiro desbloqueio com senha" : (mode === "recognized" ? "Rosto reconhecido — deslize para entrar" : "Reconhecimento facial ativo"));
       }
       function resetFace() {
         clearTimeout(lockState.faceTimer); clearTimeout(lockState.faceCheckTimer);
+        faceBrightOff();
         lockState.faceUnlocked = false;
         var fc = $("#faceCheck"); if (fc) { fc.classList.remove("show"); fc.setAttribute("aria-hidden", "true"); }
         var hint = $("#lockSwipeHint"); if (hint) hint.classList.remove("ready");
         var txt = $("#lockSwipeText"); if (txt) txt.textContent = "Deslize para cima";
         setFaceIndicator("scanning");
+      }
+      /* Brilho alto durante o reconhecimento (so com a chave ligada):
+         clareia a tela para a camera validar melhor. */
+      function faceBrightOn() {
+        if (!lockState.prefs.faceBright) return;
+        var v = $("#brightVeil"); if (!v) return;
+        if (lockState.savedFaceVeil === null) lockState.savedFaceVeil = v.style.opacity;
+        v.style.opacity = "0";
+      }
+      function faceBrightOff() {
+        var v = $("#brightVeil"); if (!v) return;
+        if (lockState.savedFaceVeil !== null) { v.style.opacity = lockState.savedFaceVeil; lockState.savedFaceVeil = null; }
       }
       function showFaceCheck() {
         var fc = $("#faceCheck"); if (!fc) return;
@@ -2933,9 +3363,15 @@
         lockState.faceCheckTimer = setTimeout(function () { fc.classList.remove("show"); fc.setAttribute("aria-hidden", "true"); }, 2100);
       }
       function recognizeFace() {
-        if (!lockState.locked || lockState.faceUnlocked) return;
+        if (!lockState.locked || lockState.faceUnlocked || lockState.firstUnlock) return;
         lockState.faceUnlocked = true;
         setFaceIndicator("recognized");
+        faceBrightOff();
+        if (lockState.prefs.faceAutoUnlock) {
+          if (!lockAuthEl.classList.contains("open")) showFaceCheck();
+          setTimeout(unlock, 550);
+          return;
+        }
         /* com a autenticação aberta, o selo NÃO aparece: ele cobriria
            o teclado de PIN/senha. O check toca ao voltar p/ o relógio. */
         if (!lockAuthEl.classList.contains("open")) showFaceCheck();
@@ -2945,12 +3381,14 @@
       }
       function scheduleFaceScan() {
         resetFace();
-        if (!lockState.locked) return;
+        if (!lockState.locked || !lockState.faces.length || lockState.firstUnlock) return;
+        faceBrightOn();
         lockState.faceTimer = setTimeout(recognizeFace, 2300);
       }
-      function showAuth(method) {
+      function showAuth(method, fromSwipe) {
         if (lockState.faceUnlocked) { unlock(); return; }   /* rosto já reconhecido: deslize vai direto p/ a tela inicial */
         if (Date.now() < lockState.lockoutEnd) { startLockoutMsg(); return; }
+        if (fromSwipe && lockState.methods.swipe && !lockState.firstUnlock) { unlock(); return; }   /* deslizar p/ cima e o metodo principal: entra direto */
         /* selo de rosto some ao abrir a autenticação — nunca sobre o PIN/senha */
         clearTimeout(lockState.faceCheckTimer);
         var fc0 = $("#faceCheck"); if (fc0) { fc0.classList.remove("show"); fc0.setAttribute("aria-hidden", "true"); }
@@ -2964,20 +3402,28 @@
         if (lockState.locked && lockState.faceUnlocked) showFaceCheck();
       }
       $("#lockCancel").addEventListener("click", hideAuth);
-      $("#lockMoreBtn").addEventListener("click", function () { showAuth(lockState.method); });
-      $("#lockSwipeHint").addEventListener("click", function () { showAuth(lockState.method); });
+      $("#lockPhoneBtn").addEventListener("click", function () {
+        lockState.afterUnlock = "telefone";
+        if (lockState.faceUnlocked) unlock();
+        else showAuth(lockState.method, true);
+      });
+      $("#lockCamBtn").addEventListener("click", function () { openLockedCamera(); });
+      $("#lockSwipeHint").addEventListener("click", function () { showAuth(lockState.method, true); });
       function unlock() {
         clearTimeout(lockState.faceTimer); clearTimeout(lockState.faceCheckTimer);
+        faceBrightOff();
         lockState.locked = false; lockState.attempts = 0; lockState.faceUnlocked = false; pinReset();
         var fc = $("#faceCheck"); if (fc) fc.classList.remove("show");
         lockAuthEl.classList.remove("open");
         lockEl.classList.add("unlocked");
         setTimeout(function () { lockEl.classList.add("gone"); }, 580);
         toast("Desbloqueado · bem-vindo, Lucas", "green");
+        resetIdleTimer();
+        if (lockState.afterUnlock) { var au = lockState.afterUnlock; lockState.afterUnlock = null; setTimeout(function () { openApp(au); }, 600); }
       }
       function lockNow() {
         kbHide();
-        lockState.locked = true; pinReset();
+        lockState.locked = true; pinReset(); resetIdleTimer();
         lockAuthEl.classList.remove("open");
         renderLock();
         lockEl.classList.remove("gone");
@@ -2986,8 +3432,17 @@
         scheduleFaceScan();   /* rosto volta a observar assim que bloqueia */
       }
       window.__mazeLockNow = lockNow;
-      window.__mazeSetLockMethod = function (m) { lockState.method = m; };
-      window.__mazeSetLockPref = function (key, on) { lockState[key] = on; renderLock(); };
+      /* Travamento por inatividade (Ajustes > Bloqueio de tela > Tempo
+         de bloqueio). Qualquer toque ou tecla reinicia a contagem. */
+      function resetIdleTimer() {
+        clearTimeout(lockState.idleTimer);
+        var t = lockState.prefs.lockTimeout;
+        if (!t || lockState.locked) return;
+        lockState.idleTimer = setTimeout(function () { if (!lockState.locked) lockNow(); }, t * 1000);
+      }
+      ["pointerdown", "keydown"].forEach(function (ev) { document.addEventListener(ev, resetIdleTimer, true); });
+      window.__mazeSetLockMethod = function (m) { setLockMethod(m); };
+      window.__mazeSetLockPref = function (key, on) { if (key in lockState.prefs) lockState.prefs[key] = on; else lockState[key] = on; renderLock(); };
       window.__mazeLockWP = function () { return { key: lockState.wp, css: lockState.wpCss, img: lockState.wpImg }; };
       window.__mazeSetLockWP = function (css, key, isImg) {
         lockState.wpCss = css; lockState.wp = key || "custom"; lockState.wpImg = !!isImg;
@@ -3021,8 +3476,8 @@
             clearInterval(lockState.lockoutTimer);
             $$("#pinGrid button").forEach(function (b) { b.disabled = false; });
             $("#passBtn").disabled = false; $("#passInput").disabled = false;
-            lockMsg($("#pinMsg"), "Digite o PIN · desbloqueio automático", "");
-            lockMsg($("#passMsg"), "Senha de demonstração: maze", "");
+            lockMsg($("#pinMsg"), "", "");
+            lockMsg($("#passMsg"), "", "");
             return;
           }
           var t = "Bloqueado por segurança · tente em " + left + " s";
@@ -3035,15 +3490,21 @@
         $$("#pinDots i").forEach(function (d, i) { d.classList.toggle("fill", i < lockState.entered.length); });
         $("#pinDots").classList.remove("err");
       }
-      function pinReset() { lockState.entered = ""; pinRender(); var pi = $("#passInput"); if (pi) pi.value = ""; }
+      function pinReset() { lockState.entered = ""; lockState.pinReady = false; var c = $("#pinConfirm"); if (c) c.hidden = true; pinRender(); var pi = $("#passInput"); if (pi) pi.value = ""; }
       function pinPush(d) {
         if (Date.now() < lockState.lockoutEnd) { startLockoutMsg(); return; }
         if (lockState.entered.length >= 4) return;
         lockState.entered += d; pinRender();
         if (lockState.entered.length === 4) {
           if (lockState.entered === lockState.pin) {
-            lockMsg($("#pinMsg"), "PIN correto · desbloqueando…", "ok");
-            setTimeout(unlock, 240);
+            if (lockState.prefs.autoUnlockPin) {
+              lockMsg($("#pinMsg"), "PIN correto · desbloqueando…", "ok");
+              setTimeout(unlock, 240);
+            } else {
+              lockState.pinReady = true;
+              lockMsg($("#pinMsg"), "PIN correto", "ok");
+              var c = $("#pinConfirm"); if (c) c.hidden = false;
+            }
           } else {
             $("#pinDots").classList.add("err");
             var bad = lockState.entered; lockState.entered = "";
@@ -3055,10 +3516,10 @@
         b.addEventListener("click", function () {
           var k = b.dataset.pin;
           if (k === "del") { lockState.entered = lockState.entered.slice(0, -1); pinRender(); }
-          else if (k === "bio") setLockMethod("digital");
           else pinPush(k);
         });
       });
+      $("#pinConfirm").addEventListener("click", function () { if (lockState.pinReady) unlock(); });
       document.addEventListener("keydown", function (e) {
         if (!lockState.locked || !lockAuthEl.classList.contains("open")) return;
         if (lockState.method === "pin" && /^[0-9]$/.test(e.key)) pinPush(e.key);
@@ -3068,54 +3529,30 @@
       function passTry() {
         if (Date.now() < lockState.lockoutEnd) { startLockoutMsg(); return; }
         var v = $("#passInput").value;
-        if (v === lockState.password) { lockMsg($("#passMsg"), "Senha correta · desbloqueando…", "ok"); setTimeout(unlock, 240); }
+        if (v === lockState.password) { clearFirstUnlock(); lockMsg($("#passMsg"), "Senha correta · desbloqueando…", "ok"); setTimeout(unlock, 240); }
         else registerFail($('[data-panel="senha"]'), $("#passMsg"), "Senha incorreta");
       }
       $("#passBtn").addEventListener("click", passTry);
       $("#passInput").addEventListener("keydown", function (e) { if (e.key === "Enter") passTry(); });
-      /* Rosto (aba manual): varredura do enclave reconhece e volta à
-         tela de bloqueio já pré-autenticado — o deslize entra direto */
-      $("#faceBtn").addEventListener("click", function () {
-        var f = $("#faceFrame"), btn = this;
-        btn.disabled = true; f.classList.add("scanning");
-        lockMsg($("#faceMsg"), "Reconhecendo… mantenha o rosto enquadrado", "");
-        setTimeout(function () {
-          f.classList.remove("scanning"); btn.disabled = false;
-          lockMsg($("#faceMsg"), "Rosto reconhecido", "ok");
-          hideAuth();
-          recognizeFace();
-        }, 1500);
+      $("#passInput").addEventListener("input", function () {
+        /* com o auto-desbloqueio ligado, a senha certa entra sozinha ao digitar */
+        if (lockState.prefs.autoUnlockPin && this.value === lockState.password) { clearFirstUnlock(); lockMsg($("#passMsg"), "Senha correta · desbloqueando…", "ok"); setTimeout(unlock, 240); }
       });
-      /* Digital: toque no sensor lê e desbloqueia */
-      $("#fingerBtn").addEventListener("click", function () {
-        var btn = this; btn.classList.add("scanning"); btn.disabled = true;
-        lockMsg($("#fingerMsg"), "Lendo impressão digital…", "");
-        setTimeout(function () {
-          btn.classList.remove("scanning"); btn.disabled = false;
-          lockMsg($("#fingerMsg"), "Digital reconhecida · desbloqueando…", "ok");
-          setTimeout(unlock, 260);
-        }, 950);
-      });
-      /* Leitor de digitais FIXO abaixo do PIN e da senha: aparece assim
-         que a autenticação abre, sem trocar de aba. ~0,9 s de leitura. */
-      $$("[data-finger-dock]").forEach(function (btn) {
+      /* Digital - UM unico sensor discreto abaixo do teclado (so existe
+         quando ha digital registrada). Toque le em ~0,9 s e desbloqueia.
+         Sem rotulo, sem texto explicativo, sem botao grande. */
+      (function () {
+        var btn = $("#lockFpMini"); if (!btn) return;
         btn.addEventListener("click", function () {
-          if (btn.disabled) return;
-          var dock = btn.closest(".lock-finger-dock");
-          var msg = dock ? $("[data-finger-msg]", dock) : null;
-          if (Date.now() < lockState.lockoutEnd) {
-            if (msg) { msg.textContent = "Bloqueado por segurança · use o PIN"; msg.className = "finger-dock-msg err"; }
-            return;
-          }
+          if (btn.disabled || !lockState.fingers.length) return;
+          if (Date.now() < lockState.lockoutEnd) { startLockoutMsg(); return; }
           btn.classList.add("scanning"); btn.disabled = true;
-          if (msg) { msg.textContent = "Lendo impressão digital…"; msg.className = "finger-dock-msg"; }
           setTimeout(function () {
             btn.classList.remove("scanning"); btn.classList.add("ok"); btn.disabled = false;
-            if (msg) { msg.textContent = "Digital reconhecida · desbloqueando…"; msg.className = "finger-dock-msg ok"; }
-            setTimeout(function () { btn.classList.remove("ok"); if (msg) { msg.textContent = "Toque no sensor para desbloquear"; msg.className = "finger-dock-msg"; } unlock(); }, 260);
+            setTimeout(function () { btn.classList.remove("ok"); unlock(); }, 260);
           }, 900);
         });
-      });
+      })();
       /* Gesto ↑ na tela de bloqueio revela a autenticação; na
          autenticação, gesto ↓ volta ao relógio. Os eventos param aqui:
          o motor de gestos da tela inicial não roda com o aparelho
@@ -3130,11 +3567,12 @@
         e.stopPropagation();
         if (!lkDrag) return;
         var dy = lkDrag.y - lkDrag.y0, wasAuth = lkDrag.auth; lkDrag = null;
-        if (!wasAuth && dy < -56) showAuth(lockState.method);
+        if (!wasAuth && dy < -56) showAuth(lockState.method, true);
         else if (wasAuth && dy > 64) hideAuth();
       });
       lockEl.addEventListener("pointercancel", function () { lkDrag = null; });
       renderLock();
+      syncAuthUI();
       scheduleFaceScan();   /* boot já bloqueado: o rosto começa a observar na hora */
 
       /* ---------- Modo de edição de widgets ---------- */
@@ -3159,11 +3597,20 @@
           btn.disabled = !!present;
           btn.addEventListener("click", function () {
             var target = el;
-            if (target.classList.contains("gone")) {
-              /* move o widget para a página atual */
-              var grid = $$(".page")[state.page].querySelector(".widgets");
-              grid.appendChild(target);
+            if (target && target.classList.contains("gone")) {
+              /* volta para o lugar do slot — os icones nao se movem */
+              var slot = $('.widget-slot[data-slot-for="' + id + '"]');
+              if (slot) slot.replaceWith(target);
+              else { var grid = $$(".page")[state.page].querySelector(".widgets"); grid.appendChild(target); }
               target.classList.remove("gone");
+              delete removedWidgets[id];
+            } else if (removedWidgets[id]) {
+              var w2 = removedWidgets[id];
+              var slot2 = $('.widget-slot[data-slot-for="' + id + '"]');
+              if (slot2) slot2.replaceWith(w2);
+              else { var grid2 = $$(".page")[state.page].querySelector(".widgets"); grid2.appendChild(w2); }
+              w2.classList.remove("gone");
+              delete removedWidgets[id];
             }
             renderWidgetList();
             toast("Widget adicionado à página " + (state.page + 1), "gray");
@@ -3171,15 +3618,23 @@
           row.appendChild(btn); box.appendChild(row);
         });
       }
-      function enterEdit() { state.editing = true; phone.classList.add("editing"); renderWidgetList(); }
+      function enterEdit() { if (launcher.lockLayout) { toast("Layout travado — destrave em Ajustes › Launcher", "red"); return; } state.editing = true; phone.classList.add("editing"); renderWidgetList(); }
       function exitEdit() { state.editing = false; phone.classList.remove("editing"); }
       $("#doneEditBtn").addEventListener("click", exitEdit);
       $("#addWidgetBtn").addEventListener("click", function () { openOverlay("sheet"); });
       $$("[data-remove]").forEach(function (btn) {
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
+          if (launcher.lockLayout) { toast("Layout travado — destrave em Ajustes › Launcher", "red"); return; }
           var w = $('.widget[data-widget="' + btn.dataset.remove + '"]');
-          if (w) w.classList.add("gone");
+          if (!w) return;
+          var slot = document.createElement("div");
+          slot.className = "widget-slot " + (w.classList.contains("span2") ? "span2" : "span4");
+          slot.dataset.slotFor = btn.dataset.remove;
+          slot.innerHTML = '<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';
+          slot.addEventListener("click", function () { openOverlay("sheet"); });
+          w.replaceWith(slot);
+          removedWidgets[btn.dataset.remove] = w;
           renderWidgetList();
         });
       });
@@ -3227,9 +3682,23 @@
           interactive: !!isInteractive(e.target),
           locked: null, moved: false
         };
-        if (g.onHome && !anyOverlayOpen() && !state.editing && !g.interactive) {
+        if (g.onHome && !anyOverlayOpen() && !state.editing && !g.interactive && !launcher.lockLayout) {
           lpTimer = setTimeout(function () { enterEdit(); g = null; }, 560);
         }
+      });
+      /* Toque num canto vazio da tela inicial abre o painel do launcher
+         (sem copiar a One UI: painel original Maze, em folha inferior). */
+      var cornerTap = null;
+      $("#homeView").addEventListener("pointerdown", function (e) { cornerTap = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target }; });
+      $("#homeView").addEventListener("pointerup", function (e) {
+        if (!cornerTap) return;
+        var moved = Math.abs(e.clientX - cornerTap.x) > 10 || Math.abs(e.clientY - cornerTap.y) > 10;
+        var dt = Date.now() - cornerTap.t;
+        var tg = cornerTap.target; cornerTap = null;
+        if (moved || dt > 400 || state.editing || anyOverlayOpen()) return;
+        if (tg.closest(".app, .widget, .dock, .pagebar, .editbar, .hint-chip, .pwa-card")) return;
+        if (!tg.closest("#homeView")) return;
+        openLauncherPanel();
       });
       phone.addEventListener("pointermove", function (e) {
         if (!g) return;
@@ -3271,6 +3740,12 @@
         var gg = g; g = null;
         if (wasDrag) { suppressClick = true; setTimeout(function () { suppressClick = false; }, 60); }
         if (state.editing) return;
+        if (lockState.locked && lockState.lockCam) {
+          /* Camera aberta a partir do bloqueio: so o gesto de voltar fecha
+             a camera; nada mais do sistema responde por baixo. */
+          if (gg.leftEdge && dx > 56) goBack();
+          return;
+        }
 
         var inApp = appView.classList.contains("open");
         var inDrawer = overlays.drawer.classList.contains("open");
@@ -3335,7 +3810,7 @@
         if (gg.onStack && gg.locked === "v" && ady > 26) { setStack(stackIdx + (dy < 0 ? 1 : -1)); return; }
         if (gg.topEdge && dy > 44) { openDrawer((gg.holdMs > 380 || dy > 230) ? "expanded" : "quick"); return; }
         if (gg.bottomEdge && dy < -44) { openRecents(); return; }
-        if (gg.locked === "v" && dy > 74 && !gg.topEdge) { openOverlay("search"); return; }
+        if (gg.locked === "v" && dy > 74 && !gg.topEdge) { if (launcher.swipeDownDrawer) openDrawer("quick"); else openOverlay("search"); return; }
         if (gg.locked === "h" && adx > 52) {
           if (dx < 0) {
             if (state.page < pageCount - 1) setPage(state.page + 1);
@@ -4037,7 +4512,7 @@
       APP_VIEWS.ajustes = function () {
         function row(icon, title, sub, extra, dark) { return '<div class="list-row"><span class="set-icon' + (dark ? " dark" : "") + '"><svg width="19" height="19"><use href="#' + icon + '"/></svg></span><div class="grow"><b>' + title + "</b><span>" + sub + "</span></div>" + (extra || "") + "</div>"; }
         function sw(id, on, label) { return '<button class="switch" role="switch" aria-checked="' + on + '" data-sw="' + id + '" aria-label="' + label + '"></button>'; }
-        return '<p class="kbd-hint2" style="margin-bottom:12px">Configurações do Maze OS por setor — título, ícone e subtítulo em cada item. Tudo vale na hora para a suíte inteira.</p>' +
+        return '<div id="setMainView"><p class="kbd-hint2" style="margin-bottom:12px">Configurações do Maze OS por setor — título, ícone e subtítulo em cada item. Tudo vale na hora para a suíte inteira.</p>' +
           '<div class="card raised"><h4>Rede e internet</h4>' +
           row("i-wifi", "Wi-Fi", "rede local do aparelho", sw("wifi", true, "Wi-Fi")) +
           row("i-bt", "Bluetooth", "acessórios e transferência local", sw("bt", true, "Bluetooth")) +
@@ -4047,7 +4522,8 @@
           row("i-theme", "Tema escuro", "cinza quase preto #111214 · claro: branco gelo #F7F8F8", '<button class="switch" role="switch" id="setThemeSw" aria-checked="' + (root.getAttribute("data-theme") === "dark") + '" aria-label="Tema escuro"></button>') +
           '<div class="slider-row" style="margin-top:10px"><label for="setBright">Brilho da tela <span id="setBrightVal">100%</span></label><input type="range" id="setBright" min="25" max="100" value="100" data-nodrag/></div>' +
           row("i-note", "Gestos", "↓ alterna o app · ↑ nos Recentes fecha · voltar passo a passo até o launcher", '<span class="val">Ativo</span>') +
-          row("i-shield", "Margens seguras de gesto", "voltar: 10–48px dentro da borda esquerda · recentes: faixa central, 8–56px acima da borda inferior (fora dos gestos do Android)", '<span class="val">Ativas</span>') + "</div>" +
+          row("i-shield", "Margens seguras de gesto", "voltar: 10–48px dentro da borda esquerda · recentes: faixa central, 8–56px acima da borda inferior (fora dos gestos do Android)", '<span class="val">Ativas</span>') +
+          '<div class="list-row" id="setOpenLauncher" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-sliders"/></svg></span><div class="grow"><b>Launcher</b><span>grade, selos, pastas e aparência da tela inicial</span></div><span class="chev">›</span></div>' + "</div>" +
           '<div class="card raised"><h4>Som e vibração</h4>' +
           '<div class="list-row" id="setVolumeRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-music"/></svg></span><div class="grow"><b>Volume de mídia</b><span>usado por Música e Gravador · toque para abrir a central de volume</span></div><span class="val" id="setVolVal">70%</span></div>' +
           row("i-moon", "Não perturbe", "silencia fora dos favoritos", sw("dnd2", false, "Não perturbe")) + "</div>" +
@@ -4056,7 +4532,6 @@
           row("i-check", "Saúde da bateria", "nível vem da HAL de energia", '<span class="val">—</span>') + "</div>" +
           '<div class="card raised"><h4>Privacidade e segurança</h4>' +
           row("i-shield", "Permissões dos apps", "negadas por padrão, por app .mzp", '<span class="val">Revisar</span>', true) +
-          row("i-lock", "Bloqueio de tela", "PIN e biometria do aparelho", sw("lock2", true, "Bloqueio")) +
           row("i-check", "Boot verificado", "assinatura conferida a cada início", '<span class="chip green">Ativo</span>') + "</div>" +
           '<div class="card raised"><h4>Apps e pacotes .mzp</h4>' +
           row("i-box", "Verificação de assinatura", "MANIFEST.sha256 + SIGNATURE", '<span class="chip green">Ativa</span>') +
@@ -4065,10 +4540,8 @@
           row("i-search", "Texto maior", "escala de fonte do sistema", sw("bigtext", false, "Texto maior")) +
           row("i-check", "Reduzir movimento", "respeita animações do sistema", sw("motion", false, "Reduzir movimento")) + "</div>" +
           '<div class="card raised"><h4>Tela de bloqueio e segurança</h4>' +
-          '<div class="list-row"><div class="grow"><b>Método de desbloqueio</b><span>PIN com desbloqueio automático · senha · rosto · digital</span></div></div>' +
-          '<div class="seg" id="lockMethodSeg"><button data-seg="pin" class="on">PIN</button><button data-seg="senha">Senha</button><button data-seg="rosto">Rosto</button><button data-seg="digital">Digital</button></div>' +
-          row("i-chat", "Ícones de notificações", "mostrar contagens na tela de bloqueio, sem conteúdo", sw("locknotif", true, "Notificações na tela de bloqueio")) +
-          row("i-box", "Resumo do sistema", "bateria, RAM e contadores no cartão da tela de bloqueio", sw("locksummary", true, "Resumo na tela de bloqueio")) +
+          '<div class="list-row" id="setOpenLock" role="button" tabindex="0"><div class="grow"><b>Bloqueio de tela</b><span>privacidade, tempo, métodos e auto-desbloqueio</span></div><span class="chev">›</span></div>' +
+          '<div class="list-row" id="setOpenBio" role="button" tabindex="0"><div class="grow"><b>Biometria</b><span>digitais, rosto e desbloqueio facial</span></div><span class="chev">›</span></div>' +
           row("i-shield", "Limite de tentativas", "3 erros bloqueiam novas tentativas por 15 s", '<span class="chip green">Ativo</span>', true) +
           '<p class="kbd-hint2" style="margin:6px 0 12px">Segurança primeiro: PIN e biometria são verificados localmente, no enclave seguro. Nada é enviado nem sai do aparelho.</p>' +
           '<h4 style="margin-top:4px">Papel de parede da tela de bloqueio</h4>' +
@@ -4084,7 +4557,7 @@
           '<button class="btn primary block" id="lockNowBtn" style="margin-top:12px">Bloquear agora</button></div>' +
           '<div class="card raised"><h4>App instalado (PWA)</h4>' +
           row("i-download", "Instalar o Maze OS", "neste link a instalação não acontece — o Maze precisa de endereço próprio", '<button class="mini-btn raised-sm" id="pwaSetInstall">Detalhes</button>') +
-          row("i-flip", "Atualizações", "a cada abertura o app busca a versão mais recente publicada neste link — sem desinstalar", '<button class="mini-btn raised-sm" id="pwaSetUpdate">Verificar</button>') +
+          row("i-flip", "Verificar atualização", "busca a versão mais recente publicada e aplica sem desinstalar", '<button class="mini-btn raised-sm" id="pwaSetUpdate">Verificar atualização</button>') +
           '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="pwaVersionLine">build 17 · Galaxy S20 FHD+ (20:9)</span></div><span class="val" id="pwaModeLine">navegador</span></div>' +
           '<p class="kbd-hint2" style="margin-top:6px">Instalação a partir deste link: não dá — confirmado no aparelho. O link abre o Maze dentro do visualizador do Muse, e o Chrome monta a instalação a partir da página do Muse (ícone “M”, que abre a conversa). O endereço direto do Maze responde “unauthorized” fora do visualizador, então também não existe aba do Chrome para onde copiar o link. Para o Maze virar app instalado de verdade, ele precisa de hospedagem com endereço próprio — por exemplo, o GitHub Pages do repositório maze-os: lá esta página é a principal, e o Chrome lê o manifesto, os ícones e a start_url do Maze, instalando em tela cheia pelo ícone dele. Republicou uma versão nova? Reabra pelo link: o visualizador serve sempre a build mais recente.</p></div>' +
           '<div class="card raised"><h4>Sistema</h4>' +
@@ -4092,7 +4565,85 @@
           row("i-box", "HAL de hardware", "Qualcomm · Exynos · MediaTek · Kirin · UNISOC", '<span class="val">5 famílias</span>') +
           row("i-term", "Ambiente de testes", "QEMU ARM64 virt", '<span class="val">Pronto</span>') + "</div>" +
           '<div class="card raised"><h4>Energia</h4>' +
-          '<div class="list-row" id="setPowerRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-power"/></svg></span><div class="grow"><b>Desligar</b><span>menu de energia: 1 s desliga · 5 s reinicia · 5 toques, emergência</span></div><span class="val">Abrir</span></div></div>';
+          '<div class="list-row" id="setPowerRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-power"/></svg></span><div class="grow"><b>Desligar</b><span>menu de energia: 1 s desliga · 5 s reinicia · 5 toques, emergência</span></div><span class="val">Abrir</span></div></div>' +
+          '</div>' +
+          '<div id="setGateView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
+          '<div class="card raised"><h4 id="setGateTitle">Senha necessária</h4>' +
+          '<p class="kbd-hint2" id="setGateHint">Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.</p>' +
+          '<input class="field secure" id="setGatePass" type="password" placeholder="Senha alfanumérica" autocomplete="off" style="text-align:center" />' +
+          '<button class="btn primary block" id="setGateOk" style="margin-top:10px">Continuar</button>' +
+          '<p class="lock-msg" id="setGateMsg"></p></div></div>' +
+          '<div id="setLockView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
+          '<div class="card raised"><h4>Privacidade do bloqueio de tela</h4>' +
+          row("i-chat", "Exibir conteúdo privado das notificações com a tela bloqueada", "desligado: só ícones e contagens, sem texto", sw("showPrivate", lockState.prefs.showPrivate, "Conteúdo privado na tela de bloqueio")) +
+          row("i-chat", "Ícones de notificações", "mostrar contagens na tela de bloqueio", sw("locknotif", lockState.showNotifs, "Notificações na tela de bloqueio")) +
+          '</div>' +
+          '<div class="card raised"><h4>Tempo de bloqueio</h4>' +
+          '<div class="seg" id="lockTimeoutSeg">' + [15, 30, 60, 120, 300, 600, 1800, 0].map(function (v) { var l = { 15: "15 s", 30: "30 s", 60: "1 min", 120: "2 min", 300: "5 min", 600: "10 min", 1800: "30 min", 0: "Nunca" }[v]; return '<button data-to="' + v + '"' + (lockState.prefs.lockTimeout === v ? ' class="on"' : '') + '>' + l + '</button>'; }).join("") + '</div>' +
+          '<p class="kbd-hint2">Trava sozinho após esse tempo sem tocar na tela.</p></div>' +
+          '<div class="card raised"><h4>Relógio da tela de bloqueio</h4>' +
+          '<div class="list-row"><div class="grow"><b>Fonte</b></div></div>' +
+          '<div class="seg" id="clockFontSeg">' + [["grotesk", "Grotesk"], ["inter", "Inter"], ["mono", "Mono"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.prefs.clock.font === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          '<div class="list-row" style="margin-top:10px"><div class="grow"><b>Tamanho</b></div></div>' +
+          '<div class="seg" id="clockSizeSeg">' + [["pequeno", "Pequeno"], ["medio", "Médio"], ["grande", "Grande"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.prefs.clock.size === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          '<div class="list-row" style="margin-top:10px"><div class="grow"><b>Cor</b></div></div>' +
+          '<div class="seg" id="clockColorSeg">' + [["escuro", "Escuro"], ["claro", "Claro"], ["cinza", "Cinza"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.prefs.clock.color === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          '<div class="list-row" style="margin-top:10px"><div class="grow"><b>Peso</b></div></div>' +
+          '<div class="seg" id="clockWeightSeg">' + [[300, "Fino"], [500, "Normal"], [700, "Negrito"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.prefs.clock.weight === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          '</div>' +
+          '<div class="card raised"><h4>Opções de segurança</h4>' +
+          '<div class="list-row"><div class="grow"><b>Método principal</b><span>o primeiro método exibido na tela de bloqueio</span></div></div>' +
+          '<div class="seg" id="lockPrimarySeg">' + [["pin", "PIN"], ["senha", "Senha"], ["swipe", "Deslizar"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.method === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          row("i-lock", "Deslizar para cima", "desbloquear deslizando, sem código", sw("mSwipe", lockState.methods.swipe, "Deslizar para cima")) +
+          row("i-keypad", "PIN", "código de 4 dígitos", sw("mPin", lockState.methods.pin, "PIN")) +
+          row("i-key", "Senha alfanumérica", "senha com letras e números", sw("mSenha", lockState.methods.senha, "Senha alfanumérica")) +
+          row("i-lock", "Desbloquear a tela automaticamente ao inserir PIN ou senha alfanumérica", "com a chave desligada, o código correto pede confirmação", sw("autoUnlockPin", lockState.prefs.autoUnlockPin, "Auto-desbloqueio por PIN ou senha")) +
+          '<div class="list-row"><div class="grow"><b>Bloquear a tela ao pressionar o botão power</b><span>como a tela trava ao apertar o botão lateral</span></div></div>' +
+          '<div class="seg" id="powerLockSeg">' + [["immediate", "Imediatamente"], ["after5", "Após 5 s ao escurecer"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (lockState.prefs.powerLock === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join("") + '</div>' +
+          row("i-shield", "Limite de tentativas", "3 erros bloqueiam novas tentativas por 15 s", '<span class="chip green">Ativo</span>', true) +
+          '</div>' +
+          '<div class="card raised"><h4>Alterar códigos</h4><p class="kbd-hint2">Trocar o PIN ou a senha alfanumérica passa pelo fluxo de 3 passos: escolher, confirmar e o alerta obrigatório de 5 s.</p><div class="btn-row" style="justify-content:flex-start"><button class="btn raised" id="lockChangePin">Alterar PIN</button><button class="btn raised" id="lockChangePass">Alterar senha</button></div></div></div>' +
+          '<div id="setBioView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
+          '<div class="card raised"><h4>Senha-mestre</h4><p class="kbd-hint2" id="bioMasterStatus">Não definida</p><p class="kbd-hint2">A senha-mestre protege TODAS as alterações em Biometria. Ela não desbloqueia o aparelho — o desbloqueio continua com PIN, senha, rosto ou digital. Não existe “esqueci a senha”, recuperação ou redefinição: se perder a senha-mestre, não há como alterar nada em Biometria.</p><button class="btn primary block" id="bioMasterBtn" style="margin-top:8px">Definir senha-mestre</button></div>' +
+          '<div class="card raised"><h4>Impressões digitais</h4><div id="bioFingerList"></div>' +
+          '<div class="enroll" id="bioFingerEnroll" hidden><div class="enroll-steps" id="bioFingerSteps"><i></i><i></i><i></i></div><p class="kbd-hint2" id="bioFingerStepText">Toque o sensor</p><div style="display:flex;justify-content:center;margin:10px 0"><button class="lock-fp-mini" id="bioFingerBtn" style="margin:0"><svg><use href="#i-finger"/></svg></button></div><p class="kbd-hint2" style="text-align:center">segure o sensor até vibrar</p></div>' +
+          '<button class="btn primary block" id="bioFingerAdd" style="margin-top:10px">Adicionar digital</button>' +
+          '<button class="btn block" id="bioFingerRemoveAll" style="margin-top:8px">Remover impressões digitais</button></div>' +
+          '<div class="card raised"><h4>Compras</h4>' +
+          row("i-store", "Exigir a inserção de impressões digitais durante compras na Maze Store", "confirmação por digital ao instalar apps", sw("storeFinger", lockState.prefs.storeFinger, "Digital nas compras")) +
+          '</div>' +
+          '<div class="card raised"><h4>Reconhecimento facial</h4><div id="bioFaceList"></div>' +
+          '<div class="enroll" id="bioFaceEnroll" hidden><div class="enroll-steps" id="bioFaceSteps"><i></i><i></i><i></i></div><p class="kbd-hint2" id="bioFaceStepText">Centralize o rosto no quadro</p><div style="display:flex;justify-content:center;margin:10px 0"><svg width="84" height="84" style="color:var(--ink-2)"><use href="#i-face"/></svg></div><p class="kbd-hint2" style="text-align:center">a câmera está validando o rosto…</p></div>' +
+          '<button class="btn primary block" id="bioFaceAdd" style="margin-top:10px">Adicionar rosto</button>' +
+          '<button class="btn block" id="bioFaceRemoveAll" style="margin-top:8px">Remover rosto cadastrado</button>' +
+          row("i-face", "Desbloquear a tela automaticamente ao realizar o reconhecimento facial", "com a chave desligada, o rosto só pré-autentica", sw("faceAutoUnlock", lockState.prefs.faceAutoUnlock, "Auto-desbloqueio facial")) +
+          row("i-sun", "Aumentar o brilho da tela durante o reconhecimento facial", "a tela clareia enquanto o rosto é validado", sw("faceBright", lockState.prefs.faceBright, "Brilho no reconhecimento facial")) +
+          '</div></div>' +
+          '<div id="setLauncherView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
+          '<div class="card raised"><h4>Grade da tela inicial</h4>' +
+          '<div class="seg" id="launcherHomeSeg">' + [["3x4", "3 × 4"], ["4x4", "4 × 4"], ["4x5", "4 × 5"], ["4x6", "4 × 6"], ["5x5", "5 × 5"], ["5x6", "5 × 6"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.homeGrid.c + "x" + launcher.homeGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<p class="kbd-hint2">Colunas × linhas de ícones por página.</p></div>' +
+          '<div class="card raised"><h4>Grade da tela de aplicativos</h4>' +
+          '<div class="seg" id="launcherLibSeg">' + [["3x4", "3 × 4"], ["4x5", "4 × 5"], ["4x6", "4 × 6"], ["5x6", "5 × 6"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.libGrid.c + "x" + launcher.libGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<p class="kbd-hint2">Grade da Biblioteca de Apps.</p></div>' +
+          '<div class="card raised"><h4>Grade de pastas</h4>' +
+          '<div class="seg" id="launcherFolderSeg">' + [["3x3", "3 × 3"], ["3x4", "3 × 4"], ["4x4", "4 × 4"], ["4x5", "4 × 5"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.folderGrid.c + "x" + launcher.folderGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div></div>' +
+          '<div class="card raised"><h4>Selos nos ícones</h4>' +
+          '<div class="seg" id="launcherBadgeSeg">' + [["number", "Com número"], ["dot", "Sem número"], ["off", "Desligado"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.badges === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<p class="kbd-hint2">Selos de contagem nos ícones dos apps.</p></div>' +
+          '<div class="card raised"><h4>Comportamento</h4>' +
+          row("i-lock", "Travar o layout", "impede mover ou remover itens da tela inicial", sw("lockLayout", launcher.lockLayout, "Travar layout")) +
+          row("i-chev-up", "Deslizar para baixo abre o painel de notificações", "em qualquer lugar da tela inicial", sw("swipeDownDrawer", launcher.swipeDownDrawer, "Deslizar para baixo abre o painel")) +
+          row("i-flip", "Girar para modo paisagem", "a tela inicial acompanha a rotação do aparelho", sw("landscape", launcher.landscape, "Girar para paisagem")) +
+          row("i-plus", "Adicionar novos apps à tela inicial", "apps instalados na Maze Store entram na tela inicial", sw("addNewApps", launcher.addNewApps, "Adicionar novos apps")) +
+          row("i-image", "Página de mídia na tela inicial", "uma página extra com notícias, música e vídeos", sw("mediaPage", launcher.mediaPage, "Página de mídia")) +
+          row("i-box", "Exibir o ícone de aplicativos", "atalho para a Biblioteca de Apps na barra de páginas", sw("showAppsIcon", launcher.showAppsIcon, "Ícone de aplicativos")) +
+          '</div>' +
+          '<div class="card raised"><h4>Aparência</h4>' +
+          '<div class="seg" id="launcherAppearanceSeg">' + [["home+apps", "Tela inicial e de aplicativos"], ["home-only", "Apenas a tela inicial"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.appearance === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<p class="kbd-hint2">“Apenas a tela inicial”: sem tela de aplicativos separada — todos os apps ficam nas páginas.</p></div>' +
+          '<div class="card raised"><h4>Ocultar aplicativos</h4><div id="launcherHideList"></div>' +
+          '<p class="kbd-hint2">Apps ocultos somem da tela inicial e da biblioteca. Ajustes nunca pode ser oculto.</p></div></div>';
       };
 
       /* ---------- Inicializadores da suíte completa ---------- */
@@ -4404,7 +4955,12 @@
         };
         APP_INIT.loja = function (r) {
           if (orig.loja) orig.loja(r);
-          $$("[data-store-get]", r).forEach(function (b) { b.addEventListener("click", function () { b.textContent = "Instalado"; b.disabled = true; toast("Instalação concluída", "blue"); }); });
+          $$("[data-store-get]", r).forEach(function (b) { b.addEventListener("click", function () {
+            function finish() { b.textContent = "Instalado"; b.disabled = true; toast("Instalação concluída", "blue"); if (launcher.addNewApps) { var nm = b.closest(".list-row"); var t = nm ? (nm.querySelector("b") || {}).textContent : ""; var map = { "Maze Web": "web", "Maze Notas": "notas", "Maze Gravador": "gravador" }; var id = map[t]; if (id && PAGE1.indexOf(id) === -1 && PAGE2.indexOf(id) === -1) { PAGE1.push(id); renderHomeGrids(); toast("Adicionado à tela inicial", "gray"); } } }
+            if (lockState.prefs.storeFinger && lockState.fingers.length && window.__mazeBioPrompt) {
+              window.__mazeBioPrompt(function (ok) { if (ok) finish(); else toast("Compra cancelada — digital não confirmada", "gray"); });
+            } else finish();
+          }); });
           var s = $("#storeSearch", r);
           if (s) s.addEventListener("input", function () { var q = s.value.trim().toLowerCase(); $$("#storeCatalog .list-row", r).forEach(function (row) { row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none"; }); });
         };
@@ -4470,19 +5026,170 @@
         };
         APP_INIT.ajustes = function (r) {
           if (orig.ajustes) orig.ajustes(r);
-          /* Rota da tela de bloqueio: método, visibilidade e papel de parede */
-          var seg = $("#lockMethodSeg", r);
-          if (seg) $$("[data-seg]", seg).forEach(function (b) { b.addEventListener("click", function () {
-            $$("[data-seg]", seg).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
-            if (window.__mazeSetLockMethod) window.__mazeSetLockMethod(b.dataset.seg);
-            toast("Método de desbloqueio: " + b.textContent, "gray");
+          /* Secoes de seguranca - Bloqueio de tela e Biometria - atras do
+             portao de senha alfanumerica. O PIN nao abre; digital e rosto
+             tambem nao. */
+          var gateTarget = null, gateAttempts = 0, gateBlockEnd = 0, faceEnrollTimer = null;
+          function setViews(main, gate, lock, bio, launch) {
+            var m = $("#setMainView", r), g = $("#setGateView", r), l = $("#setLockView", r), b = $("#setBioView", r), lv = $("#setLauncherView", r);
+            if (m) m.hidden = !main; if (g) g.hidden = !gate; if (l) l.hidden = !lock; if (b) b.hidden = !bio; if (lv) lv.hidden = !launch;
+          }
+          function openGate(target) {
+            gateTarget = target; gateAttempts = 0;
+            var inp = $("#setGatePass", r); if (inp) inp.value = "";
+            var msg = $("#setGateMsg", r); if (msg) lockMsg(msg, "", "");
+            var gt = $("#setGateTitle", r), gh = $("#setGateHint", r);
+            if (target === "bio" && lockState.masterPass) {
+              if (gt) gt.textContent = "Senha-mestre necessária";
+              if (gh) gh.textContent = "Digite a senha-mestre para abrir Biometria. O PIN não abre — nem digital ou rosto. Sem recuperação.";
+            } else {
+              if (gt) gt.textContent = "Senha necessária";
+              if (gh) gh.textContent = "Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.";
+            }
+            setViews(false, true, false, false);
+            setTimeout(function () { if (inp) inp.focus(); }, 320);
+          }
+          function gateTry() {
+            if (Date.now() < gateBlockEnd) { lockMsg($("#setGateMsg", r), "Bloqueado por segurança · tente em " + Math.ceil((gateBlockEnd - Date.now()) / 1000) + " s", "err"); return; }
+            var v = $("#setGatePass", r).value;
+            var expected = gateTarget === "bio" && lockState.masterPass ? lockState.masterPass : lockState.password;
+            if (v === expected) {
+              gateAttempts = 0;
+              setViews(false, false, gateTarget === "lock", gateTarget === "bio");
+              if (gateTarget === "bio") { renderBioLists(); syncMasterCard(); }
+              if (gateTarget === "lock") syncLockSegs();
+            } else {
+              gateAttempts++;
+              if (gateAttempts >= 3) { gateBlockEnd = Date.now() + 15000; lockMsg($("#setGateMsg", r), "3 tentativas erradas — bloqueado por 15 s", "err"); }
+              else lockMsg($("#setGateMsg", r), "Senha incorreta · tentativa " + gateAttempts + " de 3", "err");
+            }
+          }
+          var go = $("#setGateOk", r); if (go) go.addEventListener("click", gateTry);
+          var gp = $("#setGatePass", r); if (gp) gp.addEventListener("keydown", function (e) { if (e.key === "Enter") gateTry(); });
+          var ol = $("#setOpenLock", r); if (ol) ol.addEventListener("click", function () { openGate("lock"); });
+          var ob = $("#setOpenBio", r); if (ob) ob.addEventListener("click", function () { openGate("bio"); });
+          var ola = $("#setOpenLauncher", r); if (ola) ola.addEventListener("click", function () { setViews(false, false, false, false, true); syncLauncherSegs(); renderHideList(); });
+          $$("[data-setback]", r).forEach(function (b) { b.addEventListener("click", function () {
+            if (faceEnrollTimer) { clearInterval(faceEnrollTimer); faceEnrollTimer = null; var fe = $("#bioFaceEnroll", r); if (fe) fe.hidden = true; }
+            setViews(true, false, false, false);
           }); });
+          /* Chaves das secoes de seguranca */
           $$("[data-sw]", r).forEach(function (sw) { sw.addEventListener("click", function () { setTimeout(function () {
             var on = sw.getAttribute("aria-checked") === "true";
-            if (sw.dataset.sw === "locknotif" && window.__mazeSetLockPref) window.__mazeSetLockPref("showNotifs", on);
-            if (sw.dataset.sw === "locksummary" && window.__mazeSetLockPref) window.__mazeSetLockPref("showSummary", on);
-            if (sw.dataset.sw === "dnd2") { scState.dnd = on; if (typeof volState !== "undefined" && volState) { volState.dnd = on; if (typeof syncVolumeUI === "function") syncVolumeUI(); } syncTiles(); }
+            var id = sw.dataset.sw;
+            if (id === "locknotif") lockState.showNotifs = on;
+            else if (id === "locksummary") lockState.showSummary = on;
+            else if (id === "showPrivate") { lockState.prefs.showPrivate = on; renderLock(); }
+            else if (id === "autoUnlockPin") lockState.prefs.autoUnlockPin = on;
+            else if (id === "storeFinger") lockState.prefs.storeFinger = on;
+            else if (id === "faceAutoUnlock") lockState.prefs.faceAutoUnlock = on;
+            else if (id === "faceBright") lockState.prefs.faceBright = on;
+            else if (id === "mSwipe" || id === "mPin" || id === "mSenha") {
+              var key = { mSwipe: "swipe", mPin: "pin", mSenha: "senha" }[id];
+              var enabled = ["pin", "senha", "swipe"].filter(function (m) { return lockState.methods[m]; });
+              if (!on && enabled.length <= 1) { sw.setAttribute("aria-checked", "true"); toast("Ao menos um método precisa ficar habilitado", "red"); return; }
+              lockState.methods[key] = on;
+              if (!on && lockState.method === key) { var first = ["pin", "senha", "swipe"].filter(function (m) { return lockState.methods[m]; })[0]; if (first) setLockMethod(first); }
+              syncAuthUI(); syncLockSegs();
+            }
+            else if (id === "dnd2") { scState.dnd = on; if (typeof volState !== "undefined" && volState) { volState.dnd = on; if (typeof syncVolumeUI === "function") syncVolumeUI(); } syncTiles(); }
+            else if (id === "lockLayout") { launcher.lockLayout = on; applyLauncher(); if (on && state.editing) exitEdit(); }
+            else if (id === "swipeDownDrawer") launcher.swipeDownDrawer = on;
+            else if (id === "landscape") { launcher.landscape = on; applyLauncher(); }
+            else if (id === "addNewApps") launcher.addNewApps = on;
+            else if (id === "mediaPage") { launcher.mediaPage = on; applyLauncher(); }
+            else if (id === "showAppsIcon") { launcher.showAppsIcon = on; applyLauncher(); }
+            renderLock();
           }, 40); }); });
+          /* Seletores da secao Bloqueio de tela */
+          function syncLockSegs() {
+            $$("#lockTimeoutSeg [data-to]", r).forEach(function (b) { b.classList.toggle("on", +b.dataset.to === lockState.prefs.lockTimeout); });
+            $$("#lockPrimarySeg [data-seg]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.seg === lockState.method); });
+            $$("#powerLockSeg [data-seg]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.seg === lockState.prefs.powerLock); });
+            var map = { mSwipe: "swipe", mPin: "pin", mSenha: "senha" };
+            Object.keys(map).forEach(function (k) { var s = $('[data-sw="' + k + '"]', r); if (s) s.setAttribute("aria-checked", String(lockState.methods[map[k]])); });
+          }
+          $$("#lockTimeoutSeg [data-to]", r).forEach(function (b) { b.addEventListener("click", function () {
+            $$("#lockTimeoutSeg [data-to]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+            lockState.prefs.lockTimeout = +b.dataset.to; resetIdleTimer();
+            toast("Tempo de bloqueio: " + b.textContent, "gray");
+          }); });
+          $$("#lockPrimarySeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () {
+            $$("#lockPrimarySeg [data-seg]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+            lockState.methods[b.dataset.seg] = true;
+            setLockMethod(b.dataset.seg);
+            syncLockSegs();
+            toast("Método principal: " + b.textContent, "gray");
+          }); });
+          $$("#powerLockSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () {
+            $$("#powerLockSeg [data-seg]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+            lockState.prefs.powerLock = b.dataset.seg;
+            toast("Botão power: " + b.textContent, "gray");
+          }); });
+          /* Relogio da tela de bloqueio: fonte, tamanho, cor e peso */
+          [["#clockFontSeg", "font"], ["#clockSizeSeg", "size"], ["#clockColorSeg", "color"], ["#clockWeightSeg", "weight"]].forEach(function (pair) {
+            $$(pair[0] + " [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () {
+              $$(pair[0] + " [data-seg]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+              lockState.prefs.clock[pair[1]] = pair[1] === "weight" ? +b.dataset.seg : b.dataset.seg;
+              applyClockStyle();
+              toast("Relógio da tela de bloqueio atualizado", "gray");
+            }); });
+          });
+          /* Biometria - registros de digitais (ate 4) e rostos (ate 2) */
+          function renderBioLists() {
+            var fl = $("#bioFingerList", r); if (fl) fl.innerHTML = lockState.fingers.map(function (f, i) { return '<div class="list-row"><div class="grow"><b>' + f + '</b><span>digital registrada</span></div><button class="mini-btn" data-bio-rm="finger:' + i + '">Remover</button></div>'; }).join("") || '<p class="kbd-hint2">Nenhuma digital registrada.</p>';
+            var fc = $("#bioFaceList", r); if (fc) fc.innerHTML = lockState.faces.map(function (f, i) { return '<div class="list-row"><div class="grow"><b>' + f + '</b><span>rosto registrado' + (i === 1 ? ' · aprimoramento do primeiro' : '') + '</span></div><button class="mini-btn" data-bio-rm="face:' + i + '">Remover</button></div>'; }).join("") || '<p class="kbd-hint2">Nenhum rosto registrado.</p>';
+            $$("[data-bio-rm]", r).forEach(function (b) { b.addEventListener("click", function () {
+              var p = b.dataset.bioRm.split(":");
+              if (p[0] === "finger") lockState.fingers.splice(+p[1], 1); else lockState.faces.splice(+p[1], 1);
+              renderBioLists(); syncAuthUI(); renderLock();
+              toast(p[0] === "finger" ? "Digital removida" : "Rosto removido", "gray");
+            }); });
+          }
+          var fa = $("#bioFingerAdd", r);
+          if (fa) fa.addEventListener("click", function () {
+            if (lockState.fingers.length >= 4) { toast("Máximo de 4 digitais registradas", "red"); return; }
+            var en = $("#bioFingerEnroll", r); en.hidden = false;
+            var step = 0, steps = ["Toque o sensor", "Levante e toque novamente", "Toque uma última vez"];
+            var txt = $("#bioFingerStepText", r), ind = $$("#bioFingerSteps i", r), btn = $("#bioFingerBtn", r);
+            function paint() { ind.forEach(function (x, i) { x.classList.toggle("done", i < step); }); txt.textContent = steps[step] || "Digital registrada"; }
+            paint();
+            btn.onclick = function () {
+              if (btn.disabled) return;
+              btn.classList.add("scanning"); btn.disabled = true;
+              setTimeout(function () {
+                btn.classList.remove("scanning"); btn.disabled = false;
+                step++; paint();
+                if (step >= 3) {
+                  lockState.fingers.push("Digital " + (lockState.fingers.length + 1));
+                  en.hidden = true; renderBioLists(); syncAuthUI();
+                  toast("Digital registrada", "green");
+                }
+              }, 900);
+            };
+          });
+          var fb = $("#bioFaceAdd", r);
+          if (fb) fb.addEventListener("click", function () {
+            if (lockState.faces.length >= 2) { toast("Máximo de 2 rostos registrados", "red"); return; }
+            var en = $("#bioFaceEnroll", r); en.hidden = false;
+            var step = 0, steps = ["Centralize o rosto no quadro", "Vire levemente para os lados", "Validação"];
+            var txt = $("#bioFaceStepText", r), ind = $$("#bioFaceSteps i", r);
+            function paint() { ind.forEach(function (x, i) { x.classList.toggle("done", i < step); }); txt.textContent = steps[step] || "Rosto registrado"; }
+            paint();
+            faceEnrollTimer = setInterval(function () {
+              step++; paint();
+              if (step >= 3) {
+                clearInterval(faceEnrollTimer); faceEnrollTimer = null;
+                lockState.faces.push(lockState.faces.length === 0 ? "Rosto 1" : "Rosto 2");
+                en.hidden = true; renderBioLists(); syncAuthUI();
+                toast("Rosto registrado", "green");
+              }
+            }, 1400);
+          });
+          var fr = $("#bioFingerRemoveAll", r);
+          if (fr) fr.addEventListener("click", function () { lockState.fingers = []; renderBioLists(); syncAuthUI(); toast("Impressões digitais removidas", "gray"); });
+          var frr = $("#bioFaceRemoveAll", r);
+          if (frr) frr.addEventListener("click", function () { lockState.faces = []; renderBioLists(); syncAuthUI(); toast("Rosto cadastrado removido", "gray"); });
           var prev = $("#wpPreview", r);
           function syncPreview() {
             if (!prev || !window.__mazeLockWP) return;
@@ -4505,6 +5212,69 @@
             var rd = new FileReader();
             rd.onload = function () { if (window.__mazeSetLockWP) window.__mazeSetLockWP(rd.result, "custom", true); syncPreview(); toast("Imagem aplicada à tela de bloqueio", "green"); };
             rd.readAsDataURL(f);
+          });
+          /* Launcher: seletores de grade, selos, aparencia e ocultar apps */
+          function syncLauncherSegs() {
+            function mark(sel, val) { $$(sel + " [data-seg]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.seg === val); }); }
+            mark("#launcherHomeSeg", launcher.homeGrid.c + "x" + launcher.homeGrid.r);
+            mark("#launcherLibSeg", launcher.libGrid.c + "x" + launcher.libGrid.r);
+            mark("#launcherFolderSeg", launcher.folderGrid.c + "x" + launcher.folderGrid.r);
+            mark("#launcherBadgeSeg", launcher.badges);
+            mark("#launcherAppearanceSeg", launcher.appearance);
+          }
+          $$("#launcherHomeSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () { var p = b.dataset.seg.split("x"); launcher.homeGrid = { c: +p[0], r: +p[1] }; renderHomeGrids(); syncLauncherSegs(); toast("Grade da tela inicial: " + b.textContent, "gray"); }); });
+          $$("#launcherLibSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () { var p = b.dataset.seg.split("x"); launcher.libGrid = { c: +p[0], r: +p[1] }; renderLibrary(); syncLauncherSegs(); toast("Grade da tela de aplicativos: " + b.textContent, "gray"); }); });
+          $$("#launcherFolderSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () { var p = b.dataset.seg.split("x"); launcher.folderGrid = { c: +p[0], r: +p[1] }; syncLauncherSegs(); toast("Grade de pastas: " + b.textContent, "gray"); }); });
+          $$("#launcherBadgeSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () { launcher.badges = b.dataset.seg; renderHomeGrids(); renderLibrary(); syncLauncherSegs(); toast("Selos nos ícones: " + b.textContent, "gray"); }); });
+          $$("#launcherAppearanceSeg [data-seg]", r).forEach(function (b) { b.addEventListener("click", function () { launcher.appearance = b.dataset.seg; renderLibrary(); applyLauncher(); syncLauncherSegs(); toast("Aparência: " + b.textContent, "gray"); }); });
+          function renderHideList() {
+            var box = $("#launcherHideList", r); if (!box) return; box.innerHTML = "";
+            APPS.filter(function (a) { return a.id !== "ajustes"; }).forEach(function (a) {
+              var hidden = launcher.hideApps.indexOf(a.id) !== -1;
+              var rowEl = document.createElement("div");
+              rowEl.className = "list-row";
+              rowEl.innerHTML = '<span class="set-icon"><svg width="19" height="19"><use href="#' + a.icon + '"/></svg></span><div class="grow"><b>' + a.name + '</b><span>' + (hidden ? "oculto" : "visível") + '</span></div>';
+              var btn = document.createElement("button");
+              btn.className = "mini-btn raised-sm"; btn.textContent = hidden ? "Mostrar" : "Ocultar";
+              btn.addEventListener("click", function () {
+                if (hidden) launcher.hideApps = launcher.hideApps.filter(function (x) { return x !== a.id; });
+                else launcher.hideApps.push(a.id);
+                renderHomeGrids(); renderLibrary(); renderHideList();
+                toast(a.name + (hidden ? " visível novamente" : " oculto"), "gray");
+              });
+              rowEl.appendChild(btn); box.appendChild(rowEl);
+            });
+          }
+          /* Senha-mestre: define/altera pelo fluxo de 3 passos; sem ela,
+             o portao de Biometria e a senha alfanumerica. */
+          function syncMasterCard() {
+            var st = $("#bioMasterStatus", r), btn = $("#bioMasterBtn", r);
+            if (st) st.textContent = lockState.masterPass ? "Definida — protege todas as alterações em Biometria." : "Não definida";
+            if (btn) btn.textContent = lockState.masterPass ? "Alterar senha-mestre" : "Definir senha-mestre";
+          }
+          var mb = $("#bioMasterBtn", r);
+          if (mb) mb.addEventListener("click", function () {
+            if (lockState.masterPass) {
+              window.__mazePasswordFlow("master", { current: lockState.masterPass }, function (ok, v) {
+                if (ok) { lockState.masterPass = v; syncMasterCard(); toast("Senha-mestre alterada", "green"); }
+              });
+            } else {
+              window.__mazePasswordFlow("master", {}, function (ok, v) {
+                if (ok) { lockState.masterPass = v; syncMasterCard(); toast("Senha-mestre definida — agora ela é o portão de Biometria", "green"); }
+              });
+            }
+          });
+          var cp = $("#lockChangePin", r);
+          if (cp) cp.addEventListener("click", function () {
+            window.__mazePasswordFlow("pin", { current: lockState.pin }, function (ok, v) {
+              if (ok) { lockState.pin = v; toast("PIN alterado", "green"); }
+            });
+          });
+          var cps = $("#lockChangePass", r);
+          if (cps) cps.addEventListener("click", function () {
+            window.__mazePasswordFlow("pass", { current: lockState.password }, function (ok, v) {
+              if (ok) { lockState.password = v; toast("Senha alfanumérica alterada", "green"); }
+            });
           });
           var ln = $("#lockNowBtn", r);
           if (ln) ln.addEventListener("click", function () { if (window.__mazeLockNow) window.__mazeLockNow(); });
@@ -4734,6 +5504,10 @@
         if (lockState.locked) scheduleFaceScan();   /* rosto observa e o check aparece sobre a tela de bloqueio */
       }
       function playBoot() {
+        /* Ligar/reiniciar: o primeiro desbloqueio exige a senha
+           alfanumerica; a biometria so volta depois dele. */
+        if (!lockState.firstUnlock) lockState.savedMethod = lockState.method;
+        lockState.firstUnlock = true;
         bootDone = false;
         bootEl.classList.remove("hidden", "done", "replay");
         void bootEl.offsetWidth;   /* reinicia as animações do zero */
@@ -4941,6 +5715,19 @@
             if (lockState.locked) {
               btn.classList.add("pulse");
               setTimeout(function () { btn.classList.remove("pulse"); }, 320);
+            } else if (lockState.prefs.powerLock === "after5") {
+              /* escurece e trava apos 5 s; qualquer toque cancela */
+              var v = $("#brightVeil");
+              if (v) { lockState.savedDimVeil = v.style.opacity; v.style.opacity = "0.55"; }
+              toast("Tela escurecida — bloqueia em 5 s", "gray");
+              var cancel = function () { clearTimeout(lockState.powerDimTimer); lockState.powerDimTimer = null; if (v && lockState.savedDimVeil !== null) { v.style.opacity = lockState.savedDimVeil; lockState.savedDimVeil = null; } document.removeEventListener("pointerdown", cancel, true); };
+              document.addEventListener("pointerdown", cancel, true);
+              lockState.powerDimTimer = setTimeout(function () {
+                document.removeEventListener("pointerdown", cancel, true);
+                lockState.powerDimTimer = null;
+                if (v && lockState.savedDimVeil !== null) { v.style.opacity = lockState.savedDimVeil; lockState.savedDimVeil = null; }
+                lockNow();
+              }, 5000);
             } else lockNow();
           }
         }
@@ -5216,6 +6003,8 @@
           return;
         }
         if (hit("pwaSetUpdate")) {
+          var line0 = document.getElementById("pwaVersionLine");
+          if (line0) line0.textContent = "Verificando atualização…";
           if (regRef) { try { regRef.update(); } catch (err) {} }
           checkVersion();
           setTimeout(function () {
