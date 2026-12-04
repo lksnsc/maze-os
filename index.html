@@ -20,7 +20,7 @@
          domínio dela. Por isso esta página só oferece o botão "Instalar"
          quando o Chrome dispara beforeinstallprompt de verdade; em qualquer
          outro contexto, o cartão é um aviso honesto — sem caminho inventado. -->
-    <meta name="maze-version" content="17" />
+    <meta name="maze-version" content="18" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, instalável em tela cheia." />
     <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F7F8F8" media="(prefers-color-scheme: light)" />
@@ -1498,6 +1498,159 @@
         .app .tile svg { width: clamp(42px, 12.5cqw, 56px); height: clamp(42px, 12.5cqw, 56px); }
         .dock { padding: 10px 14px; }
       }
+
+      /* ================================================================
+         MAZE OS v18 — FULLSCREEN LITERAL + BOOT / ENERGIA / VOLUME
+         1) Fullscreen literal (correção do usuário, print do Galaxy S20):
+            a raiz preenche 100% do viewport (html/body 100% + phone
+            100dvh, que já existia); a statusbar fica SOBRE o conteúdo
+            (position absolute, sem ocupar espaço de layout — já era
+            assim) e todos os respiros superiores passam a ser só a
+            altura da statusbar + 8px. Sem vão no topo, sem badge ou
+            dock cortado embaixo. Vale para TODAS as telas. O encaixe
+            da grade na altura real vem da compactação em
+            @container (max-height: 960px) abaixo.
+         2) Boot: SÓ o labirinto animado (traço se desenhando + losango
+            pulsando), sem texto, sem wordmark, sem versão, sem rodinha.
+         3) Menu de energia (UM botão só), desligamento, SOS simulado
+            e central de volume. Escala de cinza do Maze, flat, sem
+            sombras, sem cores novas.
+         ================================================================ */
+      html { height: 100%; }
+      body { height: 100%; }
+      /* Statusbar SEMPRE visível e tocável (v18): as teclas laterais
+         simuladas precisam funcionar também dentro dos apps — em v17 a
+         appview (z 44) cobria a statusbar (z 40) e os botões ficavam
+         inalcançáveis com qualquer app aberto. Exceção: a câmera
+         fullscreen continua sem statusbar, como em v17. */
+      .statusbar { z-index: 46; }
+      .phone:has(.appview.cam-fs) .statusbar { visibility: hidden; }
+      .home { padding-top: calc(50px + var(--sat)); }
+      .page { padding: 0 20px 12px; }
+      .app-head { padding-top: calc(58px + var(--sat)); }
+      .search-view { padding-top: calc(58px + var(--sat)); }
+      .library { padding-top: calc(58px + var(--sat)); }
+      .drawer { margin-top: calc(58px + var(--sat)); max-height: calc(100% - 70px - var(--sat)); }
+      .overlay.mode-expanded .drawer, .overlay.mode-full .drawer, .overlay.mode-edit .drawer { height: calc(100% - 70px - var(--sat)); }
+      .recents-view { padding-top: calc(80px + var(--sat)); }
+      .lock-main { padding-top: calc(14px + var(--sat)); }
+      .lock-auth { padding-top: calc(16px + var(--sat)); }
+      .editbar { top: calc(50px + var(--sat)); }
+      .toasts { top: calc(58px + var(--sat)); }
+      .pwa-card.update { top: calc(58px + var(--sat)); }
+      @container (max-height: 560px) {
+        .home { padding-top: calc(38px + var(--sat)); }
+        .app-head { padding-top: calc(46px + var(--sat)); }
+        .search-view { padding-top: calc(46px + var(--sat)); }
+        .library { padding-top: calc(46px + var(--sat)); }
+        .drawer { margin-top: calc(46px + var(--sat)); max-height: calc(100% - 58px - var(--sat)); }
+        .overlay.mode-expanded .drawer, .overlay.mode-full .drawer, .overlay.mode-edit .drawer { height: calc(100% - 58px - var(--sat)); }
+        .recents-view { padding-top: calc(65px + var(--sat)); }
+        .lock-main { padding-top: calc(12px + var(--sat)); }
+        .lock-auth { padding-top: calc(12px + var(--sat)); }
+        .editbar { top: calc(38px + var(--sat)); }
+        .toasts { top: calc(46px + var(--sat)); }
+      }
+      /* Encaixe da página 1 na altura real (S20 360×800 e 390×844):
+         a grade + dock cabem sem rolagem e sem corte. */
+      @container (max-height: 960px) {
+        .home { padding-top: calc(50px + var(--sat)); }
+        .page { padding: 0 20px 8px; }
+        .home .widget { padding: 10px 14px; }
+        .home .widget.w-stack { padding: 0 14px; }
+        .stack-card { padding: 8px 0 16px; }
+        .stack-dots { bottom: 6px; }
+        .w-clock .big { font-size: clamp(40px, 12.5cqw, 58px); }
+        .live-row { margin-top: 2px; padding-top: 2px; }
+        .cal-grid span { padding: 1.2px 0; }
+        .pkg-row { padding: 6px 10px; margin-top: 4px; }
+        .widgets { gap: 10px; margin-bottom: 8px; }
+        .home .apps { gap: 10px 10px; }
+        .app .tile { width: clamp(52px, 15cqw, 68px); height: clamp(52px, 15cqw, 68px); }
+        .app .tile svg { width: clamp(40px, 12cqw, 54px); height: clamp(40px, 12cqw, 54px); }
+        .dock { padding: 8px 14px; margin-top: 4px; }
+        .pagebar { padding: 8px 0 2px; }
+      }
+
+      /* Teclas laterais simuladas na barra de status (v18): energia e
+         volume. Toque na energia bloqueia na hora; segurar abre o menu
+         de energia. Toque no volume abre a central de volume. */
+      .sb-keys { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
+      .sb-key-btn { background: none; border: 0; padding: 6px 3px; margin: -6px 0; cursor: pointer; color: inherit; display: flex; align-items: center; justify-content: center; min-height: 32px; min-width: 26px; border-radius: 8px; opacity: .85; }
+      .sb-key-btn:active { opacity: 1; transform: scale(.92); }
+      .sb-key-btn.pulse { animation: sbkey-pulse .3s ease; }
+      @keyframes sbkey-pulse { 50% { transform: scale(1.25); } }
+      .lt-power { background: none; border: 0; padding: 4px; margin: -4px 0; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 28px; min-width: 24px; }
+      .lt-power.pulse { animation: sbkey-pulse .3s ease; }
+
+      /* ---------- Boot: só o labirinto, sem texto ---------- */
+      .boot-screen { position: absolute; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity .45s ease; }
+      .boot-screen.done { opacity: 0; pointer-events: none; }
+      .boot-screen.hidden { display: none; }
+      .boot-maze { width: min(38cqw, 150px); height: auto; color: var(--ink); }
+      .boot-maze .bm-draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
+      .boot-screen.replay .bm-draw { animation: bm-draw 1.4s cubic-bezier(.4,0,.2,1) forwards; }
+      .boot-screen.replay .bm-draw.bm-inner { animation-delay: .35s; animation-duration: 1.25s; }
+      .boot-maze .bm-diamond { transform-box: fill-box; transform-origin: center; opacity: .35; }
+      .boot-screen.replay .bm-diamond { animation: bm-pulse 1.1s ease-in-out .5s infinite alternate; }
+      @keyframes bm-draw { to { stroke-dashoffset: 0; } }
+      @keyframes bm-pulse { from { opacity: .35; transform: scale(.82); } to { opacity: 1; transform: scale(1.1); } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-screen.replay .bm-draw { animation-duration: .6s; animation-delay: 0s; }
+        .power-btn { animation: none; }
+      }
+
+      /* ---------- Desligamento: só o fundo do tema + rodinha ---------- */
+      .shutdown-screen { position: absolute; inset: 0; z-index: 205; display: none; align-items: center; justify-content: center; background: var(--bg); }
+      .shutdown-screen.show { display: flex; }
+      .shutdown-spinner { width: min(30cqw, 110px); color: var(--ink); }
+      .shutdown-spinner svg { width: 100%; height: auto; display: block; animation: ss-spin 1.1s linear infinite; }
+      .shutdown-spinner .ss-ring { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 32 68; opacity: .9; }
+      @keyframes ss-spin { to { transform: rotate(360deg); } }
+      .poweroff-screen { position: absolute; inset: 0; z-index: 210; display: none; background: #000; }
+      .poweroff-screen.show { display: block; }
+
+      /* ---------- Menu de energia: UM botão só, centro da tela ----------
+         Fundo desfocado como a referência (só o blur/ambiente dela). */
+      .power-screen { position: absolute; inset: 0; z-index: 190; display: none; }
+      .power-screen.show { display: block; }
+      .power-blur { position: absolute; inset: 0; background: rgba(8,9,10,.42); backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1); }
+      .power-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; }
+      .power-btn { position: relative; width: 148px; height: 148px; border: 0; border-radius: 50%; background: #E8EBEB; color: #17181A; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; touch-action: none; animation: power-breathe 2.6s ease-in-out infinite; }
+      @keyframes power-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+      .power-ring { position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); transform: rotate(-90deg); pointer-events: none; }
+      .power-ring .pr-track { fill: none; stroke: rgba(244,246,246,.25); stroke-width: 3; }
+      .power-ring .pr-fill { fill: none; stroke: #F4F6F6; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+      .power-glyph { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+      .power-glyph svg { width: 46px; height: 46px; }
+      .power-label { margin: 0; font: 600 15px "Inter"; color: #F4F6F6; text-align: center; }
+      .power-hint { margin: 0; font-size: 12px; color: rgba(244,246,246,.65); text-align: center; }
+
+      /* ---------- SOS: discador de emergência SIMULADO ---------- */
+      .sos-screen { position: absolute; inset: 0; z-index: 195; display: none; align-items: center; justify-content: center; background: rgba(8,9,10,.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 24px; }
+      .sos-screen.show { display: flex; }
+      .sos-card { width: 100%; max-width: 340px; background: var(--surface); border-radius: 24px; padding: 22px 18px; text-align: center; }
+      .sos-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--red); color: #fff; font: 700 14px "Space Grotesk"; letter-spacing: .08em; }
+      .sos-card h3 { font: 700 21px "Space Grotesk"; margin: 12px 0 2px; }
+      .sos-display { font: 700 34px "Space Grotesk"; margin: 8px 0 2px; font-variant-numeric: tabular-nums; min-height: 42px; }
+      .sos-note { font-size: 12.5px; color: var(--ink-3); margin: 0 0 12px; }
+      .sos-status { min-height: 20px; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 0 0 10px; }
+      .sos-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+      .sos-keys button { border: 0; border-radius: 50%; background: var(--surface-2); color: var(--ink); font: 600 22px "Space Grotesk"; height: 56px; min-height: 56px; cursor: pointer; }
+      .sos-keys button:active { background: var(--surface-3); }
+      .sos-keys button small { display: block; font: 600 8px "Inter"; letter-spacing: .2em; color: var(--ink-3); }
+
+      /* ---------- Central de volume ---------- */
+      .volume-screen { position: absolute; inset: 0; z-index: 190; display: none; }
+      .volume-screen.show { display: block; }
+      .volume-blur { position: absolute; inset: 0; background: rgba(8,9,10,.42); backdrop-filter: blur(26px) saturate(1.1); -webkit-backdrop-filter: blur(26px) saturate(1.1); }
+      .volume-panel { position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%); background: var(--surface); border-radius: 24px; padding: 12px 18px 18px; }
+      .volume-panel .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--ink-3); opacity: .5; margin: 0 auto 12px; }
+      .volume-panel h3 { font: 700 20px "Space Grotesk"; margin: 0 0 2px; }
+      .vol-state { margin: 0 0 14px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .vol-seg { margin: 14px 0 6px; }
+      .vol-seg button { flex: 1; }
+      .vol-note { font-size: 12px; color: var(--ink-3); line-height: 1.5; margin: 10px 0 14px; }
     </style>
   </head>
   <body>
@@ -1540,6 +1693,8 @@
         <symbol id="i-x" viewBox="0 0 48 48"><path d="M14 14l20 20M34 14L14 34" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35" transform="translate(2.5 -2)"/><path d="M14 14l20 20M34 14L14 34" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></symbol>
         <symbol id="i-del" viewBox="0 0 48 48"><path d="M16 9.5h23A5.5 5.5 0 0 1 44.5 15v18A5.5 5.5 0 0 1 39 38.5H16L4.5 24z" fill="currentColor"/><path d="M17.5 18.5l11 11M28.5 18.5l-11 11" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></symbol>
         <symbol id="i-maze" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="3"/><path d="M7 19.5h11.5V7M29.5 41V29.5H41M7 30h9.5v11M41 18.5H29.5V7M18.5 30v-6h11v6"/></g></symbol>
+        <symbol id="i-power" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M24 9v11" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M15.5 14.5a12.5 12.5 0 1 0 17 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></g><path d="M24 9v11" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M15.5 14.5a12.5 12.5 0 1 0 17 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M16.5 15.5a11.5 11.5 0 0 0 4.5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></symbol>
+        <symbol id="i-volume" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M8 19h6l8-7v24l-8-7H8z" fill="currentColor"/><path d="M28 17a8 8 0 0 1 0 14M32.5 13a14 14 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></g><path d="M8 19h6l8-7v24l-8-7H8z" fill="currentColor"/><path d="M28 17a8 8 0 0 1 0 14M32.5 13a14 14 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><rect x="11" y="22" width="5" height="3" rx="1.5" fill="#fff" opacity=".55"/></symbol>
         <symbol id="i-video" viewBox="0 0 48 48"><rect x="13" y="12" width="24" height="22" rx="7" fill="currentColor" opacity=".38"/><rect x="6" y="15" width="25" height="22" rx="7" fill="currentColor"/><path d="M31 21.5l11-5.8v20.6l-11-5.8z" fill="currentColor" opacity=".38"/><circle cx="18.5" cy="26" r="3.4" fill="#fff" opacity=".9"/></symbol>
         <symbol id="i-aperture" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4" opacity=".4"/><circle cx="24" cy="24" r="9" fill="currentColor"/><circle cx="20.8" cy="20.8" r="2.6" fill="#fff" opacity=".65"/></symbol>
         <symbol id="i-archive" viewBox="0 0 48 48"><rect x="10" y="7" width="34" height="10" rx="5" fill="currentColor" opacity=".38"/><rect x="6" y="9" width="34" height="10" rx="5" fill="currentColor"/><path d="M10 19h26v15.5A5.5 5.5 0 0 1 30.5 40h-15A5.5 5.5 0 0 1 10 34.5z" fill="currentColor" opacity=".38"/><rect x="18" y="26" width="10" height="3.4" rx="1.7" fill="currentColor"/></symbol>
@@ -1563,6 +1718,8 @@
       <div class="card raised">
         <h2>Gestos</h2>
         <div class="gesture-row"><span class="arr">↑</span><p><b>Na tela de bloqueio, deslize para cima</b> — revela a autenticação: PIN com desbloqueio automático (demo: 1234) ou senha (demo: maze), com o leitor de digitais logo abaixo do teclado. O rosto fica sempre ativo (ícone discreto no topo): ao reconhecer, mostra o check e fica na tela de bloqueio — o próximo deslize ↑ entra direto na tela inicial. Ajustes › Tela de bloqueio troca o método e o papel de parede</p></div>
+        <div class="gesture-row"><span class="arr">⏻</span><p><b>Tecla lateral (energia)</b> — ícone de energia na barra de status e na tela de bloqueio: toque bloqueia na hora; segure para abrir o menu de energia. No menu há um só botão: segure 1 s e solte para desligar, 5 s para reiniciar, 5 toques rápidos para a emergência (simulação, sem ligação real). Sem gesto, o aparelho trava sozinho em alguns segundos. Também em: gaveta de atalhos e Ajustes › Desligar (último item). Ao abrir, só o labirinto animado aparece (boot, sem texto)</p></div>
+        <div class="gesture-row"><span class="arr">♪</span><p><b>Central de volume</b> — ícone de volume na barra de status ou atalho "Volume" na gaveta: barra 0–100, Toque / Vibrar / Silencioso e Não perturbe. As teclas físicas não são interceptáveis por um PWA</p></div>
         <div class="gesture-row"><span class="arr">↓</span><p><b>Toque e deslize do topo</b> — gaveta rápida: 1 linha com 5 atalhos (editáveis)</p></div>
         <div class="gesture-row"><span class="arr">↓</span><p><b>Segurar e arrastar do topo</b> — gaveta expandida: 2 linhas de 5 atalhos em cima, notificações embaixo</p></div>
         <div class="gesture-row"><span class="arr">↔</span><p><b>Na metade superior da gaveta</b> — arrastar rola por todos os atalhos</p></div>
@@ -1611,6 +1768,12 @@
           <span id="sbBattPct" style="font-size:12.5px;font-variant-numeric:tabular-nums"></span>
           <svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="sbBatt" x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg>
         </button>
+        <!-- Teclas laterais simuladas (v18): volume e energia. A energia:
+             toque bloqueia na hora; segurar abre o menu de energia. -->
+        <span class="sb-keys">
+          <button class="sb-key-btn" id="sbVolBtn" aria-label="Volume: abrir central de volume"><svg width="17" height="17"><use href="#i-volume"/></svg></button>
+          <button class="sb-key-btn" id="sbPowerBtn" aria-label="Tecla lateral: toque para bloquear, segure para abrir o menu de energia"><svg width="16" height="16"><use href="#i-power"/></svg></button>
+        </span>
       </div>
 
       <!-- Linha de RAM: consumo atual (sistema + apps abertos) -->
@@ -1840,6 +2003,7 @@
             <span class="lt-left"><svg width="16" height="16"><use href="#i-clock"/></svg></span>
             <span class="lt-face scanning" id="lockFaceIndicator" role="img" aria-label="Reconhecimento facial ativo"><svg><use href="#i-face"/></svg><span class="lf-dot" aria-hidden="true"></span></span>
             <span class="lt-right">
+              <button class="lt-power" id="lockPowerBtn" aria-label="Tecla lateral: segure para abrir o menu de energia"><svg width="15" height="15"><use href="#i-power"/></svg></button>
               <svg width="17" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4"/></g></svg>
               <svg width="15" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg>
               <svg width="24" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".5" stroke-width="1.2"/><rect x="2.2" y="2.2" width="13" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".5"/></svg>
@@ -1943,6 +2107,76 @@
         <div class="kb-suggest" id="kbSuggest"></div>
         <div class="kb-accent" id="kbAccent"></div>
         <div class="kb-rows" id="kbRows"></div>
+      </div>
+
+      <!-- ===== BOOT (v18): SÓ o labirinto animado, sem texto ===== -->
+      <div class="boot-screen replay" id="bootScreen" aria-hidden="true">
+        <svg class="boot-maze" viewBox="0 0 120 120" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <rect class="bm-draw" x="17.5" y="17.5" width="85" height="85" rx="7" pathLength="100"/>
+            <path class="bm-draw bm-inner" d="M17.5 48.75h28.75V17.5M73.75 102.5V73.75H102.5M17.5 75h23.75v27.5M102.5 46.25H73.75V17.5M46.25 75v-15h27.5v15" pathLength="100"/>
+          </g>
+          <path class="bm-diamond" d="M60 50 L70 60 L60 70 L50 60 Z" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <!-- ===== DESLIGAMENTO (v18): só o fundo do tema + rodinha ===== -->
+      <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+        <div class="shutdown-spinner" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle class="ss-ring" cx="60" cy="60" r="52" pathLength="100"/><path d="M60 50 L70 60 L60 70 L50 60 Z" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <div class="poweroff-screen" id="poweroffScreen" aria-hidden="true"></div>
+
+      <!-- ===== MENU DE ENERGIA (v18): UM botão só, centro da tela ===== -->
+      <div class="power-screen" id="powerScreen" role="dialog" aria-label="Menu de energia" aria-hidden="true">
+        <div class="power-blur" data-power-close></div>
+        <div class="power-center">
+          <button class="power-btn" id="powerBtn" aria-label="Botão de energia: segure 1 segundo e solte para desligar, 5 segundos para reiniciar, ou toque 5 vezes para emergência">
+            <svg class="power-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="pr-track" cx="60" cy="60" r="54" pathLength="100"/><circle class="pr-fill" id="powerRingFill" cx="60" cy="60" r="54" pathLength="100"/></svg>
+            <span class="power-glyph"><svg width="46" height="46"><use href="#i-power"/></svg></span>
+          </button>
+          <p class="power-label" id="powerLabel">Segure para desligar</p>
+          <p class="power-hint">1 s desliga · 5 s reinicia · 5 toques chama a emergência</p>
+        </div>
+      </div>
+
+      <!-- ===== SOS (v18): discador de emergência SIMULADO ===== -->
+      <div class="sos-screen" id="sosScreen" role="dialog" aria-label="Emergência (simulação)" aria-hidden="true">
+        <div class="sos-card">
+          <span class="sos-badge">SOS</span>
+          <h3>Emergência</h3>
+          <p class="sos-display" id="sosDisplay">190</p>
+          <p class="sos-note">Chamada simulada — nenhuma ligação real foi feita.</p>
+          <p class="sos-status" id="sosStatus"></p>
+          <div class="sos-keys" id="sosKeys">
+            <button data-sos-key="1">1<small>—</small></button><button data-sos-key="2">2<small>ABC</small></button><button data-sos-key="3">3<small>DEF</small></button>
+            <button data-sos-key="4">4<small>GHI</small></button><button data-sos-key="5">5<small>JKL</small></button><button data-sos-key="6">6<small>MNO</small></button>
+            <button data-sos-key="7">7<small>PQRS</small></button><button data-sos-key="8">8<small>TUV</small></button><button data-sos-key="9">9<small>WXYZ</small></button>
+            <button data-sos-key="*">*</button><button data-sos-key="0">0<small>+</small></button><button data-sos-del="1" aria-label="Apagar">⌫</button>
+          </div>
+          <button class="btn primary block" id="sosCallBtn" style="width:100%;margin-bottom:8px">Ligar (simulação)</button>
+          <button class="btn block" id="sosEndBtn" style="width:100%">Encerrar</button>
+        </div>
+      </div>
+
+      <!-- ===== CENTRAL DE VOLUME (v18) ===== -->
+      <div class="volume-screen" id="volumeScreen" role="dialog" aria-label="Central de volume" aria-hidden="true">
+        <div class="volume-blur" data-volume-close></div>
+        <div class="volume-panel">
+          <div class="grab"></div>
+          <h3>Volume</h3>
+          <p class="vol-state"><span id="volPct">70%</span> · <span id="volModeLabel">Toque</span></p>
+          <div class="slider-row"><label for="volSlider">Volume do sistema</label><input type="range" id="volSlider" min="0" max="100" value="70" data-nodrag/></div>
+          <div class="seg vol-seg" id="volModeSeg">
+            <button data-volmode="ring" class="on">Toque</button>
+            <button data-volmode="vibrate">Vibrar</button>
+            <button data-volmode="silent">Silencioso</button>
+          </div>
+          <div class="list-row"><div class="grow"><b>Não perturbe</b><span>silencia fora dos favoritos</span></div><button class="switch" role="switch" aria-checked="false" id="volDndSw" aria-label="Não perturbe"></button></div>
+          <p class="vol-note">As teclas físicas não são interceptáveis por um PWA — use o atalho da gaveta ou o ícone de volume na barra de status.</p>
+          <button class="btn primary block" id="volDoneBtn" style="width:100%">Concluir</button>
+        </div>
       </div>
 
       <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -2238,7 +2472,9 @@
         { id: "mapas", name: "Mapas", icon: "i-pin", type: "app", app: "mapas" },
         { id: "pacotes", name: "Pacotes", icon: "i-box", type: "app", app: "pacotes" },
         { id: "privacidade", name: "Privacidade", icon: "i-shield", type: "app", app: "privacidade" },
-        { id: "loja", name: "Maze Store", icon: "i-store", type: "app", app: "loja" }
+        { id: "loja", name: "Maze Store", icon: "i-store", type: "app", app: "loja" },
+        { id: "power", name: "Desligar", icon: "i-power", type: "power" },
+        { id: "volume", name: "Volume", icon: "i-volume", type: "volume" }
       ];
       var scById = {}; SHORTCUTS.forEach(function (s) { scById[s.id] = s; });
       var scState = { wifi: true, bt: true, airplane: false, flash: false, dnd: false, lock: true };
@@ -2255,6 +2491,8 @@
           if (scSuppressClick) { scSuppressClick = false; return; }
           if (drawerMode() === "edit") return;
           if (def.type === "toggle") applyToggle(def.id);
+          else if (def.type === "power") { closeAll(true); openPower(); }
+          else if (def.type === "volume") { closeAll(true); openVolume(); }
           else { closeAll(true); openApp(def.app); }
         });
         $(".sc-x", b).addEventListener("click", function (e) { e.stopPropagation(); removeFromMain(def.id); });
@@ -2291,6 +2529,7 @@
         if (id === "theme") { setTheme(root.getAttribute("data-theme") !== "dark"); return; }
         if ((id === "wifi" || id === "bt") && scState.airplane) { toast("Desative o modo avião primeiro", "red"); return; }
         scState[id] = !scState[id];
+        if (id === "dnd" && typeof volState !== "undefined" && volState) { volState.dnd = scState.dnd; if (typeof syncVolumeUI === "function") syncVolumeUI(); }
         if (id === "flash") $("#flashVeil").style.opacity = scState.flash ? ".16" : "0";
         if (id === "airplane") toast(scState.airplane ? "Modo avião ativado" : "Modo avião desativado", "gray");
         syncTiles(); syncStatusIcons();
@@ -3502,6 +3741,7 @@
             if (playing) { startAudio(); } else stopAudio();
           });
           var mv = $("#musVol", rootEl);
+          if (window.__mazeVolLevel != null) state.volume = window.__mazeVolLevel;
           mv.value = state.volume;
           $("#musVolVal", rootEl).textContent = state.volume + "%";
           mv.addEventListener("input", function () {
@@ -3801,7 +4041,7 @@
           row("i-note", "Gestos", "↓ alterna o app · ↑ nos Recentes fecha · voltar passo a passo até o launcher", '<span class="val">Ativo</span>') +
           row("i-shield", "Margens seguras de gesto", "voltar: 10–48px dentro da borda esquerda · recentes: faixa central, 8–56px acima da borda inferior (fora dos gestos do Android)", '<span class="val">Ativas</span>') + "</div>" +
           '<div class="card raised"><h4>Som e vibração</h4>' +
-          row("i-music", "Volume de mídia", "usado por Música e Gravador", '<span class="val">70%</span>') +
+          '<div class="list-row" id="setVolumeRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-music"/></svg></span><div class="grow"><b>Volume de mídia</b><span>usado por Música e Gravador · toque para abrir a central de volume</span></div><span class="val" id="setVolVal">70%</span></div>' +
           row("i-moon", "Não perturbe", "silencia fora dos favoritos", sw("dnd2", false, "Não perturbe")) + "</div>" +
           '<div class="card raised"><h4>Bateria</h4>' +
           row("i-bolt", "Economia de energia", "limita segundo plano", sw("eco", false, "Economia")) +
@@ -3842,7 +4082,9 @@
           '<div class="card raised"><h4>Sistema</h4>' +
           row("i-gear", "Sobre o Maze OS", "Fase 0 · kernel Linux 6.12 LTS ARM64", '<span class="val">Detalhes</span>') +
           row("i-box", "HAL de hardware", "Qualcomm · Exynos · MediaTek · Kirin · UNISOC", '<span class="val">5 famílias</span>') +
-          row("i-term", "Ambiente de testes", "QEMU ARM64 virt", '<span class="val">Pronto</span>') + "</div>";
+          row("i-term", "Ambiente de testes", "QEMU ARM64 virt", '<span class="val">Pronto</span>') + "</div>" +
+          '<div class="card raised"><h4>Energia</h4>' +
+          '<div class="list-row" id="setPowerRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-power"/></svg></span><div class="grow"><b>Desligar</b><span>menu de energia: 1 s desliga · 5 s reinicia · 5 toques, emergência</span></div><span class="val">Abrir</span></div></div>';
       };
 
       /* ---------- Inicializadores da suíte completa ---------- */
@@ -4231,6 +4473,7 @@
             var on = sw.getAttribute("aria-checked") === "true";
             if (sw.dataset.sw === "locknotif" && window.__mazeSetLockPref) window.__mazeSetLockPref("showNotifs", on);
             if (sw.dataset.sw === "locksummary" && window.__mazeSetLockPref) window.__mazeSetLockPref("showSummary", on);
+            if (sw.dataset.sw === "dnd2") { scState.dnd = on; if (typeof volState !== "undefined" && volState) { volState.dnd = on; if (typeof syncVolumeUI === "function") syncVolumeUI(); } syncTiles(); }
           }, 40); }); });
           var prev = $("#wpPreview", r);
           function syncPreview() {
@@ -4451,6 +4694,274 @@
       kbEl.addEventListener("pointerup", function () { clearTimeout(kbAccTimer); });
       kbEl.addEventListener("pointercancel", function () { clearTimeout(kbAccTimer); });
 
+      /* ================================================================
+         MAZE OS v18 — BOOT / ENERGIA / VOLUME
+         · Boot: só o labirinto animado (CSS), sem texto. Toca em toda
+           abertura e no reinício; finishBoot rearma o rosto para o
+           check aparecer sobre a tela de bloqueio.
+         · Energia: UM botão só. A ação dispara ao SOLTAR: segurar 1–5 s
+           desliga, 5 s ou mais reinicia, toques rápidos (< 1 s) contam
+           para a emergência (5 toques). Sem gesto, trava sozinho em 6 s.
+           Sair do menu sem concluir (fundo ou tempo) bloqueia o aparelho.
+         · Desligar: rodinha no fundo do tema por 1,5 s e tela preta; só
+           volta reabrindo o PWA (o boot toca de novo). Reiniciar: rodinha
+           e o boot toca automaticamente do zero, caindo na tela de bloqueio.
+         · SOS: discador de emergência SIMULADO — nenhuma ligação real.
+         · Volume: barra 0–100 + Toque/Vibrar/Silencioso + Não perturbe,
+           sincronizado com a gaveta, os Ajustes e o app Música.
+         · Tecla lateral simulada: ícone de energia na statusbar e na
+           tela de bloqueio (toque = bloquear; segurar 600 ms = menu).
+         ================================================================ */
+      var bootEl = $("#bootScreen"), shutdownEl = $("#shutdownScreen"), poweroffEl = $("#poweroffScreen"),
+          powerEl = $("#powerScreen"), sosEl = $("#sosScreen"), volEl = $("#volumeScreen");
+      var volState = { level: 70, mode: "ring", dnd: false };
+      if (window.__mazeVolLevel != null) volState.level = window.__mazeVolLevel;
+
+      /* ---------- Boot ---------- */
+      var bootTimer = null, bootDone = false;
+      function finishBoot() {
+        if (bootDone) return; bootDone = true;
+        bootEl.classList.add("done");
+        setTimeout(function () { bootEl.classList.add("hidden"); }, 480);
+        if (lockState.locked) scheduleFaceScan();   /* rosto observa e o check aparece sobre a tela de bloqueio */
+      }
+      function playBoot() {
+        bootDone = false;
+        bootEl.classList.remove("hidden", "done", "replay");
+        void bootEl.offsetWidth;   /* reinicia as animações do zero */
+        bootEl.classList.add("replay");
+        clearTimeout(bootTimer);
+        bootTimer = setTimeout(finishBoot, 2600);
+      }
+      playBoot();
+
+      /* ---------- Desligar / reiniciar ---------- */
+      function showShutdown(next) {
+        closePower();
+        shutdownEl.classList.add("show");
+        setTimeout(function () {
+          shutdownEl.classList.remove("show");
+          next();
+        }, 1500);
+      }
+      function powerOff() {
+        showShutdown(function () { poweroffEl.classList.add("show"); });
+      }
+      function restart() {
+        showShutdown(function () {
+          poweroffEl.classList.remove("show");
+          lockNow();
+          playBoot();
+        });
+      }
+
+      /* ---------- Menu de energia ---------- */
+      var powerIdleTimer = null, holdStart = 0, holdRaf = 0, tapCount = 0, tapTimer = null;
+      function setRing(p) { var f = $("#powerRingFill"); if (f) f.style.strokeDashoffset = String(100 - Math.min(100, Math.max(0, p))); }
+      function setPowerLabel(t) { var l = $("#powerLabel"); if (l) l.textContent = t; }
+      function resetPowerBtn() { setRing(0); setPowerLabel("Segure para desligar"); }
+      function armPowerIdle() {
+        clearTimeout(powerIdleTimer);
+        powerIdleTimer = setTimeout(function () {
+          closePower();
+          if (!lockState.locked) lockNow();   /* sem gesto: trava sozinho */
+        }, 6000);
+      }
+      function openPower() {
+        closeAll(true);
+        kbHide();
+        resetPowerBtn();
+        powerEl.classList.add("show");
+        powerEl.setAttribute("aria-hidden", "false");
+        armPowerIdle();
+      }
+      function closePower() {
+        powerEl.classList.remove("show");
+        powerEl.setAttribute("aria-hidden", "true");
+        clearTimeout(powerIdleTimer);
+        cancelPowerHold();
+        clearTimeout(tapTimer); tapCount = 0;
+        resetPowerBtn();
+      }
+      function cancelPowerHold() { if (holdRaf) cancelAnimationFrame(holdRaf); holdRaf = 0; holdStart = 0; }
+      function powerTick() {
+        var held = (Date.now() - holdStart) / 1000;
+        setRing(held / 5 * 100);
+        if (held >= 5) setPowerLabel("Solte para reiniciar");
+        else if (held >= 1) setPowerLabel("Solte para desligar · segure até 5 s para reiniciar");
+        else setPowerLabel("Segure para desligar");
+        holdRaf = requestAnimationFrame(powerTick);
+      }
+      (function wirePowerBtn() {
+        var btn = $("#powerBtn");
+        if (!btn) return;
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        btn.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          clearTimeout(powerIdleTimer);
+          clearTimeout(tapTimer);
+          holdStart = Date.now();
+          powerTick();
+        });
+        function endHold() {
+          if (!holdStart) return;
+          var held = (Date.now() - holdStart) / 1000;
+          cancelPowerHold();
+          if (held >= 5) { restart(); return; }
+          if (held >= 1) { powerOff(); return; }
+          tapCount++;
+          if (tapCount >= 5) { tapCount = 0; clearTimeout(tapTimer); openSOS(); return; }
+          setPowerLabel("Emergência: " + tapCount + "/5 toques");
+          setRing(0);
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(function () { tapCount = 0; if (powerEl.classList.contains("show")) setPowerLabel("Segure para desligar"); }, 1500);
+          armPowerIdle();
+        }
+        btn.addEventListener("pointerup", endHold);
+        btn.addEventListener("pointercancel", endHold);
+        /* sair sem concluir bloqueia o aparelho */
+        $$("[data-power-close]", powerEl).forEach(function (el) {
+          el.addEventListener("click", function () { closePower(); if (!lockState.locked) lockNow(); });
+        });
+      })();
+
+      /* ---------- SOS (simulado) ---------- */
+      var sosNumber = "190";
+      function setSosDisplay(v) { var d = $("#sosDisplay"); if (d) d.textContent = v || "—"; }
+      function openSOS() {
+        closePower();
+        sosNumber = "190";
+        setSosDisplay(sosNumber);
+        var st = $("#sosStatus"); if (st) st.textContent = "";
+        sosEl.classList.add("show");
+        sosEl.setAttribute("aria-hidden", "false");
+      }
+      function closeSOS() {
+        sosEl.classList.remove("show");
+        sosEl.setAttribute("aria-hidden", "true");
+        lockNow();   /* emergência encerrada volta para a tela de bloqueio */
+      }
+      (function wireSOS() {
+        $$("#sosKeys [data-sos-key]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (sosNumber.length >= 12) return;
+            sosNumber += b.dataset.sosKey;
+            setSosDisplay(sosNumber);
+            var st = $("#sosStatus"); if (st) st.textContent = "";
+          });
+        });
+        $$("#sosKeys [data-sos-del]").forEach(function (b) {
+          b.addEventListener("click", function () { sosNumber = sosNumber.slice(0, -1); setSosDisplay(sosNumber); });
+        });
+        var call = $("#sosCallBtn");
+        if (call) call.addEventListener("click", function () {
+          var st = $("#sosStatus");
+          if (st) st.textContent = "Ligando para " + (sosNumber || "190") + "… (simulação — nenhuma ligação real foi feita)";
+        });
+        var end = $("#sosEndBtn");
+        if (end) end.addEventListener("click", closeSOS);
+      })();
+
+      /* ---------- Central de volume ---------- */
+      function syncVolumeUI() {
+        var sl = $("#volSlider"); if (sl) sl.value = volState.level;
+        var pc = $("#volPct"); if (pc) pc.textContent = volState.level + "%";
+        var ml = $("#volModeLabel"); if (ml) ml.textContent = volState.mode === "ring" ? "Toque" : volState.mode === "vibrate" ? "Vibrar" : "Silencioso";
+        $$("#volModeSeg [data-volmode]").forEach(function (b) { b.classList.toggle("on", b.dataset.volmode === volState.mode); });
+        var d = $("#volDndSw"); if (d) d.setAttribute("aria-checked", String(volState.dnd));
+      }
+      function setVolumeLevel(v) {
+        volState.level = Math.max(0, Math.min(100, Math.round(v)));
+        window.__mazeVolLevel = volState.level;
+        if (window.__mazeSetVolume) window.__mazeSetVolume(volState.level / 100);
+        var mv = $("#musVol"), mvv = $("#musVolVal");
+        if (mv) mv.value = volState.level;
+        if (mvv) mvv.textContent = volState.level + "%";
+        var sv = $("#setVolVal"); if (sv) sv.textContent = volState.level + "%";
+        syncVolumeUI();
+      }
+      function setVolumeMode(m) { volState.mode = m; syncVolumeUI(); }
+      function setVolumeDnd(on) {
+        volState.dnd = !!on;
+        scState.dnd = volState.dnd;
+        syncTiles();
+        var d2 = document.querySelector('[data-sw="dnd2"]'); if (d2) d2.setAttribute("aria-checked", String(volState.dnd));
+        syncVolumeUI();
+      }
+      function openVolume() {
+        closeAll(true);
+        volState.dnd = !!scState.dnd;
+        syncVolumeUI();
+        volEl.classList.add("show");
+        volEl.setAttribute("aria-hidden", "false");
+      }
+      function closeVolume() {
+        volEl.classList.remove("show");
+        volEl.setAttribute("aria-hidden", "true");
+      }
+      (function wireVolume() {
+        var sl = $("#volSlider");
+        if (sl) sl.addEventListener("input", function () { setVolumeLevel(+sl.value); });
+        $$("#volModeSeg [data-volmode]").forEach(function (b) {
+          b.addEventListener("click", function () { setVolumeMode(b.dataset.volmode); });
+        });
+        var d = $("#volDndSw");
+        if (d) d.addEventListener("click", function () { setVolumeDnd(d.getAttribute("aria-checked") !== "true"); });
+        var done = $("#volDoneBtn");
+        if (done) done.addEventListener("click", closeVolume);
+        $$("[data-volume-close]", volEl).forEach(function (el) {
+          el.addEventListener("click", closeVolume);
+        });
+      })();
+
+      /* ---------- Teclas laterais simuladas ---------- */
+      function wireSideKey(btn) {
+        if (!btn) return;
+        var holdTimer = null, downAt = 0;
+        btn.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          downAt = Date.now();
+          clearTimeout(holdTimer);
+          holdTimer = setTimeout(function () { holdTimer = null; openPower(); }, 600);
+        });
+        function release() {
+          if (!downAt) return;
+          var held = Date.now() - downAt; downAt = 0;
+          if (!holdTimer) return;   /* o menu já abriu no hold */
+          clearTimeout(holdTimer); holdTimer = null;
+          if (held < 600) {
+            if (lockState.locked) {
+              btn.classList.add("pulse");
+              setTimeout(function () { btn.classList.remove("pulse"); }, 320);
+            } else lockNow();
+          }
+        }
+        btn.addEventListener("pointerup", release);
+        btn.addEventListener("pointercancel", release);
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      }
+      wireSideKey($("#sbPowerBtn"));
+      wireSideKey($("#lockPowerBtn"));
+      (function () {
+        var vb = $("#sbVolBtn");
+        if (vb) vb.addEventListener("click", function () { openVolume(); });
+      })();
+
+      /* Isola as telas v18 do motor de gestos da tela inicial: os
+         eventos de ponteiro param nelas e não disparam voltar, Recentes
+         ou gaveta por baixo. */
+      [bootEl, shutdownEl, poweroffEl, powerEl, sosEl, volEl].forEach(function (el) {
+        if (!el) return;
+        ["pointerdown", "pointermove", "pointerup"].forEach(function (t) {
+          el.addEventListener(t, function (e) { e.stopPropagation(); });
+        });
+      });
+
+      /* Ganchos para o script do PWA (segundo <script>, sem acesso ao
+         escopo deste): Ajustes › Desligar / Volume. */
+      window.__mazeOpenPower = openPower;
+      window.__mazeOpenVolume = openVolume;
+
       function bindSwitches(rootEl) {
         $$("[data-sw]", rootEl).forEach(function (sw) {
           sw.addEventListener("click", function () {
@@ -4647,12 +5158,12 @@
         if (!("serviceWorker" in navigator)) return;
         /* Numa hospedagem própria, um sw.js na raiz tem escopo sobre o
            app inteiro: tenta ele primeiro. Neste host só assets/ é
-           servido (a raiz volta erro) e o registro cai para data:application/javascript;base64,LyogTWF6ZSBPUyDigJQgU2VydmljZSBXb3JrZXIgKGFzc2V0cy9zdy5qcykKICAgRXN0cmF0w6lnaWE6IE5FVFdPUkstRklSU1QgcGFyYSB0dWRvIGRvIHByw7NwcmlvIGRvbcOtbmlvLgogICBBIGNhZGEgYWJlcnR1cmEgZG8gYXBwIGluc3RhbGFkbywgYSBww6FnaW5hIGUgb3MgYXJxdWl2b3Mgc8OjbyBidXNjYWRvcwogICBmcmVzY29zIG5hIHJlZGUgKGNhY2hlOiBuby1zdG9yZSk7IG8gY2FjaGUgc8OzIGVudHJhIGNvbW8gcmVzZXJ2YQogICBvZmZsaW5lLiBBc3NpbSwgdW1hIG5vdmEgcHVibGljYcOnw6NvIG5vIG1lc21vIGxpbmsgYXBhcmVjZSBhbyBmZWNoYXIKICAgZSByZWFicmlyIG8gYXBwIOKAlCBzZW0gZGVzaW5zdGFsYXIuICovCnZhciBDQUNIRSA9ICJtYXplLW9zLXYxNyI7CnZhciBQQUdFID0gIi4uLyI7ICAgICAgLy8gZXN0ZSBTVyB2aXZlIGVtIGFzc2V0cy87IGEgcMOhZ2luYSBlc3TDoSB1bSBuw612ZWwgYWNpbWEKdmFyIENPUkUgPSBbCiAgUEFHRSwKICBQQUdFICsgImluZGV4Lmh0bWwiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgIHJldHVybiBmZXRjaCh1cmwsIHsgY2FjaGU6ICJuby1zdG9yZSIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgcmV0dXJuIGNhY2hlLnB1dCh1cmwsIHJlcy5jbG9uZSgpKTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IC8qIGl0ZW0gaW5kaXNwb27DrXZlbCBuw6NvIGJsb3F1ZWlhIGEgaW5zdGFsYcOnw6NvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsuaW5kZXhPZigibWF6ZS1vcy0iKSA9PT0gMCAmJiBrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiQ0hFQ0tfVVBEQVRFIikgewogICAgc2VsZi5yZWdpc3RyYXRpb24udXBkYXRlKCk7CiAgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICB2YXIgaXNOYXYgPSByZXEubW9kZSA9PT0gIm5hdmlnYXRlIjsKICB2YXIgc2FtZU9yaWdpbiA9IHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luOwogIGlmICghc2FtZU9yaWdpbiAmJiAhL2ZvbnRzXC4oZ29vZ2xlYXBpc3xnc3RhdGljKVwuY29tJC8udGVzdCh1cmwuaG9zdG5hbWUpKSByZXR1cm47CgogIGlmIChpc05hdiB8fCBzYW1lT3JpZ2luKSB7CiAgICAvKiBOZXR3b3JrLWZpcnN0OiBzZW1wcmUgdGVudGEgYSB2ZXJzw6NvIHB1YmxpY2FkYSBtYWlzIHJlY2VudGUuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChpc05hdiA/IFBBR0UgKyAiaW5kZXguaHRtbCIgOiByZXEsIGNvcHkpOwogICAgICAgICAgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaChQQUdFICsgImluZGV4Lmh0bWwiKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMgZG8gR29vZ2xlOiBjYWNoZS1maXJzdCBjb20gcmV2YWxpZGHDp8OjbyBlbSBzZWd1bmRvIHBsYW5vLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgKHJlcy5vayB8fCByZXMudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo=,
+           servido (a raiz volta erro) e o registro cai para data:application/javascript;base64,LyogTWF6ZSBPUyDigJQgU2VydmljZSBXb3JrZXIgKGFzc2V0cy9zdy5qcykKICAgRXN0cmF0w6lnaWE6IE5FVFdPUkstRklSU1QgcGFyYSB0dWRvIGRvIHByw7NwcmlvIGRvbcOtbmlvLgogICBBIGNhZGEgYWJlcnR1cmEgZG8gYXBwIGluc3RhbGFkbywgYSBww6FnaW5hIGUgb3MgYXJxdWl2b3Mgc8OjbyBidXNjYWRvcwogICBmcmVzY29zIG5hIHJlZGUgKGNhY2hlOiBuby1zdG9yZSk7IG8gY2FjaGUgc8OzIGVudHJhIGNvbW8gcmVzZXJ2YQogICBvZmZsaW5lLiBBc3NpbSwgdW1hIG5vdmEgcHVibGljYcOnw6NvIG5vIG1lc21vIGxpbmsgYXBhcmVjZSBhbyBmZWNoYXIKICAgZSByZWFicmlyIG8gYXBwIOKAlCBzZW0gZGVzaW5zdGFsYXIuICovCnZhciBDQUNIRSA9ICJtYXplLW9zLXYxOCI7CnZhciBQQUdFID0gIi4uLyI7ICAgICAgLy8gZXN0ZSBTVyB2aXZlIGVtIGFzc2V0cy87IGEgcMOhZ2luYSBlc3TDoSB1bSBuw612ZWwgYWNpbWEKdmFyIENPUkUgPSBbCiAgUEFHRSwKICBQQUdFICsgImluZGV4Lmh0bWwiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgIHJldHVybiBmZXRjaCh1cmwsIHsgY2FjaGU6ICJuby1zdG9yZSIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgcmV0dXJuIGNhY2hlLnB1dCh1cmwsIHJlcy5jbG9uZSgpKTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IC8qIGl0ZW0gaW5kaXNwb27DrXZlbCBuw6NvIGJsb3F1ZWlhIGEgaW5zdGFsYcOnw6NvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsuaW5kZXhPZigibWF6ZS1vcy0iKSA9PT0gMCAmJiBrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiQ0hFQ0tfVVBEQVRFIikgewogICAgc2VsZi5yZWdpc3RyYXRpb24udXBkYXRlKCk7CiAgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICB2YXIgaXNOYXYgPSByZXEubW9kZSA9PT0gIm5hdmlnYXRlIjsKICB2YXIgc2FtZU9yaWdpbiA9IHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luOwogIGlmICghc2FtZU9yaWdpbiAmJiAhL2ZvbnRzXC4oZ29vZ2xlYXBpc3xnc3RhdGljKVwuY29tJC8udGVzdCh1cmwuaG9zdG5hbWUpKSByZXR1cm47CgogIGlmIChpc05hdiB8fCBzYW1lT3JpZ2luKSB7CiAgICAvKiBOZXR3b3JrLWZpcnN0OiBzZW1wcmUgdGVudGEgYSB2ZXJzw6NvIHB1YmxpY2FkYSBtYWlzIHJlY2VudGUuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChpc05hdiA/IFBBR0UgKyAiaW5kZXguaHRtbCIgOiByZXEsIGNvcHkpOwogICAgICAgICAgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaChQQUdFICsgImluZGV4Lmh0bWwiKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMgZG8gR29vZ2xlOiBjYWNoZS1maXJzdCBjb20gcmV2YWxpZGHDp8OjbyBlbSBzZWd1bmRvIHBsYW5vLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgKHJlcy5vayB8fCByZXMudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo=,
            de escopo limitado à pasta assets/ — não controla esta página;
            aqui quem garante a atualização é a camada de versão abaixo
            (fetch no-store a cada abertura). */
         navigator.serviceWorker.register("sw.js").then(watchRegistration).catch(function () {
-          navigator.serviceWorker.register("data:application/javascript;base64,LyogTWF6ZSBPUyDigJQgU2VydmljZSBXb3JrZXIgKGFzc2V0cy9zdy5qcykKICAgRXN0cmF0w6lnaWE6IE5FVFdPUkstRklSU1QgcGFyYSB0dWRvIGRvIHByw7NwcmlvIGRvbcOtbmlvLgogICBBIGNhZGEgYWJlcnR1cmEgZG8gYXBwIGluc3RhbGFkbywgYSBww6FnaW5hIGUgb3MgYXJxdWl2b3Mgc8OjbyBidXNjYWRvcwogICBmcmVzY29zIG5hIHJlZGUgKGNhY2hlOiBuby1zdG9yZSk7IG8gY2FjaGUgc8OzIGVudHJhIGNvbW8gcmVzZXJ2YQogICBvZmZsaW5lLiBBc3NpbSwgdW1hIG5vdmEgcHVibGljYcOnw6NvIG5vIG1lc21vIGxpbmsgYXBhcmVjZSBhbyBmZWNoYXIKICAgZSByZWFicmlyIG8gYXBwIOKAlCBzZW0gZGVzaW5zdGFsYXIuICovCnZhciBDQUNIRSA9ICJtYXplLW9zLXYxNyI7CnZhciBQQUdFID0gIi4uLyI7ICAgICAgLy8gZXN0ZSBTVyB2aXZlIGVtIGFzc2V0cy87IGEgcMOhZ2luYSBlc3TDoSB1bSBuw612ZWwgYWNpbWEKdmFyIENPUkUgPSBbCiAgUEFHRSwKICBQQUdFICsgImluZGV4Lmh0bWwiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgIHJldHVybiBmZXRjaCh1cmwsIHsgY2FjaGU6ICJuby1zdG9yZSIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgcmV0dXJuIGNhY2hlLnB1dCh1cmwsIHJlcy5jbG9uZSgpKTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IC8qIGl0ZW0gaW5kaXNwb27DrXZlbCBuw6NvIGJsb3F1ZWlhIGEgaW5zdGFsYcOnw6NvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsuaW5kZXhPZigibWF6ZS1vcy0iKSA9PT0gMCAmJiBrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiQ0hFQ0tfVVBEQVRFIikgewogICAgc2VsZi5yZWdpc3RyYXRpb24udXBkYXRlKCk7CiAgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICB2YXIgaXNOYXYgPSByZXEubW9kZSA9PT0gIm5hdmlnYXRlIjsKICB2YXIgc2FtZU9yaWdpbiA9IHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luOwogIGlmICghc2FtZU9yaWdpbiAmJiAhL2ZvbnRzXC4oZ29vZ2xlYXBpc3xnc3RhdGljKVwuY29tJC8udGVzdCh1cmwuaG9zdG5hbWUpKSByZXR1cm47CgogIGlmIChpc05hdiB8fCBzYW1lT3JpZ2luKSB7CiAgICAvKiBOZXR3b3JrLWZpcnN0OiBzZW1wcmUgdGVudGEgYSB2ZXJzw6NvIHB1YmxpY2FkYSBtYWlzIHJlY2VudGUuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChpc05hdiA/IFBBR0UgKyAiaW5kZXguaHRtbCIgOiByZXEsIGNvcHkpOwogICAgICAgICAgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaChQQUdFICsgImluZGV4Lmh0bWwiKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMgZG8gR29vZ2xlOiBjYWNoZS1maXJzdCBjb20gcmV2YWxpZGHDp8OjbyBlbSBzZWd1bmRvIHBsYW5vLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgKHJlcy5vayB8fCByZXMudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo=").then(watchRegistration).catch(function () {});
+          navigator.serviceWorker.register("data:application/javascript;base64,LyogTWF6ZSBPUyDigJQgU2VydmljZSBXb3JrZXIgKGFzc2V0cy9zdy5qcykKICAgRXN0cmF0w6lnaWE6IE5FVFdPUkstRklSU1QgcGFyYSB0dWRvIGRvIHByw7NwcmlvIGRvbcOtbmlvLgogICBBIGNhZGEgYWJlcnR1cmEgZG8gYXBwIGluc3RhbGFkbywgYSBww6FnaW5hIGUgb3MgYXJxdWl2b3Mgc8OjbyBidXNjYWRvcwogICBmcmVzY29zIG5hIHJlZGUgKGNhY2hlOiBuby1zdG9yZSk7IG8gY2FjaGUgc8OzIGVudHJhIGNvbW8gcmVzZXJ2YQogICBvZmZsaW5lLiBBc3NpbSwgdW1hIG5vdmEgcHVibGljYcOnw6NvIG5vIG1lc21vIGxpbmsgYXBhcmVjZSBhbyBmZWNoYXIKICAgZSByZWFicmlyIG8gYXBwIOKAlCBzZW0gZGVzaW5zdGFsYXIuICovCnZhciBDQUNIRSA9ICJtYXplLW9zLXYxOCI7CnZhciBQQUdFID0gIi4uLyI7ICAgICAgLy8gZXN0ZSBTVyB2aXZlIGVtIGFzc2V0cy87IGEgcMOhZ2luYSBlc3TDoSB1bSBuw612ZWwgYWNpbWEKdmFyIENPUkUgPSBbCiAgUEFHRSwKICBQQUdFICsgImluZGV4Lmh0bWwiLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9hcHBsZS10b3VjaC1pY29uLnBuZyIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoQ09SRS5tYXAoZnVuY3Rpb24gKHVybCkgewogICAgICAgIHJldHVybiBmZXRjaCh1cmwsIHsgY2FjaGU6ICJuby1zdG9yZSIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgcmV0dXJuIGNhY2hlLnB1dCh1cmwsIHJlcy5jbG9uZSgpKTsKICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IC8qIGl0ZW0gaW5kaXNwb27DrXZlbCBuw6NvIGJsb3F1ZWlhIGEgaW5zdGFsYcOnw6NvICovIH0pOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oZnVuY3Rpb24gKGtleXMpIHsKICAgICAgcmV0dXJuIFByb21pc2UuYWxsKGtleXMubWFwKGZ1bmN0aW9uIChrKSB7CiAgICAgICAgaWYgKGsuaW5kZXhPZigibWF6ZS1vcy0iKSA9PT0gMCAmJiBrICE9PSBDQUNIRSkgcmV0dXJuIGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7CiAgaWYgKGV2ZW50LmRhdGEgJiYgZXZlbnQuZGF0YS50eXBlID09PSAiQ0hFQ0tfVVBEQVRFIikgewogICAgc2VsZi5yZWdpc3RyYXRpb24udXBkYXRlKCk7CiAgfQp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsID0gbmV3IFVSTChyZXEudXJsKTsKICB2YXIgaXNOYXYgPSByZXEubW9kZSA9PT0gIm5hdmlnYXRlIjsKICB2YXIgc2FtZU9yaWdpbiA9IHVybC5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luOwogIGlmICghc2FtZU9yaWdpbiAmJiAhL2ZvbnRzXC4oZ29vZ2xlYXBpc3xnc3RhdGljKVwuY29tJC8udGVzdCh1cmwuaG9zdG5hbWUpKSByZXR1cm47CgogIGlmIChpc05hdiB8fCBzYW1lT3JpZ2luKSB7CiAgICAvKiBOZXR3b3JrLWZpcnN0OiBzZW1wcmUgdGVudGEgYSB2ZXJzw6NvIHB1YmxpY2FkYSBtYWlzIHJlY2VudGUuICovCiAgICBldmVudC5yZXNwb25kV2l0aCgKICAgICAgZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgICAgICAgIGNhY2hlLnB1dChpc05hdiA/IFBBR0UgKyAiaW5kZXguaHRtbCIgOiByZXEsIGNvcHkpOwogICAgICAgICAgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICByZXR1cm4gaGl0IHx8IGNhY2hlcy5tYXRjaChQQUdFICsgImluZGV4Lmh0bWwiKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiBGb250ZXMgZG8gR29vZ2xlOiBjYWNoZS1maXJzdCBjb20gcmV2YWxpZGHDp8OjbyBlbSBzZWd1bmRvIHBsYW5vLiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXQgPSBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgKHJlcy5vayB8fCByZXMudHlwZSA9PT0gIm9wYXF1ZSIpKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwo=").then(watchRegistration).catch(function () {});
         });
       }
 
@@ -4686,6 +5197,8 @@
       document.addEventListener("click", function (e) {
         var t = e.target;
         var hit = function (id) { return t && t.closest ? t.closest("#" + id) : null; };
+        if (hit("setPowerRow")) { if (window.__mazeOpenPower) window.__mazeOpenPower(); return; }
+        if (hit("setVolumeRow")) { if (window.__mazeOpenVolume) window.__mazeOpenVolume(); return; }
         if (hit("pwaSetInstall")) {
           if (deferredPrompt) { doInstall(); return; }
           /* Sem prompt real (neste link, sempre): mostra o modo aviso. */
