@@ -35,19 +35,24 @@ Ver `docs/DESIGN_SYSTEM.md` §9 e a seção “Ícones” no fim deste documento
 - Permissões: `sms`, `contacts`, `network` (só para RCS/chat, com aviso claro).
 - Integração: Contatos, Notificações, Compartilhar de outros apps.
 
-## 3. Navegador — `studio.nsc.maze.browser`
+## 3. Navegador — `studio.nsc.maze.browser` — **REMOVIDO da suíte (2026-12-04)**
 
-- Estrutura mobile: abas, barra inferior, modo leitura, busca na página.
-- **Suporte a extensões** Maze (`.mzp` de extensão, com permissões próprias
-  e sandbox — extensão não vê o que outra aba faz sem permissão).
-- Histórico e downloads locais, com limpeza por período e por site.
-- **Ajustes de privacidade e segurança:** bloqueio de rastreadores,
-  cookies de terceiros, fingerprinting, HTTPS obrigatório quando possível.
-- Protocolos modernos: HTTP/2, HTTP/3 (QUIC), TLS 1.3, DNS criptografado.
-- **Adblock integrado** (listas locais, atualizáveis, sem enviar navegação).
-- **VPN integrada:** qualquer VPN Maze, com kill-switch e indicador na statusbar.
-- Permissões: `network`, `storage_shared` (só para downloads, com escolha de pasta).
-- Integração: Compartilhar, Downloads (Arquivos), Senhas (Crypto Vault).
+Decisão do Lucas (2026-12-04): **o Maze OS não tem navegador.**
+Sem navegador, sem PWA, sem GitHub, sem Chrome dentro do SO — o SO
+não tem canal web. O build PWA/GitHub Pages é só o protótipo de
+desenvolvimento/teste, não parte do SO.
+
+O que sai com ele: abas, extensões, adblock, VPN integrada e
+downloads via navegador. Rede continua existindo no sistema (updates
+do sistema, Maze Store, RCS/chat, Email), mas nenhum app de
+navegação web faz parte da suíte. A numeração das seções seguintes
+foi mantida para não quebrar referências.
+
+Nota de regressão: a Fase 3 testou 14 apps incluindo o Navegador;
+o gate de regressão (`tests/phase3-all.sh`) mantém o Navegador como
+fixture de regressão até a suíte ser re-testada sem ele. O ponto de
+extensão `blocklist` do exemplo de componentização era do Navegador
+— ver a seção "Componentização e extensões".
 
 ## 4. Câmera — `studio.nsc.maze.camera`
 
@@ -111,7 +116,7 @@ Ver `docs/DESIGN_SYSTEM.md` §9 e a seção “Ícones” no fim deste documento
   código fechado sem isolar e documentar).
 - Verificação de pacotes `.mzp` (mostra manifesto, permissões e hash).
 - Permissões: `storage_shared`.
-- Integração: Downloads do Navegador, Compartilhar, Loja (instalar `.mzp`).
+- Integração: Downloads, Compartilhar, Loja (instalar `.mzp`).
 
 ## 9. Maze Store — `studio.nsc.maze.store` (protótipo)
 
@@ -244,7 +249,7 @@ bate o olho e sabe o que o app faz, sem ler o nome.
 - Traço Maze: 2px, grade 24×24, cantos arredondados, sem preenchimento.
 - Cada glifo usa uma forma distinta e uma metáfora direta:
   Telefone = monofone; Contatos = pessoa; Mensagens = balão;
-  Navegador = globo; Câmera = corpo + lente; Calendário = página com data;
+  Câmera = corpo + lente; Calendário = página com data;
   Notas = bloco + lápis; Gravador = microfone; Arquivos = pasta;
   Loja = sacola Maze; Música = nota; Relógio = mostrador;
   Email = envelope; Calculadora = teclas; Ajustes = engrenagem;
@@ -259,7 +264,6 @@ bate o olho e sabe o que o app faz, sem ler o nome.
 | Telefone | studio.nsc.maze.phone | phone, contacts |
 | Contatos | studio.nsc.maze.contacts | contacts |
 | Mensagens | studio.nsc.maze.messages | sms, contacts, network* |
-| Navegador | studio.nsc.maze.browser | network, storage_shared* |
 | Câmera | studio.nsc.maze.camera | camera, microphone* |
 | Galeria | studio.nsc.maze.gallery | (lê mídia local) |
 | Calendário | studio.nsc.maze.calendar | notifications |
@@ -272,6 +276,7 @@ bate o olho e sabe o que o app faz, sem ler o nome.
 | Email | studio.nsc.maze.mail | network, contacts* |
 | Calculadora | studio.nsc.maze.calculator | — |
 | Configurações | studio.nsc.maze.settings | — (sistema) |
+| Atualização do sistema | studio.nsc.maze.sysupdate | network, storage_shared* |
 
 \* só para a função marcada, com aviso ao usuário, revogável a qualquer momento.
 
@@ -300,6 +305,43 @@ linguagem do Maze (cinza, sem copiar os ícones da Samsung):
 - **Integração com a Câmera:** a miniatura da câmera abre a
   Galeria; fotos e vídeos capturados entram na grade.
 - Tudo local por padrão. Nada sobe para nuvem.
+
+## Atualização do sistema — `studio.nsc.maze.sysupdate` (adicionado 2026-12-04)
+
+App de sistema instalado que gerencia o **canal de atualização de
+firmware** — o único caminho de update do Maze OS. Nada de PWA,
+GitHub, Chrome ou navegador no caminho de atualização nem dentro
+do SO.
+
+- **Verificar:** consulta o canal de atualização NSC (versão
+  disponível, notas, tamanho) e avisa quando há update.
+- **Baixar e preparar:** baixa o pacote de firmware e o deixa
+  pronto em `/user/updates/` (pacotes ficam lá até a instalação;
+  `/user/updates` nunca é visível a apps).
+- **A INSTALAÇÃO NÃO ACONTECE NO APP:** instalar é só no Maze
+  Recovery, na tela "Aplicar atualização" (lista de pacotes em
+  `/user/updates/`, escolher qual instalar, verificação de
+  assinatura NSC Ed25519 + anti-rollback por contador de versão,
+  aplicação A/B com rollback automático se o novo slot falhar no
+  boot). Ver `docs/RECOVERY.md`.
+- O app nunca aplica update sozinho, nunca reinicia sozinho e
+  nunca instala pacote sem assinatura NSC válida.
+- Permissões: `network` (só para o canal de atualização),
+  `storage_shared` (só para `/user/updates/`).
+- Integração: Maze Recovery (instalação), Maze Security
+  (verificação de assinatura + anti-rollback + auditoria).
+- **Protótipo de interface (v28, 2026-12-04):** o app está no launcher
+  (página 1) e no dock, no lugar do Navegador (ícone `i-flip`; RAM 120 MB
+  no arquivo principal / 150 MB no protótipo). Tela com versão atual,
+  nova versão, tamanho (86 MB, simulado), status do download (barra +
+  % + MB) e botão "Reiniciar para instalar" (habilitado aos 100%) — que
+  reinicia para o Maze Recovery (simulação: "Aplicar atualização" lista
+  `maze-os-v<N>.ota` de /user/updates/, "Assinado pela NSC Studios ·
+  verificado", progresso e "Reiniciar sistema" de volta ao boot).
+  Abertura também por Ajustes › Atualização do sistema (botão "Abrir o
+  app"). No protótipo o download é simulado e a versão não avança de
+  fato após aplicar; no aparelho o Recovery grava o novo sistema e a
+  versão avança.
 
 ## Teclado nativo Maze (componente do sistema, 2026-12-04)
 
@@ -377,26 +419,50 @@ rede só para o proxy, quando configurado).
 
 Todos os apps são componentes `.mzp` (ver `docs/COMPONENTS.md`).
 Um app pode declarar **pontos de extensão** que outros pacotes
-preenchem — o Navegador declara o ponto `blocklist`, e a extensão
-`studio.nsc.maze.ext.adblock` adiciona 3 hosts à blocklist dele
-(`ads-tracker.example`, `fingerprint-tracker.example`,
-`beacon.example`). A extensão é só dados (não executa código) e é
-instalada por `maze-component`; remover a extensão libera o host
-na hora. Apps novos que declararem pontos de extensão seguem o
-mesmo padrão: o hospedeiro lê `/data/components/registry` e os
-arquivos da extensão em `/data/components/<id>/`.
+preenchem. O exemplo canônico da Fase 3 era o Navegador (ponto
+`blocklist`, extensão `studio.nsc.maze.ext.adblock` com 3 hosts) —
+com a remoção do Navegador da suíte (2026-12-04), esse hospedeiro
+está aposentado; o mecanismo continua e o próximo app a declarar
+um ponto de extensão será documentado aqui. A extensão é só dados
+(não executa código) e é instalada por `maze-component`; remover a
+extensão libera o host na hora. Apps novos que declararem pontos de
+extensão seguem o mesmo padrão: o hospedeiro lê
+`/data/components/registry` e os arquivos da extensão em
+`/data/components/<id>/`.
 
 ## Apps de sistema vs. apps de usuário
 
-- **Apps de sistema** (os 14 desta suíte + launcher): instalados
+- **Apps de sistema** (os 16 desta suíte + launcher): instalados
   de `/system/apps/` pelo instalador invisível, vivem em
-  `/data/apps/<id>/`, uid 1101–1199.
+  `/data/apps/<id>/`, uid 1101–1199. (A Fase 3 testou 14 apps,
+  incluindo o Navegador — removido da suíte em 2026-12-04; a
+  contagem atual inclui Galeria, Contatos e Atualização do
+  sistema, adicionados depois.)
 - **Apps de usuário** (Maze Store ou fonte externa): baixados para
   `/user/downloads/` e instalados pelo mesmo instalador, vivem em
   `/user/apps/<id>/`, uid 1201–1299. O sandbox acha o home nas
   duas raízes.
 - O armazenamento compartilhado (`/user/documents`, `/user/media`,
   `/user/downloads`) só é visível com a permissão `storage_shared`
-  (Navegador, Arquivos, Câmera, Música, Gravador); sem ela, o app
+  (Arquivos, Câmera, Música, Gravador, Atualização do sistema); sem ela, o app
   só vê o próprio diretório. `/user/updates` e `/user/backups`
   nunca são visíveis a apps.
+
+## Maze Store — selo NSC Studios e quarentena (interface, 2026-12-04)
+
+Ver o detalhamento em `docs/PRIVACY_SECURITY.md` (seção "Segurança
+a nível de sistema"). Resumo do comportamento na interface:
+
+- Todo app da Store exibe **"Assinado pela NSC Studios"** (destaque
+  e catálogo, nos dois arquivos).
+- Pacote sem assinatura ("Origem desconhecida") só entra em
+  **quarentena**: 7 dias com contagem, dados em `/sandbox`, zero
+  privilégios. Exige apps desconhecidos LIGADO (Ajustes › Segurança)
+  + janela do Controle Administrativo; o instalador mostra os termos
+  antes de confirmar. A quarentena aparece na Store, em Pacotes
+  (arquivo principal) e em Ajustes › Segurança.
+- **Não existe assinatura pelo sistema** (correção do Lucas,
+  2026-12-04): ao expirar, app + dados do `/sandbox` são destruídos,
+  sem exceção. Para virar app normal, o pacote precisa da assinatura
+  da NSC Studios após aprovação do código-fonte (trabalho do Lucas,
+  com ferramentas próprias — a interface só informa o caminho).

@@ -39,12 +39,40 @@ menu de energia da Samsung, sem copiar o layout de 3 botões dele).
 |---|---|
 | Segurar **1 s** e soltar | Desligar |
 | Segurar **5 s** (dispara sozinho aos 5 s) | Reiniciar |
-| **5 toques** rápidos (dentro de ~2,2 s) | Tela de SOS (simulada) |
+| **5 toques** rápidos (dentro de ~2,2 s) | Botão vermelho + tela de SOS com contagem de 5 s até discar o 190 (simulação) |
 
 Feedback: anel de progresso ao redor do botão preenche de 0 a 5 s; o rótulo
 muda com o tempo ("Segure para desligar" → "Solte para desligar · segure até
-5 s para reiniciar"). Toque no fundo desfocado cancela. Sem gesto por 8 s, a
-interface fecha e o aparelho trava sozinho.
+5 s para reiniciar"). **Cores do botão (2026-12-04, ref.
+`workspace/user/files/1000003044_14_iipi.png`): preto `#0A0A0A` em
+repouso (desligar); de 1 s a 5 s segurando, transição suave de preto
+para verde `#3BD041` (verde do sistema) conforme o gesto indica um
+possível reinício; vermelho `#FC4D64` ao ativar a emergência (5 toques,
+visível por 600 ms antes de abrir o SOS).** O glifo de energia é branco
+nos três estados. Divergência documentada: no protótipo o reinício
+dispara sozinho aos 5 s segurando; no arquivo principal, ao soltar
+depois de 5 s — o resultado é o mesmo (reinício após 5 s de hold).
+
+### Fechamento da janela — voltar à tela de bloqueio
+
+- **Tocar em área vazia fecha IMEDIATAMENTE** (sem cooldown de 3 s,
+  sem esperar o esmaecimento) e volta à tela de bloqueio. (Correção
+  do Lucas, 2026-12-04.)
+- **Soltar o botão antes de completar a ação:** soltar antes de 1 s
+  conta um toque da sequência de emergência; se o 5º toque não vier
+  dentro da janela (1,5 s no principal, 2,2 s no protótipo), a
+  sequência é abandonada e a janela fecha com **cooldown de 3 s** e
+  esmaecimento suave para a tela de bloqueio (a tela de bloqueio já
+  aparece por baixo — z 95 < 190 no principal, z 80 < 110 no
+  protótipo — e o menu se dissolve sobre ela).
+- **Interromper a contagem de emergência:** o botão Encerrar
+  (principal) / Cancelar (protótipo) durante a contagem de 5 s fecha
+  o SOS com o mesmo esmaecimento de 3 s e volta à tela de bloqueio.
+- **Inatividade** (6 s no principal, 8 s no protótipo, sem gesto)
+  fecha com o esmaecimento de 3 s e trava sozinho.
+- `prefers-reduced-motion` encurta o esmaecimento (o fade vira
+  instantâneo); desligar/reiniciar continuam pelo fluxo da rodinha
+  (§2), sem o fade de 3 s.
 
 ### Entradas
 
@@ -59,9 +87,16 @@ interface fecha e o aparelho trava sozinho.
 ### SOS (simulação)
 
 5 toques abrem a tela SOS (vermelho, "SOS · Emergência"). A chamada é
-**SIMULADA** — nenhuma ligação real é feita. "Ligar para 190 (simulação)"
-inicia um cronômetro simulado; o mesmo botão encerra. "Cancelar" fecha o SOS
-e trava o aparelho.
+**SIMULADA** — nenhuma ligação real é feita. Ao abrir, começa uma
+**contagem de 5 s antes da discagem** ("Ligando para 190 em 5 s — toque
+em Encerrar para cancelar"); durante a contagem o botão de ligar fica
+desabilitado e dá para interromper e cancelar. Ao fim da contagem a
+chamada simulada disca sozinha (cronômetro de duração no protótipo;
+status "Ligando para 190…" no principal) e o botão volta a permitir
+encerrar/rediscar. "Encerrar"/"Cancelar" fecha o SOS com esmaecimento
+de 3 s e trava o aparelho (volta à tela de bloqueio). No principal o
+teclado do SOS permite editar o número antes da discagem; a contagem
+disca o número exibido na hora.
 
 ## 4. Central de volume
 
@@ -113,3 +148,23 @@ overflow horizontal, `phone.scrollTop` sempre 0, zero erros de console. Em
 1080×2400 CSS o protótipo mostra sua moldura de telefone de desktop
 (430×932, por desenho); no S20 de verdade o viewport CSS é 360×800 e a tela
 é cheia de borda a borda.
+
+## Botão de desligar redesenhado (v23, 2026-12-04)
+
+- Tamanho reduzido em 50%: **74 px** no `index.html` principal
+  (era 148 px) e **68 px** no protótipo local (era 136 px); anel de
+  progresso reescalonado na mesma proporção (circunferência 220,
+  raio 35 no protótipo; equivalente no principal).
+- Disco flat imerso no tema (`var(--surface)` / `var(--ink)`, sem
+  cor fixa), glifo de energia menor (26 px / 22 px).
+- **Cores por estado (2026-12-04):** botão **preto** `#0A0A0A` com
+  glifo branco em repouso; transição suave preto → verde `#3BD041`
+  entre 1 s e 5 s de hold (reinício); **vermelho** `#FC4D64` ao
+  ativar a emergência (5 toques). Anel de progresso com trilha
+  translúcida clara e preenchimento branco sobre o preto.
+- Texto recomposto em três linhas, menos genérico:
+  - título: "Segure para desligar";
+  - "1 s — desliga · 5 s — reinicia";
+  - em tom mais fraco: "5 toques — emergência · 190".
+- Comportamento inalterado: 1 s desliga, 5 s reinicia, 5 toques
+  abrem o SOS (simulação, sem ligação real).

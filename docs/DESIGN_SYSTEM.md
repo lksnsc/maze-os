@@ -179,7 +179,7 @@ Só aparece o que está ativo.
 
 ### Ícones estruturais
 Busca (lupa) · Ajustes (engrenagem 8 dentes) · Voltar (“<”) · Fechar (“X”) ·
-Privacidade (escudo com losango) · Lanterna · Não perturbe (lua) · Avião ·
+Privacidade (escudo com losango) · Lanterna · Silêncio (lua) · Avião ·
 Localização (pino) · Rotação · Economia (relâmpago).
 
 Arquivos-fonte em `ui/icons/` (SVG individuais) e embutidos no protótipo.
@@ -304,11 +304,20 @@ o conteúdo em nenhuma tela.
 - **Esquerda — relógio + notificações de app, num só grupo compacto:**
   ponto vivo + relógio + ícones de notificações de app, sem caixinha
   separada em volta de cada ícone, espaçamento uniforme (3 px).
-  - Ícones de notificação **30% menores** (glifo 12 px → 8 px).
+  - Ícones de notificação **na MESMA ALTURA do relógio** (2026-12-04,
+    regra nova — a regra antiga, "30% menores", está REVOGADA).
+    O glifo do ícone mede 1em, igual à altura da linha do relógio.
   - **Máximo 3 ícones visíveis** (apps distintos). Havendo mais de 3,
     aparece **"..."** (três pontos discretos, mesmo estilo) depois do
     terceiro — é só um indicador, não um quarto ícone. Tocar na área
     abre a gaveta/central de notificações com todas elas.
+  - **Sincronização instantânea (2026-12-04):** ao dispensar uma
+    notificação na gaveta, o ícone some da statusbar NA HORA — sem
+    recarregar, sem trocar de tela. O caminho de dispensa chama a
+    renderização da statusbar de forma síncrona.
+  - **Cartão de instalação do PWA:** fica escondido enquanto qualquer
+    overlay ou app estiver aberto (regra `:has()` no CSS) — ele não
+    pode interceptar gestos do Recentes nem de outros overlays.
 - **Direita — grade única de ícones de sistema, alinhamento perfeito
   à direita:** mesma medida (grade 24×24, traço 2 px), mesma linha de
   base, espaçamento uniforme (5 px), **bateria na extrema direita**.
@@ -532,8 +541,10 @@ redefine (`--accent`, `--dock-bg`, `--tile-dark`).
 
 Referência `workspace/user/files/1000002994_1_weqt.jpg` (claro e escuro).
 Classes `.mz-*`, nos dois arquivos, com estados **vazio, marcado,
-foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
-(arquivo principal e protótipo).
+foco, desabilitado**. Showcase vivo em **Ajustes › Componentes** até
+2026-12-04 — **removido em 2026-12-04** por decisão do Lucas (a prancha
+sai dos Ajustes; as classes `.mz-*` continuam como componentes do
+design system, usadas por toda a interface).
 
 - **Checkbox** (`.mz-check`): caixa 22 px, raio 6 px, borda 2 px
   `--g-400`; marcado = fundo Corporate + check branco; foco =
@@ -665,9 +676,9 @@ Medidas compactas (arquivo principal):
 ### 20.3 Statusbar final
 
 Ver §13 (especificação completa): esquerda = relógio + até 3 ícones
-de notificação a 8 px + "..." quando houver mais; direita = grade
-única com a ordem exata e a bateria na extrema direita; fora da
-statusbar a seta ">" e o botão de energia.
+de notificação na mesma altura do relógio + "..." quando houver mais;
+direita = grade única com a ordem exata e a bateria na extrema direita;
+fora da statusbar a seta ">" e o botão de energia.
 
 ### 20.4 Padronização total — convergências da v27
 
@@ -706,7 +717,7 @@ statusbar a seta ">" e o botão de energia.
 |---|---|---|
 | Widgets (Data, Clima, Timer, Pilha, Agenda, Foco, Notas, Pacotes, Privacidade) | Cartões pretos `#10131A` gigantes, tipografia gigante, anel 132 px | Cartões compactos em `var(--surface)`, medidas da §20.1, cor só em acentos pequenos |
 | Launcher (grade, biblioteca, Espaço Maze) | 9 apps na página 1 + 3 widgets enormes, sem atalhos visíveis | Padrão 4×2: 1 widget + 8 atalhos + dock; remoção de ícone reflui; remoção de widget guarda o vão |
-| Statusbar | Ícones em caixinhas separadas, ">" solta, alto-falante e energia espalhados, BT lendo como ">" | Grade única à direita (§13), notificações a 8 px máx. 3 + "...", BT redesenhado |
+| Statusbar | Ícones em caixinhas separadas, ">" solta, alto-falante e energia espalhados, BT lendo como ">" | Grade única à direita (§13), notificações na altura do relógio máx. 3 + "...", BT redesenhado |
 | Relógio | Toggles rosa (`.switch.red`), anel vermelho | Toggle padrão Corporate; anel Corporate |
 | Calendário | Botão "Adicionar evento" vermelho, chevrons vermelhos, pontos de evento vermelhos | Todos Corporate; vermelho só para erro |
 | Agenda | Ponto vermelho em compromisso | Âmbar (`--att-sys`) |
@@ -810,9 +821,9 @@ Diferenças em relação ao arquivo principal, com justificativa:
   56/56 checks Playwright, zero pageerrors de JS (só 404
   `/favicon.ico`, pré-existente).
 
-## §21 — Sons do sistema, gaveta e OGG (v27, 2026-12-04)
+## §21 — Ambiente sonoro, gaveta e OGG (v27→v28, 2026-12-04)
 
-### 21.1 Suíte de sons (Ajustes › Sons do sistema)
+### 21.1 Suíte de som — Ambiente sonoro (Ajustes › Ambiente sonoro, v28)
 
 Ver `docs/NATIVE_APPS.md` §14 (especificação funcional completa).
 Pontos de design system:
@@ -832,9 +843,9 @@ Pontos de design system:
   `var(--surface-2)`, texto `var(--ink)` / `var(--ink-2)` /
   `var(--ink-3)`, Corporate para seleção, `var(--on-accent)` sobre
   Corporate. Zero hex ad hoc.
-- **Estado único:** `soundState` (sons, volumes, vibração, DND,
-  EQ, app separado, alerta ao pegar) + `volState.mode` para o
-  perfil. A suíte, a central de volume, a statusbar e a gaveta
+- **Estado único:** `soundState` (trilha, níveis, pulso, cena,
+  EQ, áudio por app, aviso ao levantar) + `volState.mode` para o
+  modo de som. A suíte, a central de som, a statusbar e a gaveta
   leem e escrevem o mesmo estado — nunca cópias.
 - **Teclado:** campos `type="time"` não abrem o teclado Maze de
   texto (exclusão `time|date|datetime-local|month|week|color|
@@ -854,7 +865,7 @@ Pontos de design system:
   como são binários, **não passam no push por snapshot** — upload
   manual pelo Lucas via web UI do GitHub (como os PNGs dos ícones).
 
-### 21.3 Atalhos de som e Não perturbe na gaveta
+### 21.3 Atalhos de som e Silêncio na gaveta
 
 - **Cicloador de perfil:** def `soundmode` (tipo próprio, não
   `toggle`); `cycleSoundMode()` percorre Som → Vibrar → Silenciar
@@ -862,15 +873,290 @@ Pontos de design system:
   (`#i-volume` / `#i-vibrate` / `#i-mute`), o rótulo do estado e o
   `aria-label` ("Som: Vibrar") a cada mudança — inclusive quando o
   perfil muda dentro da suíte (`setVolumeMode` chama `syncTiles`).
-- **DND:** o atalho usa `setVolumeDnd` (não atribuição direta),
+- **Silêncio:** o atalho usa `setVolumeDnd` (não atribuição direta),
   então o toggle da gaveta sincroniza com a suíte, a central de
-  volume, o interruptor da tela principal de Ajustes e o slot da
+  som, o interruptor da tela principal de Ajustes e o slot da
   lua na statusbar.
-- **Long-press (~550 ms)** nos dois atalhos abre Ajustes › Sons do
-  sistema (`openSoundSettings()`, mesmo padrão de
+- **Long-press (~550 ms)** nos dois atalhos abre Ajustes › Ambiente
+  sonoro (`openSoundSettings()`, mesmo padrão de
   `openLauncherSettings()`); soltar ou arrastar cancela; o toque
   simples é suprimido via `scSuppressClick` quando o long-press
   dispara.
-- **Linha principal padrão:** Wi-Fi, Bluetooth, Som, Não perturbe,
+- **Linha principal padrão:** Wi-Fi, Bluetooth, Som, Silêncio,
   Tema escuro (Modo avião e Lanterna saíram do padrão — continuam
   na expandida e voltam por "Editar atalhos").
+
+### 21.4 Redesenho Maze da suíte (v28, 2026-12-04) — fim da taxonomia One UI
+
+A suíte anterior copiava a taxonomia "Sons e vibração" da One UI
+(mesmos nomes de seção, mesma ordem, mesmos links "Alterar" e o
+rodapé "Procurando outra coisa?"). Foi redesenhada do zero com
+vocabulário próprio Maze. **Nada foi removido — só organização,
+nomes e visual mudaram.** Todos os element IDs, o estado
+(`soundState`, `volState.mode` / `scState.dnd` no principal;
+`soundState`, `volMode` no protótipo) e a lógica JS (handlers,
+prévias OGG, EQ WebAudio) estão intactos.
+
+- **Nome da suíte:** **Ambiente sonoro** (Ajustes › Ambiente
+  sonoro). A linha da suíte em Ajustes e o botão de voltar do
+  seletor usam o mesmo nome; o long-press dos atalhos de som e
+  Silêncio da gaveta abre a suíte.
+- **5 grupos, nesta ordem:**
+  - **Trilha** — os 4 seletores de som (Toque, Notificação, Alarme,
+    Sistema), cada um com prévia sonora (OGGs + tons do sistema
+    sintetizados). Link do seletor: "Trocar".
+  - **Palco** — os 5 sliders de nível (Sistema, Mídia, Alarme,
+    Notificação, Toque) + **Áudio por app** (o som de mídia de um
+    app sai por outro aparelho; seletor de saída Alto-falante /
+    Fones Bluetooth).
+  - **Pulso** — modo de som (Som / Vibrar / Silenciar) + Pulso ao
+    tocar + padrões de pulso da chamada e da notificação + Pulso
+    da interface + Força do pulso + Aviso ao levantar.
+  - **Cena** — Silêncio (liga/desliga) + Horário automático +
+    horário de início/fim + dias (Todos os dias / Dias úteis /
+    Fins de semana) + Quem atravessa a cena (Chamadas de
+    favoritos, Mensagens de favoritos, Alarmes sempre tocam) +
+    nota do que fica silenciado.
+  - **Afinação** — equalizador de 5 bandas (60 Hz, 230 Hz, 910 Hz,
+    3,6 kHz, 14 kHz) + presets (Normal, Graves, Agudos, Voz, Ao
+    vivo) + Reforço de graves, Som 3D e Normalização de nível.
+- **Central de som** (ex-"Central de volume"): título **Nível de
+  som**, slider "Nível do sistema", atalho da gaveta "Nível de
+  som", linha "Nível de mídia" em Ajustes (card **Áudio**).
+- **Regra de nomes originais Maze:** a suíte usa só vocabulário
+  próprio (trilha, palco, pulso, cena, afinação, silêncio,
+  nível). Nomes de seção, item ou rótulo de outro sistema são
+  vetados — não se traduz o nome alheio, cria-se um nome Maze.
+- **Nomes vetados (grep = 0 ocorrências de texto visível nos dois
+  arquivos):** "Perfil de som", "Sons", "Volume", "Vibração",
+  "Não perturbar", "Não perturbe", "Qualidade sonora e efeitos",
+  "Som do aplicativo separado", "Procurando outra coisa?",
+  "Sons do sistema", "Som e vibração", "Volume de mídia",
+  "Central de volume", "Alterar" (como link de seletor).
+  Identificadores internos de JS (`setVolumeMode`,
+  `setVolumeDnd`, `#set-open-sound`, `volState`, `soundState`,
+  `VIB_PATTERNS`, `sndDnd*`, `sndVol*`, `sndEq*`) **podem**
+  ficar — só o texto visível é vetado.
+- **Visual:** componentes `.mz-*` / `.snd-*` existentes, flat
+  total, escala de cinza, acento Corporate (`#008FEC`) na
+  seleção — nada do estilo de cartão da One UI.
+- **Verificação (v28):** `node --check` OK nos 3 blocos
+  `<script>`; Playwright headless (390×844 e 1080×2400, nos dois
+  arquivos, via HTTP local): 74/76 checks PASS diretos + 2
+  confirmados em probe de acompanhamento (troca de modo no
+  arquivo principal); 0 pageerrors; prévia OGG requisitada
+  (`duotone.ogg`); sliders, toggles, presets de EQ e Silêncio
+  funcionais. Capturas em
+  `~/workspace/maze-verify/shots-sound/`.
+
+## 22. v30 — Toasts só por prioridade, Controle Administrativo, energia refinada e 1 widget por página
+
+### 22.1 Toast é recurso de sistema: só dispara por prioridade
+
+Toast NÃO é confirmação de rotina. Ele só aparece em quatro casos:
+
+- **(a) Erros e falhas** — a ação não aconteceu e o usuário precisa saber
+  (ex.: expressão inválida, assinatura inválida, campo obrigatório vazio,
+  modo avião bloqueando Wi-Fi/Bluetooth, layout travado).
+- **(b) Eventos de segurança** — falha de autenticação, bloqueio por
+  tentativas, senha-mestre/PIN/senha alterados, biometria cadastrada ou
+  removida, emergência acionada.
+- **(c) Alertas que exigem atenção** — bateria baixa, armazenamento
+  cheio, atualização disponível, limite atingido (ex.: linha principal
+  da gaveta cheia), timer/temporizador concluído (o aparelho chamando
+  o usuário, não o contrário).
+- **(d) Conclusão de operações longas ou críticas** — atualização do
+  sistema instalada, backup concluído.
+
+**Nunca** há toast para ação rotineira: desbloqueio, foto/vídeo tirados,
+ajuste aplicado, modo de som/Silêncio alterado, widget ou atalho
+adicionado/removido, volume alterado, app aberto/fechado/alternado,
+mensagem enviada, contato salvo — o sucesso rotineiro é silencioso e a
+própria interface mostra o estado (linha de status, botão, lista).
+Formato inalterado: 3 s, centro inferior, X fecha na hora; azul =
+concluído, verde = aprovado, amarelo = alerta, vermelho = erro/recusado.
+
+Aplicado nos dois arquivos (`index.html` e `ui/homescreen/index.html`):
+145 toasts de rotina removidos (64 no principal, 81 no protótipo) e 66
+de prioridade mantidos (33 em cada). As remoções foram auditadas uma a
+uma por mensagem; os casos especiais (toast como corpo de `if` sem
+chaves ou de arrow function) viraram bloco vazio `{}` para não deixar
+condicional pendurado — o ramo do modo avião no arquivo principal foi
+removido por completo (o toggle e a sincronização acontecem fora dele).
+`node --check` OK nos 3 blocos de script e re-auditoria sem
+condicionais pendurados restantes.
+
+### 22.2 Controle Administrativo (janela única de autorização)
+
+Toda ação administrativa ou de segurança passa por UMA janela suspensa
+— conceito inspirado no UAC, desenho 100% Maze (flat, tokens padrão,
+Space Grotesk + Inter, ícones 2 px/24×24):
+
+- Ao tentar a ação, a janela surge centrada e o ambiente inteiro fica
+  desfocado (backdrop blur + escurecimento, o mesmo ambiente do menu
+  de energia).
+- A janela nomeia o que está sendo autorizado ("Alterar Biometria",
+  "Alterar bloqueio de tela", "Confirmar pagamento", "Desbloquear
+  /secure") e pede a senha vigente: a Senha-mestre quando definida;
+  sem ela, a senha alfanumérica (regra atual mantida). Campo seguro,
+  com o teclado seguro em paleta neutra.
+- Senha certa → a janela fecha e a ação executa. Cancelar → fecha e a
+  ação é abortada. Senha errada → erro dentro da própria janela, sem
+  fechar; cada abertura da janela tem seu próprio contador (3 erros
+  bloqueiam novas tentativas por 15 s, com a contagem regressiva
+  mostrada na mensagem de erro dentro da janela).
+- Portões migrados: Ajustes › Biometria, Ajustes › Bloqueio de tela e
+  portão de pagamentos. Implementação: `window.__mazeAdminControl`
+  (arquivo principal) / `adminControl` (protótipo), com
+  `__mazeVerifyMaster` / `verifyMasterPassword` como wrapper do
+  pagamento (sem senha-mestre definida não há portão de pagamento — a
+  compra segue direta, como antes). A vista inline de senha em Ajustes
+  (`#setGateView` / `#set-gate-view`) foi aposentada. O desbloqueio de
+  desenvolvedor do /secure usa a mesma janela como ponto de entrada de
+  interface (ação "Desbloquear /secure"); o desbloqueio em si continua
+  sendo a ferramenta de sistema `maze-secure` da Fase 3 (ver
+  `docs/PRIVACY_SECURITY.md`) — não há botão de /secure neste
+  protótipo.
+
+### 22.3 Interface de energia — cores do botão e fechamento
+
+- Botão **preto** em repouso (segurar 1 s desliga). Segurando além de
+  1 s, o botão faz transição **suave de preto para verde** conforme o
+  gesto se aproxima do reinício (5 s), junto com o anel de progresso:
+  interpolação `#0A0A0A → #3BD041` (verde do sistema) entre 1 s e 5 s.
+- **5 toques** ativam a emergência: o botão fica **vermelho**
+  (`#FC4D64`, visível por 600 ms) e abre o SOS com contagem de
+  **5 s** até discar o 190 (simulação) — o botão Encerrar/Cancelar
+  interrompe a contagem e cancela, voltando à tela de bloqueio com o
+  esmaecimento de 3 s. Ao fim da contagem a chamada simulada disca
+  sozinha; o botão volta a permitir encerrar/rediscar.
+- Voltar à tela de bloqueio: soltar o botão antes de 1 s conta um
+  toque da sequência de emergência; se o 5º toque não vier dentro da
+  janela (1,5 s no principal, 2,2 s no protótipo), a sequência é
+  abandonada e a janela fecha com **cooldown de 3 s** e esmaecimento
+  suave (a tela de bloqueio já aparece por baixo e o menu se dissolve
+  sobre ela; `prefers-reduced-motion` encurta o fade). **Tocar em área
+  vazia fecha imediatamente**, sem cooldown e sem esmaecimento. A
+  inatividade (6 s no principal, 8 s no protótipo) fecha com o
+  esmaecimento de 3 s.
+
+### 22.4 Launcher — no máximo 1 widget por página, nas duas páginas
+
+A regra vale para as DUAS páginas: página 1 abre com o widget de
+relógio/data; página 2 abre com o widget de **Foco** como seu único
+widget padrão. Privacidade, Notas e os demais ficam no catálogo do
+Espaço Maze, de onde podem ser adicionados de volta (mesmo
+comportamento dos widgets Clima e Timer na página 1). A grade de
+atalhos da página 2 continua como está (9 apps + dock) e os widgets
+seguem compactos e em cinza. No protótipo a regra já valia (só há uma
+página inicial; a página 2 dele é a Mídia, com 1 cartão estático).
+
+## §23 — Ajuste de tela cheia em todo o sistema (v28, 2026-12-04)
+
+Origem: prints do S20 do usuário (1080×2400, 20:9) — a tela inicial
+não preenchia a altura (widget + 8 atalhos só na metade de cima,
+~1750 px de vazio no meio) — e o pedido estendido: "TODO O SISTEMA
+ajustado perfeitamente à minha tela. Não quero mais ver folga em
+lugar nenhum."
+
+Regra geral: **cada tela ocupa 100dvh e distribui o conteúdo por
+toda a altura**. Onde o conteúdo é curto, o espaçamento cresce para
+preencher (coluna flex com distribuição / grade com linhas
+flexíveis); onde é longo, a rolagem interna continua funcionando —
+os valores de distribuição voltam a empilhar do topo quando o
+conteúdo transborda (medido no Chromium do harness: o primeiro item
+continua no topo e a rolagem alcança tudo; nada é cortado). A
+statusbar continua SOBRE o conteúdo, sem reservar espaço, e os
+gestos não mudam. Arquivos: `index.html` e `ui/homescreen/index.html`
+(bloco "AJUSTE DE TELA CHEIA" no fim do `<style>` de cada um).
+
+O que muda por tipo de tela (arquivo principal):
+
+- **Tela inicial (páginas 1, 2 e mídia):** `.page` vira coluna
+  flex; `.apps` cresce (`flex: 1 0 auto`) e as linhas se distribuem
+  (`align-content: space-evenly`) — widget no topo, atalhos no meio,
+  pagebar + dock no rodapé. Medido: gap abaixo dos atalhos de
+  1756 px → 12 px em 1080×2400; 334 px → 8 px em 390×844 (págs. 1 e 2).
+- **Telas de app (`.app-body`, inclui Ajustes e todas as seções,
+  ex. Ambiente sonoro):** coluna flex com `justify-content:
+  space-between` — primeiro bloco no topo, último no rodapé.
+  Medido: Relógio 1678 px → 44 px; Calculadora 1635 px → 58 px;
+  Calendário 1474 px → 58 px (1080×2400). Listas longas (Ajustes,
+  Ambiente sonoro) continuam rolando; rolagem até o fim verificada.
+- **Calculadora e Telefone:** a grade principal cresce
+  (`.calc-grid` / `.dial-grid` com `flex: 1` + `align-content:
+  space-evenly`) — o teclado preenche a tela como num app real.
+- **Biblioteca:** as duas categorias crescem e distribuem os
+  atalhos dentro do próprio cartão. Medido: 1647 px → 96 px
+  (1080×2400; o resto é o padding inferior de 90 px do rodapé).
+- **Gaveta expandida/completa:** as notificações se distribuem
+  pela altura livre (`.notif-list` com `justify-content:
+  space-between`). A gaveta rápida continua sendo um cartão
+  compacto no topo, por desenho. (Regra aplicada; a comprovação
+  renderizada da gaveta expandida no arquivo principal ficou
+  pendente — o gesto sintético do harness não abriu a gaveta na
+  rodada de verificação; ver `docs/VERIFICATION.md`.)
+- **Busca:** os resultados preenchem a altura livre e se
+  distribuem por ela (`.search-results` com `flex: 1` +
+  `space-between`).
+- **Recentes:** os cartões crescem com a altura da tela
+  (`.recents-track`: `min(480px, 66cqh)` → `min(680px, 72cqh)`).
+  Medido com 0 apps: faixa 608 px (390×844) e 680 px (1080×2400).
+  O layout continua centralizado por desenho; em 1080×2400 ainda
+  resta vazio simétrico acima/abaixo do carrossel (~800 px) —
+  PARCIAL, a decidir com o usuário se quer cartões ainda maiores.
+- **Autenticação da tela de bloqueio (PIN/senha):** `.lock-auth`
+  distribui (`space-evenly`) — cabeçalho no topo, teclado no meio,
+  cancelar no rodapé. Medido em 1080×2400: cabeça 531–643,
+  teclado 1158–1318, cancelar 1833–1869.
+
+O que NÃO muda (por desenho, documentado aqui para não reabrir):
+
+- **Tela de bloqueio:** estrutura intacta — o papel de parede
+  cobre a tela inteira e relógio/cartões/atalhos ficam ancorados em
+  cima e embaixo (referência iOS aprovada). Medido: gap 14 px nas
+  duas resoluções. O "vazio" do meio é o papel de parede, não folga.
+- **Modais centralizados** (menu de energia, central de som, UAC,
+  sheets, Espaço Maze): o fundo desfocado preenche a tela e o
+  cartão fica centrado por desenho. Central de som verificada
+  aberta (painel 1025–1375 em 1080×2400).
+- **Protótipo (`ui/homescreen/index.html`):** mesma regra dentro da
+  moldura do aparelho (100dvh em telas ≤520 px; 932 px na moldura de
+  desktop). Páginas com `.grid` flexível, `#appview .body` com
+  `space-between`, gaveta com notificações distribuídas e switcher
+  (Recentes) com cartões de 360 px (antes 220 px). Medido: home p1
+  264 px → 8 px; gaveta com gap 0; notificações com gap 8 px.
+
+Observação registrada na verificação (não é bug): o elemento
+"TECLADO SEGURO" (`#kbSecureBar`, `display: flex` no DOM) existe
+logo após o desbloqueio, mas o teclado inteiro está fora da tela
+(`translateY(106%)`, `aria-hidden="true"`, topo 2405 px num
+aparelho de 2400 px) — nada dele é visível. Não redesenhar por
+conta disso.
+
+## §24 — Atualização do sistema e fim da identidade PWA (v28, 2026-12-04)
+
+- **Navegador removido do protótipo** (decisão do Lucas, 2026-12-04):
+  sai do launcher, do dock, da biblioteca, da busca, da tela do app e
+  dos ícones — nos dois arquivos. Os símbolos `i-globe` (arquivo
+  principal) e `i-browser` (protótipo) foram removidos; a linha da VPN
+  em Ajustes passou a usar `i-shield`. O SO não tem navegador nem canal
+  web.
+- **Prancha Componentes removida dos Ajustes** (2026-12-04): o cartão
+  "Componentes" e o handler do toggle de demonstração saíram dos dois
+  arquivos. As classes `.mz-*` continuam (§18).
+- **Novo app "Atualização do sistema"** (ver `docs/NATIVE_APPS.md`):
+  ocupa o lugar do Navegador na página 1 e no dock. Tela com versão
+  atual, nova versão, tamanho, status do download e botão "Reiniciar
+  para instalar" → Maze Recovery → "Aplicar atualização" (pacotes de
+  `/user/updates/`) → "Reiniciar sistema". Simulação no protótipo:
+  download simulado, versão não avança de fato.
+- **Identidade PWA removida dos textos visíveis:** nada de "PWA",
+  "aplicativo web", "instalar aplicativo", "adicionar à tela inicial",
+  cartão de instalação ou qualquer texto que apresente isto como web
+  app. A experiência se apresenta simplesmente como o Maze OS. O
+  mecanismo de atualização continua funcionando (verificação de versão,
+  cartão de nova versão, botão "Verificar atualização" em Ajustes ›
+  Atualização do sistema e no app). `manifest.webmanifest` e `sw.js`
+  NÃO foram tocados — são o canal de desenvolvimento/teste, não parte
+  do SO.

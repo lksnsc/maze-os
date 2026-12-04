@@ -60,10 +60,18 @@ elemento permanente, e ele é um gesto, não um botão.
   sem contadores e sem instruções.
 - **Swipe para cima no card:** fecha aquele app. A RAM dele é liberada
   na hora e a linha de RAM cai no mesmo instante.
+  - **Dispensar o ÚLTIMO app volta imediatamente à tela inicial**
+    (2026-12-04): ao fechar o último card, o Recentes fecha sozinho e
+    a homescreen aparece na hora — sem ficar numa tela de Recentes
+    vazia.
 - **Swipe para baixo:** alterna para o app atual — o app que estava
   aberto no momento. Se o gesto começar sobre um card, volta para
   aquele app; se começar no vazio, volta para o app mais recente.
   É o gesto que alterna entre Recentes e o app em uso.
+- **Toque numa ÁREA VAZIA do Recentes volta ao app atual**
+  (2026-12-04): mesmo destino do gesto de deslizar para baixo —
+  o app em primeiro plano. Se não houver app atual, volta à
+  tela inicial.
 - Toque no card também volta ao app. O voltar (borda esquerda) no
   Recentes leva à homescreen, sem fechar nada.
 
