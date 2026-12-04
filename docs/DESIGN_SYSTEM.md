@@ -294,3 +294,273 @@ cinza (web/mobile/dashboard/reunião).
 - Sem cor de destaque nesses contextos: só cinza neutro e, no
   máximo, o verde semântico de aprovação (ex.: check do rosto
   reconhecido).
+
+## 13. Statusbar — cluster + popovers (v22, 2026-12-04)
+- Relógio e ícones de sistema vivem **agrupados num só bloco**
+  no topo esquerdo (`gap` de 10 px entre relógio, rede, bluetooth
+  e bateria; a ilha de sensores não aparece na statusbar
+  principal). O botão de energia fica na borda direita.
+- **Bateria:** tocar no ícone abre um popover no topo com a carga
+  atual, o estado (carregando / na bateria) e o tempo estimado de
+  duração (no v18, usa `dischargingTime` da Battery API quando
+  disponível; senão, uma estimativa por nível de carga).
+- **Rede:** tocar no ícone abre o mesmo popover com a rede
+  conectada (Wi-Fi), o tipo, o sinal e a **velocidade média**
+  (no v18, via `navigator.connection` quando disponível; senão
+  "não disponível neste ambiente").
+- O popover fecha pelo "×", por toque fora dele, ou sozinho após
+  6 s. Os botões não abrem a gaveta (o toque não propaga).
+
+## 14. Atualização manual (v22, 2026-12-04)
+- Ajustes tem uma opção **"Verificar atualização"** (em App
+  instalado (PWA) › Atualizações, no v18): verifica se há versão
+  nova do service worker e, havendo, mostra o cartão "Nova versão"
+  / aplica a atualização recarregando. O cartão automático de nova
+  versão continua existindo; o botão é o caminho manual.
+- No protótipo local a verificação é simulada contra o marcador
+  de versão (`protoVersion` vs `protoLatestVersion`, este último
+  ajustável por `window.__mazeSetLatestVersion(v)` para teste).
+
+## 15. Fontes, auditoria de tema e toques (v23, 2026-12-04)
+
+- **Carregamento de fontes:** Space Grotesk e Inter carregam do
+  Google Fonts CDN, mas o arquivo principal agora também tem
+  `@font-face` local (`ui/homescreen/fonts/`, woff2) e TODAS as
+  declarações `font-family` têm fallback
+  (`"Space Grotesk", "Inter", system-ui, sans-serif`). Antes, as
+  declarações sem fallback caíam para a fonte serifada do navegador
+  quando a webfont falhava — era a causa do relógio da tela de
+  bloqueio, do widget de relógio, do timer de Foco e do título de
+  autenticação aparecerem em serif no S20.
+- **Auditoria de tema:** o arquivo local ainda tinha a paleta
+  quente Glass & Calm ATIVA (`--bg #F4EFE8`, `--accent #6B7F6E`
+  sálvia, sombras quentes) — a reversão para a escala de cinza
+  documentada antes só existia na build hospedada. Revertido no
+  arquivo local em v23: claro `#F7F8F8` / escuro `#111214`,
+  `--accent` = tinta, `--soft-sh: none`, amarelo da câmera
+  (`#F5C518`) trocado por `#F4F6F6`, sombras quentes removidas
+  (dock, gaveta, folhas, selo de rosto). Zero ocorrências restantes
+  de `#F4EFE8`, `#6B7F6E` e `#F5C518` no arquivo principal.
+- **Statusbar (atualização do §13):** layout esquerda/direita —
+  relógio + ícones de notificações de app À ESQUERDA; todos os
+  outros ícones de sistema (rede, Bluetooth, bateria, energia) À
+  DIREITA; grupos aproximados (gap 8 px, laterais 16 px), sem
+  espalhar. A statusbar é `position: absolute; top: 0` e não
+  comprime nem desloca o conteúdo em nenhuma tela.
+- **Alvos de toque:** botões "−" de remover widget de 24–26 px para
+  **28 px**; demais alvos mínimos mantidos em ≥ 28 px onde seguro.
+
+## §16 — Toasts, paleta completa e iconografia animada (v24, 2026-12-04)
+
+### Toasts (referência `workspace/user/files/1000002980_13_5fkn.jpg`)
+- Padrão de **3 s**; posição **centro inferior, próxima ao rodapé**
+  (acima do dock, `bottom: calc(96px + safe-area)`); cartão arredondado
+  (16 px) com ícone num quadrado suave à esquerda, título em negrito,
+  subtítulo cinza e **X à direita**.
+- O **X remove o toast na hora**, passando por cima do cooldown de 3 s
+  (o temporizador é cancelado).
+- Tipos e cores (fundo pálido no claro / tonalidade escura no escuro):
+  - **neutral** (cinza, ícone info) — notificação padrão.
+  - **blue** (azul, sino) — concluído.
+  - **green** (verde, duplo check) — aprovado.
+  - **yellow** (amarelo, triângulo) — alerta. **Amarelo para alerta é
+    novo no sistema.**
+  - **red** (vermelho, proibido) — erro ou ignorado/recusado.
+- Assinatura preservada: `toast(msg)` e `toast(msg, kind)` continuam
+  funcionando; `toast(msg, kind, sub)` aceita subtítulo. No protótipo,
+  `toast(m, true)` continua sendo erro.
+- Ícones novos em traço 2 px / 24×24: `i-info`, `i-bell`,
+  `i-check-double`, `i-ban` (o triângulo `i-alert` passou a ser o de
+  alerta amarelo).
+
+### Paleta completa (v24) — ver §17 (v25)
+- Base cinza Maze + semânticas: erro vermelho, concluído azul, aprovado
+  verde, **alerta amarelo**. Os hexes das semânticas mudaram na v25 —
+  a paleta padrão completa está em **§17** (abaixo).
+- **Acento vermelho** das referências de agenda/relógio: botão
+  "+ Evento", chevrons da agenda, pontos de evento no calendário,
+  toggles de alarme e contagens.
+
+### Widgets (referência `1000002982_14_5o97.jpg`)
+- Cartões brancos (claro) com texto preto/cinza: widget de **Relógio**
+  com data gigante (dia em Space Grotesk 44 px + dia da semana/mês) e
+  faixa da semana (hoje em destaque); widget de **Clima** com faixa
+  horária (esferas + temperatura); **Pilha inteligente** com mini
+  calendário + agenda de hoje (hora + título + ponto colorido); widget
+  de **Agenda** com "Hoje · 3 eventos".
+
+### Iconografia (referência `1000002986_18_zqew.jpg` + vídeo de animação)
+- Padrão do sistema: **ícones originais Maze, traço 2 px, grade
+  24×24**, estilo de linha (como a prancha de referência: setas,
+  componentes, música, abstratos, objetos).
+- Estado atual (auditoria v24): os ícones de apps do arquivo principal
+  seguem a linguagem **vidro** (48×48, formas translúcidas, da
+  reformulação Glass & Calm — veredicto do Lucas sobre o conjunto
+  ainda pendente); os ícones de UI novos (toasts, morph) já seguem o
+  padrão de linha 2 px / 24×24. O redesenho completo dos 51 ícones de
+  apps para o estilo de linha é decisão pendente do Lucas — não foi
+  feito nesta rodada para não descartar uma linguagem aprovada.
+- Wireframes de referência (`1000002988_19_qqjk.jpg`): blocos cinza
+  hierárquicos (cartão de cabeçalho, pílulas, cartão grande com toggle,
+  barra inferior com círculo central) — já é a linguagem de layout do
+  Maze; nenhuma mudança estrutural derivada.
+
+### Ícones que morpham (animação entre estados)
+- Padrão: SVG inline com os dois estados desenhados; a classe alterna
+  opacidade/escala/rotação com física de mola (`.34,1.56,.64,1`,
+  ~350 ms). `<use>` não morpha (o CSS não atravessa o shadow DOM),
+  por isso o morph é sempre inline.
+- Implementado: **sol↔lua** (botão de tema do protótipo; tile de tema
+  da gaveta no arquivo principal, via `setTheme`) e **play↔pause**
+  (player de Música no arquivo principal, com pop de escala/rotação;
+  widget de Música e app de Música no protótipo).
+
+## §17 — Paleta padrão do sistema (v25, 2026-12-04)
+
+Tokens CSS do sistema, nos dois arquivos (`index.html` e
+`ui/homescreen/index.html`). A base continua **cinza neutro, sem matiz
+quente**; os cinzas ad hoc (`#F7F8F8`, `#E7EAEA`, `#111214`,
+`#1D1F21`…) foram substituídos pelos tokens abaixo.
+
+### Escala de cinza (referência `workspace/user/files/1000002993_0_m9ua.jpg`, Light e Dark, ambas AAA Pass)
+
+| Passo | Light | Dark |
+|---|---|---|
+| Base | `#FFFFFF` | `#000000` |
+| 50 | `#FAFAFA` | `#0A0A0A` |
+| 100 | `#F5F5F5` | `#171717` |
+| 200 | `#E5E5E5` | `#262626` |
+| 300 | `#D4D4D4` | `#373737` |
+| 400 | `#A3A3A3` | `#525252` |
+| 500 | `#737373` | `#8A8A8A` |
+| 600 | `#525252` | `#A3A3A3` |
+| 700 | `#404040` | `#D4D4D4` |
+| 800 | `#262626` | `#E5E5E5` |
+| 900 | `#171717` | `#F5F5F5` |
+| 950 | `#0A0A0A` | `#FAFAFA` |
+
+Tokens: `--g-base`, `--g-50` … `--g-950` (o valor vira por tema).
+Mapeamento das superfícies: `--bg` = Base, `--bg-deep` = 200 (claro) /
+50 (escuro), `--surface` = 50 / 100, `--surface-2` = 100 / 200,
+`--surface-3` = 200 / 300, `--surface-4` = 300 / 400; texto `--ink` =
+950, `--ink-2` = 600 (claro) / 700 (escuro), `--ink-3` = 500.
+No arquivo principal os três blocos `:root` (v0.2, v0.6, v0.7) usam os
+mesmos tokens; o último (v0.7) continua vencendo para as variáveis que
+redefine (`--accent`, `--dock-bg`, `--tile-dark`).
+
+### Cores de sistema (referência `workspace/user/files/1000002995_2_ln3c.jpg`, prancha "Colors")
+
+- **Corporate `#008FEC`** (primário, `--corp`) — é o azul do sistema.
+- **XP `#9013FE`** (secundário, `--xp`).
+- **Warning `#FC4D64`** (`--warn-sys`) — erro / recusado.
+- **Success `#3BD041`** (`--ok-sys`) — aprovado.
+- **Attention `#F5AD38`** (`--att-sys`) — alerta.
+- Cada uma com alphas 100/80/64/40/24 (`--corp-80`, `--corp-64`,
+  `--corp-40`, `--corp-24`, idem para `--xp-*`, `--warn-sys-*`,
+  `--ok-sys-*`, `--att-sys-*`).
+- Mapeamento semântico vigente se mantém: **azul = concluído**
+  (`--blue: var(--corp)`), **verde = aprovado**
+  (`--green: var(--ok-sys)`), **amarelo = alerta**
+  (`--warn: var(--att-sys)`), **vermelho = erro/recusado**
+  (`--red: var(--warn-sys)`), com fundos pálidos `--blue-bg`,
+  `--green-bg`, `--warn-bg`, `--red-bg`.
+- Gradiente: `--grad-xp-corp: linear-gradient(90deg, #9013FE, #008FEC)`.
+
+### Layers (prancha "Colors")
+
+- Dark: basement `#10131A`, background `#141B20`, first `#1A212D`,
+  second `#1D2736`, third `#212D3F` (`--ly-basement`, `--ly-bg`,
+  `--ly-1`, `--ly-2`, `--ly-3`). O cartão escuro dos widgets de Clima
+  e Timer usa `--ly-basement` (`#10131A`).
+- Light: basement `#B8B8CC`, background `#E6E8EF`, first `#F6F7FB`,
+  second `#F8F8FB`, third `#FFFFFF`.
+
+### Typography (prancha "Colors")
+
+- Text light `#F6F7FB` (`--text-light`), Text dark `#080808`
+  (`--text-dark`).
+
+### Additional (prancha "Colors")
+
+- Light Yellow `#F0F77F`, Dark Orange `#E88D01`, Redish `#D63F3F`,
+  Pink `#C9317C`, Violet `#6227E0`, Dark Blue `#2264E3`, Light Blue
+  `#21B4E0`, Aquamarine `#21E0B7`, Dark Green `#13B820`, Gray
+  `#6E6464` (`--c-lyellow`, `--c-dorange`, `--c-redish`, `--c-pink`,
+  `--c-violet`, `--c-dblue`, `--c-lblue`, `--c-aqua`, `--c-dgreen`,
+  `--c-gray`).
+
+### Ressalvas da adoção
+
+- Hexes ad hoc restantes no arquivo principal vivem em superfícies
+  deliberadas (heróis de condição do Clima, gradientes de papel de
+  parede e da Galeria, viewfinder da Câmera) e NÃO são superfícies de
+  tema — não foram tocados.
+- `meta theme-color`: claro `#FFFFFF`, escuro `#000000`.
+
+## §18 — Componentes (v25, 2026-12-04)
+
+Referência `workspace/user/files/1000002994_1_weqt.jpg` (claro e escuro).
+Classes `.mz-*`, nos dois arquivos, com estados **vazio, marcado,
+foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
+(arquivo principal e protótipo).
+
+- **Checkbox** (`.mz-check`): caixa 22 px, raio 6 px, borda 2 px
+  `--g-400`; marcado = fundo Corporate + check branco; foco =
+  anel `--corp-40` + sombra `--corp-24`; desabilitado = fundo
+  `--surface-3`, opacidade .55.
+- **Toggle / switch** (`.switch`): trilha `--surface-3` desligado;
+  **ligado = Corporate `#008FEC`** com knob branco (era pílula
+  escura — mudou pela prancha); foco = anel `--corp-40`;
+  desabilitado = opacidade .45. Variante `.switch.red` continua
+  vermelha (alarmes); o switch da marca d'água da Câmera não mudou.
+- **Rádio** (`.mz-radio`): círculo 22 px; marcado = borda Corporate +
+  ponto central Corporate; mesmo foco/desabilitado do checkbox.
+- **Indicadores** (`.mz-ind`): ponto 8 px + rótulo; cor via
+  `--ind` (padrão Corporate).
+- **Avatares** (`.mz-avatar`): círculo 32 px, iniciais em Space
+  Grotesk, fundo via `--av` (padrão Corporate; XP, Pink etc. no
+  showcase).
+- **Links** (`.mz-link`): texto Corporate com sublinhado
+  `--corp-40`; variante `.mz-link.pill` (pílula com borda
+  `--corp-64`, como na prancha).
+- **Erros** (`.mz-error`): texto `--red` sobre `--red-bg`, pílula
+  8 px.
+- **Badges / selos "Hello"** (`.mz-badge`): pílula com rostinho
+  (símbolo `i-smile`) num círculo colorido + texto; variantes
+  `.b-xp`, `.b-warn`, `.b-ok`, `.b-att`, `.b-pink`, `.b-orange`,
+  `.b-redish` (fundo `--*-24` da cor).
+
+## §19 — Modelos de widget (v25, 2026-12-04)
+
+### Timer (referência `workspace/user/files/1000002991_3_k5z0.jpg`)
+
+- Novo widget `timer` (folha de widgets no arquivo principal;
+  removível/restaurável pelo slot, como os demais).
+- **Chips acima do cartão:** 5 / 10 / 20 mins; selecionado = fundo
+  teal escuro `#143C4B` + texto ciano `#21B4E0`.
+- **Cartão escuro** (`#10131A`, raio 28 px): à esquerda, rótulo
+  "Timer", tempo gigante em Space Grotesk e botão **Stop** (pílula
+  `#262626`); à direita, quadrado teal `#1A4556` com **anel de
+  progresso ciano** (`#21B4E0`, trilha `rgba(246,247,251,.14)`) e
+  botão circular preto no centro com **pausa/play que morpha**
+  (`.morph-pp`, mesmo padrão do player de Música).
+- Funcional: chip define a duração e zera; centro inicia/pausa;
+  Stop zera; ao concluir, toast azul "Timer concluído" (+ beep no
+  arquivo principal). O widget de Foco (25 min) continua existindo —
+  é outro widget (concentração).
+
+### Clima (referência `workspace/user/files/1000002990_5_2m3x.jpg`)
+
+- Widget reestilizado para o modelo, nos dois arquivos (o app de
+  Clima e a faixa da tela de bloqueio não mudaram).
+- **Cartão escuro** (`#10131A`, raio 28 px, texto `#F6F7FB`):
+  esfera translúcida da condição + cidade (negrito) + condição em
+  caixa alta; **temperatura gigante**; máx/mín empilhados com setas
+  (máx = seta vermelha `#FC4D64`, mín = seta azul `#21B4E0`).
+- **Separador tracejado** e **faixa de 6 dias** (esferas
+  translúcidas, como na referência de ícones de clima): cada dia é
+  uma pílula com nome, esfera e máx; **o dia de hoje fica com fundo
+  Corporate** (dia selecionado do modelo).
+- A faixa horária antiga (5 entradas) saiu do widget — os dados
+  horários continuam no app de Clima. A verificação v24 foi
+  atualizada para o novo modelo (faixa de 6 dias).

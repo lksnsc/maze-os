@@ -83,3 +83,13 @@ Boot (só o labirinto), energia, volume, tela cheia literal,
 gestos (voltar, Recentes, gaveta), câmera, galeria, teclado e
 tela de bloqueio estilo iOS continuam como documentado em
 `POWER.md`, `GESTURES.md`, `NATIVE_APPS.md` e `LOCKSCREEN.md`.
+
+## 7. Widget de Clima (v23)
+
+- Novo widget largo **Clima** na tela inicial (esferas
+  translúcidas + temperatura + condição + mín./máx.), logo após o
+  widget de relógio. Toque abre o app Clima.
+- Remoção segue a regra de slots: o slot ocupa a altura exata do
+  widget removido — os ícones não se movem.
+- Detalhes do app em `WEATHER.md`.
+- Faixa horária no widget (v24): 5 entradas com esferas + temperatura (referência de widgets `1000002982_14_5o97.jpg`).

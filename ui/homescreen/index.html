@@ -7,19 +7,48 @@
 <style>
 /* Fontes embutidas (OFL, subset latino) — 100% offline, sem CDN. */
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/Inter-latin.woff2) format('woff2')}
-@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/SpaceGrotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/SpaceGrotesk-latin.woff2) format('woff2')}
 [hidden]{display:none!important}
 :root{
-  --bg:#F7F8F8; --surface:#FFFFFF; --surface2:#EDEFF0; --ink:#17181A; --ink2:#5B5E63;
-  --line:#D8DBDD; --accent:#17181A; --on-accent:#F7F8F8;
-  --red:#D92D20; --blue:#2563EB; --green:#15803D;
-  --shadow:0 4px 12px rgba(23,24,26,.10); --shadow-lg:0 12px 32px rgba(23,24,26,.16);
+  /* Escala de cinza padrao (referencia 1000002993_0_m9ua.jpg — AAA Pass) */
+  --g-base:#FFFFFF; --g-50:#FAFAFA; --g-100:#F5F5F5; --g-200:#E5E5E5; --g-300:#D4D4D4; --g-400:#A3A3A3; --g-500:#737373; --g-600:#525252; --g-700:#404040; --g-800:#262626; --g-900:#171717; --g-950:#0A0A0A;
+  --ly-basement:#B8B8CC; --ly-bg:#E6E8EF; --ly-1:#F6F7FB; --ly-2:#F8F8FB; --ly-3:#FFFFFF;
+  --corp:#008FEC; --xp:#9013FE;
+  --corp-80:rgba(0,143,236,.8); --corp-64:rgba(0,143,236,.64); --corp-40:rgba(0,143,236,.4); --corp-24:rgba(0,143,236,.24);
+  --xp-80:rgba(144,19,254,.8); --xp-64:rgba(144,19,254,.64); --xp-40:rgba(144,19,254,.4); --xp-24:rgba(144,19,254,.24);
+  --warn-sys:#FC4D64; --ok-sys:#3BD041; --att-sys:#F5AD38;
+  --warn-sys-80:rgba(252,77,100,.8); --warn-sys-64:rgba(252,77,100,.64); --warn-sys-40:rgba(252,77,100,.4); --warn-sys-24:rgba(252,77,100,.24);
+  --ok-sys-80:rgba(59,208,65,.8); --ok-sys-64:rgba(59,208,65,.64); --ok-sys-40:rgba(59,208,65,.4); --ok-sys-24:rgba(59,208,65,.24);
+  --att-sys-80:rgba(245,173,56,.8); --att-sys-64:rgba(245,173,56,.64); --att-sys-40:rgba(245,173,56,.4); --att-sys-24:rgba(245,173,56,.24);
+  --grad-xp-corp:linear-gradient(90deg,#9013FE,#008FEC);
+  --c-lyellow:#F0F77F; --c-dorange:#E88D01; --c-redish:#D63F3F; --c-pink:#C9317C;
+  --c-violet:#6227E0; --c-dblue:#2264E3; --c-lblue:#21B4E0; --c-aqua:#21E0B7;
+  --c-dgreen:#13B820; --c-gray:#6E6464;
+  --text-light:#F6F7FB; --text-dark:#080808;
+  --bg:#FFFFFF; --surface:#FAFAFA; --surface2:#F5F5F5; --ink:#0A0A0A; --ink2:#525252;
+  --line:#E5E5E5; --accent:#0A0A0A; --on-accent:#FAFAFA;
+  --red:#FC4D64; --blue:#008FEC; --green:#3BD041; --warn:#F5AD38;
+  --shadow:0 4px 12px rgba(10,10,10,.10); --shadow-lg:0 12px 32px rgba(10,10,10,.16);
   --r-lg:28px; --r-md:20px; --r-sm:12px;
 }
 [data-theme="dark"]{
-  --bg:#111214; --surface:#1B1D1F; --surface2:#26292C; --ink:#F2F3F3; --ink2:#A2A6AA;
-  --line:#33373B; --accent:#F2F3F3; --on-accent:#111214;
-  --red:#F87171; --blue:#60A5FA; --green:#4ADE80;
+  --g-base:#000000; --g-50:#0A0A0A; --g-100:#171717; --g-200:#262626; --g-300:#373737; --g-400:#525252; --g-500:#8A8A8A; --g-600:#A3A3A3; --g-700:#D4D4D4; --g-800:#E5E5E5; --g-900:#F5F5F5; --g-950:#FAFAFA;
+  --ly-basement:#10131A; --ly-bg:#141B20; --ly-1:#1A212D; --ly-2:#1D2736; --ly-3:#212D3F;
+  --corp:#008FEC; --xp:#9013FE;
+  --corp-80:rgba(0,143,236,.8); --corp-64:rgba(0,143,236,.64); --corp-40:rgba(0,143,236,.4); --corp-24:rgba(0,143,236,.24);
+  --xp-80:rgba(144,19,254,.8); --xp-64:rgba(144,19,254,.64); --xp-40:rgba(144,19,254,.4); --xp-24:rgba(144,19,254,.24);
+  --warn-sys:#FC4D64; --ok-sys:#3BD041; --att-sys:#F5AD38;
+  --warn-sys-80:rgba(252,77,100,.8); --warn-sys-64:rgba(252,77,100,.64); --warn-sys-40:rgba(252,77,100,.4); --warn-sys-24:rgba(252,77,100,.24);
+  --ok-sys-80:rgba(59,208,65,.8); --ok-sys-64:rgba(59,208,65,.64); --ok-sys-40:rgba(59,208,65,.4); --ok-sys-24:rgba(59,208,65,.24);
+  --att-sys-80:rgba(245,173,56,.8); --att-sys-64:rgba(245,173,56,.64); --att-sys-40:rgba(245,173,56,.4); --att-sys-24:rgba(245,173,56,.24);
+  --grad-xp-corp:linear-gradient(90deg,#9013FE,#008FEC);
+  --c-lyellow:#F0F77F; --c-dorange:#E88D01; --c-redish:#D63F3F; --c-pink:#C9317C;
+  --c-violet:#6227E0; --c-dblue:#2264E3; --c-lblue:#21B4E0; --c-aqua:#21E0B7;
+  --c-dgreen:#13B820; --c-gray:#6E6464;
+  --text-light:#F6F7FB; --text-dark:#080808;
+  --bg:#000000; --surface:#171717; --surface2:#262626; --ink:#FAFAFA; --ink2:#A3A3A3;
+  --line:#262626; --accent:#FAFAFA; --on-accent:#000000;
+  --red:#FC4D64; --blue:#008FEC; --green:#3BD041; --warn:#F5AD38;
   --shadow:0 4px 12px rgba(0,0,0,.45); --shadow-lg:0 12px 32px rgba(0,0,0,.55);
 }
 .secure{--bg:#E9ECEF;--surface:#F7F8F9;--surface2:#DDE1E5;--ink:#1F2429;--ink2:#5A636C;--line:#C9CFD6;--accent:#1F2429;--on-accent:#E9ECEF}
@@ -34,13 +63,13 @@ svg{display:block}
 @media(min-width:521px){.phone{width:min(100vw,430px);height:min(100dvh,932px)}}
 @media(max-width:520px){.phone{border-radius:0!important}}
 @media(min-width:500px){body{display:flex;align-items:center;justify-content:center}.phone{border-radius:48px;box-shadow:0 0 0 10px #222,0 0 0 12px #444,0 40px 80px rgba(0,0,0,.6)}}
-.statusbar{position:absolute;top:0;left:0;right:0;z-index:15;display:flex;justify-content:flex-start;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top, 0px)) 22px 4px;font-size:13px;font-weight:600;pointer-events:none}
-.statusbar .sb-cluster{display:flex;align-items:center;gap:10px}
-.statusbar .sb-power{margin-left:auto}
+.statusbar{position:absolute;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 4px;font-size:13px;font-weight:600;pointer-events:none}
+.statusbar .sb-left{display:flex;align-items:center;gap:8px}.statusbar .sb-right{display:flex;align-items:center;gap:8px;margin-left:auto}.statusbar .sb-appicons{display:flex;gap:4px;align-items:center}.statusbar .sb-ai{width:20px;height:20px;border-radius:6px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center}.statusbar .sb-ai svg{width:12px;height:12px}
+.statusbar .sb-power{pointer-events:auto}
 .sb-mini{background:none;border:0;color:inherit;display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px;pointer-events:auto;font:inherit}
 .sb-popover{position:absolute;top:calc(52px + env(safe-area-inset-top, 0px));right:12px;z-index:48;width:min(300px,calc(100% - 24px));background:var(--bg);border-radius:16px;padding:14px 16px;display:none}
 .sb-popover.show{display:block}
-.sb-popover h4{margin:0 0 6px;font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px}
+.sb-popover h4{margin:0 0 6px;font-family:"Space Grotesk","Inter",system-ui,sans-serif;display:flex;align-items:center;gap:8px}
 .sb-popover h4 button{margin-left:auto;background:none;border:0;cursor:pointer;color:var(--ink2);font-size:16px;padding:2px 6px}
 .sb-popover .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
 .sb-popover .row span:first-child{color:var(--ink2)}
@@ -60,7 +89,41 @@ svg{display:block}
 .widget-slot.wide{grid-column:1/-1}
 .widget-slot .plus{font-size:22px;font-weight:300}
 .widget-slot span{font-size:12px;font-weight:600}
-.w-minus{display:none;position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0;z-index:2}
+.w-daynum{text-align:right;margin-left:auto}.w-daynum b{font:700 40px "Space Grotesk","Inter",system-ui,sans-serif;line-height:1;letter-spacing:-.02em}.w-daynum span{display:block;font-size:11px;color:var(--ink2);text-transform:capitalize}
+.w-week{display:flex;gap:4px;margin-top:10px}.w-week i{flex:1;font-style:normal;text-align:center;font-size:11px;line-height:1.5;padding:4px 0 3px;border-radius:8px;color:var(--ink2)}.w-week i b{display:block;font-size:12.5px;color:var(--ink)}.w-week i.on{background:var(--accent);color:var(--on-accent)}.w-week i.on b{color:var(--on-accent)}
+.wx-w-hours{display:flex;gap:10px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.wx-w-hours::-webkit-scrollbar{display:none}.wx-w-hours .wxh{flex:none;text-align:center;font-size:11px;color:var(--ink2)}.wx-w-hours .wxh svg{width:22px;height:22px;display:block;margin:0 auto 2px}.wx-w-hours .wxh b{display:block;font-size:12px;color:var(--ink)}
+/* Widget Clima — modelo 1000002990_5_2m3x.jpg: cartao escuro, cidade + condicao, temperatura gigante, max/min com setas, faixa de 6 dias, dia selecionado em Corporate. */
+.w-wx{background:#10131A;color:#F6F7FB;border-radius:28px;padding:16px}
+.w-wx .wxw-top{display:flex;align-items:center;gap:12px;cursor:pointer}
+.w-wx .wxw-ic{flex:none;display:flex}.w-wx .wxw-ic svg{width:46px;height:46px}
+.w-wx .wxw-city{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}.w-wx .wxw-city b{font:700 16px "Space Grotesk","Inter",system-ui,sans-serif}.w-wx .wxw-city span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#A3A3A3}
+.w-wx .wxw-temp{font:700 46px/1 "Space Grotesk","Inter",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.w-wx .wxw-mm{display:flex;flex-direction:column;gap:2px;font-size:12px;font-variant-numeric:tabular-nums;color:#D4D4D4}.w-wx .wxw-mm>span{display:flex;align-items:center;gap:3px}
+.w-wx .wxw-sep{border-top:1px dashed rgba(246,247,251,.28);margin:12px 0 10px}
+.w-wx .wxw-days{display:flex;gap:6px}
+.w-wx .wxd{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:999px;background:rgba(246,247,251,.07);font-size:10.5px;color:#D4D4D4}
+.w-wx .wxd svg{width:24px;height:24px}.w-wx .wxd b{font-size:12px;color:#F6F7FB;font-variant-numeric:tabular-nums}
+.w-wx .wxd.on{background:var(--corp);color:#fff}.w-wx .wxd.on b{color:#fff}
+/* Widget Timer — modelo 1000002991_3_k5z0.jpg: chips 5/10/20, cartao escuro, tempo gigante + Stop, anel ciano com pausa no centro. */
+.w-timer{background:transparent;padding:14px 4px}
+.w-timer .tm-chips{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.w-timer .tm-chip{border:0;border-radius:10px;background:var(--surface2);color:var(--ink2);font:600 13px "Inter",system-ui,sans-serif;padding:8px 16px;cursor:pointer;min-height:34px}
+.w-timer .tm-chip.on{background:#143C4B;color:#21B4E0}
+.w-timer .tm-card{background:#10131A;color:#F6F7FB;border-radius:28px;padding:18px;display:flex;align-items:center;gap:16px}
+.w-timer .tm-left{flex:1;min-width:0}.w-timer .tm-label{margin:0;font-size:13px;color:#A3A3A3}
+.w-timer .tm-time{font:700 44px/1.1 "Space Grotesk","Inter",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.w-timer .tm-stop{margin-top:10px;border:0;border-radius:10px;background:#262626;color:#F6F7FB;font:600 14px "Inter",system-ui,sans-serif;padding:9px 22px;cursor:pointer;min-height:36px}
+.w-timer .tm-ring{position:relative;width:132px;height:132px;flex:none;background:#1A4556;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.w-timer .tm-ring>svg{width:112px;height:112px;transform:rotate(-90deg)}
+.w-timer .tm-track{fill:none;stroke:rgba(246,247,251,.14);stroke-width:9}
+.w-timer .tm-prog{fill:none;stroke:#21B4E0;stroke-width:9;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.w-timer .tm-center{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;border:0;background:#000;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.w-timer .tm-center .morph-pp{margin:0}
+.cal-agenda{display:flex;flex-direction:column;gap:7px;margin-top:8px}.sa-row{display:flex;gap:9px;align-items:baseline}.sa-time{font:700 12px "Space Grotesk","Inter",system-ui,sans-serif;color:var(--ink2);min-width:38px}.sa-tx{flex:1;min-width:0}.sa-tx b{display:block;font-size:12.5px;line-height:1.3}.sa-tx span{display:block;font-size:11.5px;color:var(--ink2)}.sa-dot{flex:none;width:8px;height:8px;border-radius:50%;align-self:center}.sa-dot.blue{background:var(--blue)}.sa-dot.green{background:var(--green)}.sa-dot.red{background:var(--red)}
+.ag-row{display:flex;gap:12px;align-items:center;padding:10px 0}.ag-row+.ag-row{border-top:1px solid var(--surface2)}.ag-day{font:700 38px "Space Grotesk","Inter",system-ui,sans-serif;line-height:1;min-width:54px;letter-spacing:-.02em}.ag-tx{flex:1;min-width:0}.ag-next{display:block;font-size:11px;color:var(--ink2)}.ag-tx b{display:block;font-size:14px;line-height:1.3}.ag-tx span{display:block;font-size:12.5px;color:var(--ink2)}.ag-chev{flex:none;color:var(--red);font-size:22px;font-weight:700;line-height:1}
+.morph-sun-moon .mm-sun,.morph-sun-moon .mm-moon{transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1);transform-origin:center;transform-box:fill-box}.morph-sun-moon.is-dark .mm-sun{opacity:0;transform:scale(.4) rotate(90deg)}.morph-sun-moon:not(.is-dark) .mm-moon{opacity:0;transform:scale(.4) rotate(-90deg)}
+.morph-pp{display:inline-flex;vertical-align:-2px;margin-right:5px}.morph-pp svg{display:block}.morph-pp .mpp-play,.morph-pp .mpp-pause{transition:opacity .25s,transform .3s cubic-bezier(.34,1.56,.64,1);transform-origin:center;transform-box:fill-box}.morph-pp.is-playing .mpp-play{opacity:0;transform:scale(.4)}.morph-pp:not(.is-playing) .mpp-pause{opacity:0;transform:scale(.4)}
+.w-minus{display:none;position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:16px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0;z-index:2}
 #phone.editing .w-minus{display:flex}
 .app{position:relative}
 .app .badge{position:absolute;top:2px;right:calc(50% - 36px);background:var(--ink);color:var(--bg);font-size:10.5px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
@@ -75,7 +138,7 @@ svg{display:block}
 .lp-sheet{position:absolute;left:0;right:0;bottom:0;z-index:60;background:var(--bg);border-radius:22px 22px 0 0;padding:14px 18px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.32,.72,.35,1);max-height:82%;overflow-y:auto}
 .lp-sheet.open{transform:none}
 .lp-sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--surface2);margin:0 auto 12px}
-.lp-sheet h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif}
+.lp-sheet h3{margin:0 0 4px;font-family:"Space Grotesk","Inter",system-ui,sans-serif}
 .lp-sheet .sub{font-size:12px;color:var(--ink2);margin:0 0 10px}
 .lp-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer}
 .lp-row .lp-ic{width:40px;height:40px;border-radius:12px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;font-size:18px;font-weight:600}
@@ -83,7 +146,7 @@ svg{display:block}
 .lp-row span{font-size:12px;color:var(--ink2)}
 .lp-row .chev{margin-left:auto;color:var(--ink2);font-size:18px}
 .widget h4{margin:0 0 6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
-.widget .big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700}
+.widget .big{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:24px;font-weight:700}
 .widget .sub{font-size:12px;color:var(--ink2);margin-top:2px}
 .widget .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .battery-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:8px;box-shadow:none}
@@ -120,7 +183,7 @@ svg{display:block}
 .drawer-top{padding:8px 16px 12px;flex:none}
 .drawer-grip{width:40px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 10px}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.drawer-head b{font-family:"Space Grotesk",sans-serif;font-size:16px}
+.drawer-head b{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:16px}
 .drawer-head span{display:flex;gap:6px}
 .drawer-shortcuts.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .drawer-shortcuts.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0}
@@ -151,7 +214,7 @@ svg{display:block}
 .overlay{position:absolute;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
 .overlay.open{display:flex;transform:translateY(0)}
 .overlay header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 8px}
-.overlay header h2{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:0}
+.overlay header h2{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:22px;margin:0}
 .overlay .body{flex:1;overflow-y:auto;padding:8px 20px 90px}
 #appview.cam-full header{display:none}
 #appview.cam-full .body{padding:0;overflow:hidden;position:relative}
@@ -195,7 +258,7 @@ svg{display:block}
 .vf-pano i{display:block;height:100%;width:0;background:#fff}
 .gal{display:flex;flex-direction:column;height:100%;margin:-8px -20px -90px;padding:12px 20px 0;position:relative}
 .gal-head{display:flex;justify-content:space-between;align-items:center;padding:2px 0 10px}
-.gal-head h3{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:0}
+.gal-head h3{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:24px;margin:0}
 .gal-head-r{display:flex;gap:2px}
 .gal-ic{width:38px;height:38px;border-radius:50%;background:transparent;border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px}
 .gal-search{margin-bottom:10px}
@@ -236,7 +299,7 @@ svg{display:block}
 .gv-prog{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:4px;z-index:2}
 .gv-prog i{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
 .gv-prog i b{display:block;height:100%;background:#fff;width:0}
-.kbd{position:absolute;left:0;right:0;bottom:0;z-index:80;background:var(--surface2);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+.kbd{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--surface2);border-top:1px solid var(--line);padding:6px 6px 10px}
 .kbd-bar{display:flex;justify-content:space-between;align-items:center;padding:2px 8px 6px;font-size:11px;color:var(--ink2)}
 .kbd-bar button{background:none;border:0;color:var(--ink);font-size:12px}
 .kbd-row{display:flex;gap:5px;margin-bottom:5px}
@@ -258,28 +321,75 @@ svg{display:block}
 .card p{margin:0;color:var(--ink2);font-size:13px;line-height:1.5}
 .switch-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .switch-row:last-child{border-bottom:0}
+.switch.red.on{background:var(--red)}.switch.red.on::after{background:#fff}
+.switch:focus-visible{outline:2px solid var(--corp-40);outline-offset:2px}
+.clock-hero{text-align:center;padding:18px 16px 12px}.clock-ring{width:168px;height:168px;margin:0 auto;position:relative}.clock-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.clock-ring .ring-bg{fill:none;stroke:var(--surface2);stroke-width:3}.clock-ring .ring-fg{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1)}.clock-ring .ring-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.clock-ring .ring-time b{font:700 44px "Space Grotesk","Inter",system-ui,sans-serif;letter-spacing:-.02em;line-height:1}.clock-ring .ring-time span{font-size:12px;color:var(--ink2);margin-top:4px}
+.wheel-row{display:flex;gap:6px;align-items:center;justify-content:center;margin:10px 0 4px}.wheel{width:84px;height:176px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;text-align:center}.wheel::-webkit-scrollbar{display:none}.wheel i{display:block;font-style:normal;font-size:22px;line-height:44px;height:44px;scroll-snap-align:center;color:var(--ink2)}.wheel i.on{color:var(--ink);font-weight:700;font-size:26px}.wheel-colon{font:700 26px "Space Grotesk","Inter",system-ui,sans-serif;color:var(--ink2)}
 .switch{width:52px;height:30px;border-radius:99px;background:var(--surface2);border:0;position:relative;cursor:pointer;flex:none;box-shadow:none}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--surface);box-shadow:none;transition:left .2s}
-.switch.on{background:var(--accent)}
-.switch.on::after{left:25px;background:var(--on-accent)}
+.switch.on{background:var(--corp)}
+.switch.on::after{left:25px;background:#fff}
+/* Componentes do sistema (prancha 1000002994_1_weqt.jpg): checkbox, radio, indicador, avatar, link, erro, selo "Hello". */
+.mz-check,.mz-radio{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--ink);min-height:32px;position:relative}
+.mz-check input,.mz-radio input{position:absolute;opacity:0;width:0;height:0}
+.mz-check .mz-box,.mz-radio .mz-box{flex:none;width:22px;height:22px;border:2px solid var(--g-400);background:var(--surface);transition:background .2s,border-color .2s,box-shadow .2s;position:relative}
+.mz-check .mz-box{border-radius:6px}
+.mz-check input:checked+.mz-box{background:var(--corp);border-color:var(--corp)}
+.mz-check input:checked+.mz-box::after{content:"";position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg)}
+.mz-radio .mz-box{border-radius:50%}
+.mz-radio input:checked+.mz-box{border-color:var(--corp)}
+.mz-radio input:checked+.mz-box::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;border-radius:50%;background:var(--corp)}
+.mz-check input:focus-visible+.mz-box,.mz-radio input:focus-visible+.mz-box{outline:2px solid var(--corp-40);outline-offset:2px;box-shadow:0 0 0 4px var(--corp-24)}
+.mz-check input:disabled+.mz-box,.mz-radio input:disabled+.mz-box{background:var(--surface2);border-color:var(--g-300)}
+.mz-check input:disabled:checked+.mz-box{background:var(--g-400);border-color:var(--g-400)}
+.mz-check:has(input:disabled),.mz-radio:has(input:disabled){opacity:.55;cursor:not-allowed}
+.mz-ind{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2)}
+.mz-ind .mz-dot{width:8px;height:8px;border-radius:50%;background:var(--ind,var(--corp));flex:none}
+.mz-avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--av,var(--corp));color:#fff;font:700 13px "Space Grotesk","Inter",system-ui,sans-serif;flex:none}
+.mz-link{color:var(--corp);font-weight:600;text-decoration:none;border-bottom:1px solid var(--corp-40)}
+.mz-link:hover{border-bottom-color:var(--corp)}
+.mz-link:focus-visible{outline:2px solid var(--corp-40);outline-offset:2px;border-radius:4px}
+.mz-link.pill{display:inline-flex;align-items:center;padding:3px 12px;border:1px solid var(--corp-64);border-radius:999px;background:transparent;font-size:13px}
+.mz-error{display:inline-flex;align-items:center;padding:4px 10px;border-radius:8px;background:rgba(252,77,100,.12);color:var(--red);font-size:13px;font-weight:600}
+.mz-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--badge-bg,var(--corp-24));color:var(--ink);font-size:12.5px;font-weight:600}
+.mz-badge .mz-smile{width:18px;height:18px;border-radius:50%;background:var(--badge,var(--corp));display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mz-badge .mz-smile svg{width:13px;height:13px;color:var(--badge,var(--corp))}
+.mz-badge.b-xp{--badge:var(--xp);--badge-bg:var(--xp-24)}
+.mz-badge.b-warn{--badge:var(--warn-sys);--badge-bg:var(--warn-sys-24)}
+.mz-badge.b-ok{--badge:var(--ok-sys);--badge-bg:var(--ok-sys-24)}
+.mz-badge.b-att{--badge:var(--att-sys);--badge-bg:var(--att-sys-24)}
+.mz-badge.b-pink{--badge:var(--c-pink);--badge-bg:rgba(201,49,124,.14)}
+.mz-badge.b-orange{--badge:var(--c-dorange);--badge-bg:rgba(232,141,1,.14)}
+.mz-badge.b-redish{--badge:var(--c-redish);--badge-bg:rgba(214,63,63,.12)}
+.mz-demo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.mz-demo-row:last-child{border-bottom:0}
+.mz-demo-row>span.lbl{font-size:13px;color:var(--ink2);min-width:92px}
 .btn-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:12px 20px;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
 .btn-ghost{background:var(--surface);color:var(--ink);border:0;border-radius:99px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}
 input[type=text]{width:100%;padding:12px 14px;border-radius:var(--r-sm);border:0;background:var(--surface2);color:var(--ink);font:inherit;box-shadow:none;border-color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--ink)}
 .dial{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.dial button{height:64px;border-radius:50%;border:0;background:var(--surface);font-size:24px;font-family:"Space Grotesk",sans-serif;cursor:pointer;box-shadow:none;color:var(--ink)}
+.dial button{height:64px;border-radius:50%;border:0;background:var(--surface);font-size:24px;font-family:"Space Grotesk","Inter",system-ui,sans-serif;cursor:pointer;box-shadow:none;color:var(--ink)}
 .dial button:active{box-shadow:none;border-radius:16px;background:var(--surface2);margin:8px 0;max-width:85%;font-size:14px;line-height:1.45}
 .msg.me{margin-left:auto;background:var(--surface);border:0;border-radius:var(--r-lg);box-shadow:none;padding:14px;font-size:13px;line-height:1.5}
 .hint{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden}
-.hint b{font-family:"Space Grotesk",sans-serif}
-.toast{position:absolute;top:60px;left:20px;right:20px;z-index:90;background:var(--surface);border:0;border-radius:16px;box-shadow:none;padding:12px 14px;font-size:13px;display:none}
-.toast.show{display:block}
-.toast.err{border-color:var(--red);color:var(--red)}
+.hint b{font-family:"Space Grotesk","Inter",system-ui,sans-serif}
+.toasts{position:absolute;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{width:min(340px,100%);border-radius:16px;padding:10px 12px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;background:var(--surface2);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.14);animation:toast-in .3s cubic-bezier(.2,.9,.3,1.2);pointer-events:auto}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toast.out{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.toast.neutral{background:#EDEFF0}.toast.blue{background:#E4EBFB}.toast.green{background:#DDF2E4}.toast.yellow{background:#FEF3C7}.toast.red{background:#FBE7E5}
+.toast .t-ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center}
+.toast.neutral .t-ic{color:var(--ink2)}.toast.blue .t-ic{color:var(--blue)}.toast.green .t-ic{color:var(--green)}.toast.yellow .t-ic{color:var(--warn)}.toast.red .t-ic{color:var(--red)}
+.toast .t-tx{flex:1;min-width:0}.toast .t-tx b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}.toast .t-tx span{display:block;font-size:12px;font-weight:400;color:var(--ink2);margin-top:1px;line-height:1.35}
+.toast .t-x{flex:none;width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:var(--ink2);font-size:15px;line-height:1;cursor:pointer;padding:0}.toast .t-x:hover{background:rgba(0,0,0,.07)}
+[data-theme="dark"] .toast.neutral{background:#26292C}[data-theme="dark"] .toast.blue{background:#1D2A45}[data-theme="dark"] .toast.green{background:#16382A}[data-theme="dark"] .toast.yellow{background:#3A2E10}[data-theme="dark"] .toast.red{background:#3D1F1C}
+[data-theme="dark"] .toast .t-ic{background:rgba(255,255,255,.08)}[data-theme="dark"] .toast .t-x:hover{background:rgba(255,255,255,.1)}
 .switcher{position:absolute;inset:0;z-index:35;background:rgba(0,0,0,.4);display:none;align-items:center;overflow-x:auto;padding:20px;gap:14px}
 .switcher .rambar{position:absolute;top:16px;left:20px;right:20px;z-index:2;background:var(--surface);border-radius:99px;padding:8px 14px}
 .switcher.open{display:flex}
 .sw-card{flex:none;width:200px;height:320px;background:var(--surface2);border-radius:28px;border:0;padding:16px;box-shadow:none}
-.sw-card h3{font-family:"Space Grotesk",sans-serif;margin:8px 0 4px}
+.sw-card h3{font-family:"Space Grotesk","Inter",system-ui,sans-serif;margin:8px 0 4px}
 /* ---- Motion v0.2 Flat & Vivo: tudo animado, nada parado ---- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.45}}
@@ -320,6 +430,85 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .sw-mem{display:block;width:28px;height:3px;background:var(--surface2);border-radius:99px;margin-top:12px;overflow:hidden}
 .sw-mem i{display:block;height:100%;background:var(--ink2);border-radius:99px}
 /* ---- Tela de bloqueio (ambiente) ---- */
+/* ============ CLIMA (Maze Weather) ============
+         Apresentacao (ref. Noida): cabecalho artistico de circulos flat
+         sobrepostos + condicao + temperatura gigante + faixa de 5 dias.
+         Detalhes (ref. Hagen): temperatura gigante, faixa horaria, grade
+         de detalhes, lua e faixa de 6 dias. Esferas translucidas (ref.
+         1000002978) nos widgets e na tela de bloqueio. Tipografia Maze
+         nas duas telas: Space Grotesk (titulos/numeros) e Inter. */
+      .wx-hero { position: relative; height: 188px; border-radius: 28px; overflow: hidden; background: var(--surface2); }
+      .wx-orb { position: absolute; border-radius: 50%; opacity: .8; }
+      .wx-c-ensolarado .wx-orb:first-child { animation: wx-pulse 3.2s ease-in-out infinite; }
+      @keyframes wx-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+      .wx-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      .wx-fx i { position: absolute; display: block; }
+      .wx-rain i { width: 2px; height: 13px; border-radius: 2px; background: #7FA8E8; animation: wx-rain 1s linear infinite; }
+      @keyframes wx-rain { from { transform: translateY(-16px); } to { transform: translateY(200px); } }
+      .wx-snow i { width: 5px; height: 5px; border-radius: 50%; background: #F4F6F6; animation: wx-snow 3.4s linear infinite; }
+      @keyframes wx-snow { from { transform: translateY(-8px); } to { transform: translateY(200px); } }
+      .wx-stars i { width: 3px; height: 3px; border-radius: 50%; background: #F4F6F6; animation: wx-tw 2.6s ease-in-out infinite; }
+      @keyframes wx-tw { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+      .wx-pres-body { padding: 14px 4px 0; }
+      .wx-city { margin: 0; font: 600 14px "Inter", system-ui, sans-serif; color: var(--ink2); display: flex; align-items: center; gap: 5px; }
+      .wx-city svg { width: 14px; height: 14px; }
+      .wx-upd { margin: 3px 0 0; font-size: 11.5px; color: var(--ink2); }
+      .wx-cond { margin: 8px 0 0; font: 700 26px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.01em; }
+      .wx-temp { margin: 0; font: 700 76px/1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      .wx-minmax { margin: 6px 0 0; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+      .wx-chips { display: flex; gap: 6px; overflow-x: auto; padding: 14px 2px 4px; scrollbar-width: none; }
+      .wx-chips::-webkit-scrollbar { display: none; }
+      .wx-chip { flex: none; border: 0; background: var(--surface2); color: var(--ink2); border-radius: 999px; padding: 8px 12px; font: 600 12px "Inter", system-ui, sans-serif; cursor: pointer; }
+      .wx-chip.on { background: var(--accent); color: var(--on-accent); }
+      .wx-days { display: flex; gap: 6px; margin-top: 10px; }
+      .wx-day { flex: 1; min-width: 0; background: var(--surface2); border-radius: 16px; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .wx-day b { font: 600 11.5px "Inter", system-ui, sans-serif; }
+      .wx-day span { font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+      .wx-day svg { width: 30px; height: 30px; }
+      .wx-back { border: 0; background: none; cursor: pointer; font: 600 13px "Inter", system-ui, sans-serif; color: var(--ink2); padding: 6px 0 10px; }
+      .wx-det-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .wx-det-glyph svg { width: 44px; height: 44px; }
+      .wx-date { margin: 3px 0 0; font-size: 12.5px; color: var(--ink2); text-transform: capitalize; }
+      .wx-det-temp { margin: 6px 0 0; font: 700 88px/1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      .wx-det-cond { margin: 6px 0 0; font-size: 13.5px; color: var(--ink2); }
+      .wx-hourly { display: flex; gap: 6px; overflow-x: auto; margin-top: 16px; padding-bottom: 2px; scrollbar-width: none; }
+      .wx-hourly::-webkit-scrollbar { display: none; }
+      .wx-hour { flex: none; width: 56px; background: var(--surface2); border-radius: 14px; padding: 9px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .wx-hour b { font: 600 11px "Inter", system-ui, sans-serif; color: var(--ink2); }
+      .wx-hour span { font: 700 13px "Space Grotesk", "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+      .wx-hour svg { width: 26px; height: 26px; }
+      .wx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+      .wx-cell { background: var(--surface2); border-radius: 16px; padding: 11px 12px; }
+      .wx-cell b { display: block; font: 600 11.5px "Inter", system-ui, sans-serif; color: var(--ink2); }
+      .wx-cell span { display: block; margin-top: 3px; font: 700 15px "Space Grotesk", "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+      .wx-moon { margin-top: 14px; background: var(--surface2); border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+      .wx-moon svg { width: 44px; height: 44px; flex: none; }
+      .wx-moon b { display: block; font: 700 14px "Space Grotesk", "Inter", system-ui, sans-serif; }
+      .wx-moon span { display: block; font-size: 12px; color: var(--ink2); margin-top: 2px; }
+      .wx-forecast { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+      .wx-frow { display: flex; align-items: center; gap: 10px; background: var(--surface2); border-radius: 14px; padding: 8px 12px; }
+      .wx-frow b { font: 600 12.5px "Inter", system-ui, sans-serif; width: 74px; flex: none; }
+      .wx-frow svg { width: 26px; height: 26px; flex: none; }
+      .wx-frow span { margin-left: auto; font: 600 12.5px "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+      .wx-src { margin: 12px 0 0; font-size: 11px; color: var(--ink2); text-align: center; }
+      .wx-root.wx-night .wx-det { background: #111214; color: #EEF1F2; border-radius: 28px; padding: 14px; margin: 0 -4px; }
+      .wx-root.wx-night .wx-det .wx-city, .wx-root.wx-night .wx-det .wx-date, .wx-root.wx-night .wx-det .wx-det-cond { color: #C4C8C8; }
+      .wx-root.wx-night .wx-det .wx-hour, .wx-root.wx-night .wx-det .wx-cell, .wx-root.wx-night .wx-det .wx-moon, .wx-root.wx-night .wx-det .wx-frow { background: #1D1F21; }
+      .wx-root.wx-night .wx-det .wx-hour b, .wx-root.wx-night .wx-det .wx-cell b { color: #9AA0A3; }
+      .wx-root.wx-night .wx-det .wx-moon span { color: #9AA0A3; }
+      .wx-w-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+      .wx-w-ic { flex: none; display: flex; }
+      .wx-w-ic svg { width: 44px; height: 44px; }
+      .wx-w-temp { font: 700 44px/1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+      .wx-w-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .wx-w-info b { font: 700 14px "Space Grotesk", "Inter", system-ui, sans-serif; }
+      .wx-w-info span { font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+
+      .lock-weather { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; color: rgba(255,255,255,.92); font: 600 13px "Inter", system-ui, sans-serif; min-height: 26px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+      .lock-weather[hidden] { display: none; }
+      .lock-weather svg { width: 26px; height: 26px; flex: none; }
+      .lock-weather .lw-temp { font: 700 16px "Space Grotesk", "Inter", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+      .lock-weather .lw-cond { opacity: .85; }
 .lockscreen{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);transition:transform .45s cubic-bezier(.32,.72,.35,1)}
 .lockscreen.off{transform:translateY(-102%);pointer-events:none}
 .lock-wall{position:absolute;inset:0}
@@ -327,12 +516,12 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .lock-scrim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.30),transparent 42%,transparent 62%,rgba(0,0,0,.18));pointer-events:none}
 .lock-status{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top, 0px)) 22px 0;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.3)}
 .lock-status .icons{display:flex;gap:6px;align-items:center}
-.lock-clock{position:relative;z-index:2;padding:18px 22px 0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
-.lock-clock .t{font-family:"Space Grotesk",sans-serif;font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.lock-clock{position:relative;z-index:2;padding:18px 22px 0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);text-align:center}
+.lock-clock .t{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:64px;font-weight:700;letter-spacing:-.02em;line-height:1}
 .lock-clock .d{font-size:14px;margin:0 0 2px;opacity:.92}
 .lock-ncards{position:relative;z-index:2;display:flex;flex-direction:column;gap:8px;margin:16px 14px 0}
-.lock-ncard{display:flex;gap:10px;align-items:flex-start;background:rgba(252,250,245,.88);color:#27241E;border-radius:18px;padding:10px 12px;cursor:pointer;touch-action:pan-y;user-select:none;will-change:transform,opacity}
-.lock-ncard .lnc-ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.lock-ncard{display:flex;gap:10px;align-items:flex-start;background:rgba(247,248,248,.92);color:#1D1F21;border-radius:14px;padding:10px 12px;cursor:pointer;touch-action:pan-y;user-select:none;will-change:transform,opacity}
+.lock-ncard .lnc-ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .lock-ncard .lnc-ic svg{width:19px;height:19px}
 .lock-ncard .lnc-body{flex:1;min-width:0}
 .lock-ncard .lnc-top{display:flex;align-items:baseline;gap:8px}
@@ -342,7 +531,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .lock-ncard .lnc-text{font-size:12.5px;line-height:1.45;color:var(--ink2);margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lock-ncard.dismissing{transition:transform .25s ease,opacity .25s ease}
 .lock-bottom{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;margin:0 14px calc(12px + env(safe-area-inset-bottom, 0px))}
-.lock-shortcut{width:52px;height:52px;border-radius:50%;border:0;background:rgba(252,250,245,.85);color:#27241E;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
+.lock-shortcut{width:52px;height:52px;border-radius:50%;border:0;background:rgba(247,248,248,.88);color:#1D1F21;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none}
 .lock-shortcut:active{transform:scale(.9)}
 .lock-bottom .lock-hint{flex:1;margin:0 8px;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .face-ind.unavail{opacity:.35}
@@ -359,12 +548,12 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .bio-prompt{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
 .bio-prompt.show{display:flex}
 .bio-prompt-card{background:var(--bg);border-radius:22px;padding:22px 18px;text-align:center;max-width:300px;width:88%;display:flex;flex-direction:column;align-items:center;gap:8px}
-.bio-prompt-card h3{margin:0;font-family:"Space Grotesk",sans-serif}
+.bio-prompt-card h3{margin:0;font-family:"Space Grotesk","Inter",system-ui,sans-serif}
 .bio-prompt-card p{font-size:13px;color:var(--ink2);margin:0}
 .pw-flow{position:absolute;inset:0;z-index:71;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5)}
 .pw-flow.show{display:flex}
 .pw-flow-card{background:var(--bg);border-radius:22px;padding:22px 18px;text-align:center;max-width:320px;width:88%;display:flex;flex-direction:column;gap:10px}
-.pw-flow-card h3{margin:0;font-family:"Space Grotesk",sans-serif}
+.pw-flow-card h3{margin:0;font-family:"Space Grotesk","Inter",system-ui,sans-serif}
 .pw-flow-card p{font-size:13px;color:var(--ink2);margin:0}
 .pw-flow-card .pw-steps{display:flex;gap:6px}
 .pw-flow-card .pw-steps i{flex:1;height:4px;border-radius:2px;background:var(--surface2)}
@@ -384,15 +573,15 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 @keyframes tickdraw{to{stroke-dashoffset:0}}
 .face-check span{font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .lock-hint{text-align:center;font-size:11px;color:var(--ink2);margin-top:12px}
-.pinpad{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top, 0px)) 22px calc(16px + env(safe-area-inset-bottom, 0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
+.pinpad{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:calc(20px + env(safe-area-inset-top, 0px)) 22px calc(16px + env(safe-area-inset-bottom, 0px));transform:translateY(102%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
 .pinpad.open{transform:none}
-.pinpad h3{margin:0 0 4px;font-family:"Space Grotesk",sans-serif}
+.pinpad h3{margin:0 0 4px;font-family:"Space Grotesk","Inter",system-ui,sans-serif}
 .pinpad .sub{font-size:12px;color:var(--ink2);margin-bottom:14px}
 .pin-dots{display:flex;gap:12px;justify-content:center;margin:18px 0}
 .pin-dots i{width:12px;height:12px;border-radius:50%;background:var(--surface2)}
 .pin-dots i.on{background:var(--ink)}
 .pin-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
-.pin-keys button{height:62px;border-radius:99px;background:var(--surface2);color:var(--ink);font-size:24px;font-family:"Space Grotesk",sans-serif;cursor:pointer}
+.pin-keys button{height:62px;border-radius:99px;background:var(--surface2);color:var(--ink);font-size:24px;font-family:"Space Grotesk","Inter",system-ui,sans-serif;cursor:pointer}
 .pin-keys button:active{background:var(--surface)}
 .pin-pass{width:100%;padding:14px;border-radius:99px;background:var(--surface2);border:0;color:var(--ink);font-size:16px;text-align:center}
 .sensor{position:relative;width:110px;height:110px;border-radius:50%;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;margin:26px auto 12px;overflow:hidden}
@@ -426,25 +615,25 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .off-screen.on{display:block}
 .power{position:absolute;inset:0;z-index:110;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,14,15,.55);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}
 .power.open{display:flex}
-.power-btn{position:relative;width:136px;height:136px;border-radius:50%;background:var(--surface);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;animation:powerpulse 2s ease-in-out infinite}
+.power-btn{position:relative;width:68px;height:68px;border-radius:50%;background:var(--surface);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;animation:powerpulse 2s ease-in-out infinite}
 @keyframes powerpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.power-btn svg.ring{position:absolute;inset:-8px;width:152px;height:152px;transform:rotate(-90deg)}
+.power-btn svg.ring{position:absolute;inset:-4px;width:76px;height:76px;transform:rotate(-90deg)}
 .power-btn svg.ring circle{fill:none;stroke-width:4}
 .power-btn svg.ring .ring-bg{stroke:var(--surface2)}
-.power-btn svg.ring .ring-fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
-.power-label{margin-top:22px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);text-align:center;min-height:20px}
-.power-hint{margin-top:6px;font-size:12px;color:rgba(255,255,255,.75);text-align:center}
+.power-btn svg.ring .ring-fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220}
+.power-label{margin-top:12px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);text-align:center;min-height:20px}
+.power-hint{margin-top:6px;font-size:12px;color:rgba(255,255,255,.75);text-align:center}.power-hint.dim{color:rgba(255,255,255,.5);font-size:11.5px}
 .power-cancel{margin-top:26px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
 .sos{position:absolute;inset:0;z-index:112;background:#160607;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 .sos.open{display:flex}
-.sos h2{font-family:"Space Grotesk",sans-serif;font-size:64px;margin:0;color:#FF5A52;letter-spacing:.02em}
+.sos h2{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:64px;margin:0;color:#FF5A52;letter-spacing:.02em}
 .sos .sos-sub{font-size:15px;font-weight:600;margin-top:4px}
 .sos p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.8);max-width:280px}
-.sos .sos-timer{font-family:"Space Grotesk",sans-serif;font-size:28px;margin:10px 0}
+.sos .sos-timer{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:28px;margin:10px 0}
 .vol{position:absolute;left:0;right:0;bottom:0;z-index:105;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
 .vol.open{transform:none}
-.vol h3{font-family:"Space Grotesk",sans-serif;margin:4px 0 2px;font-size:18px}
-.vol .vol-pct{font-family:"Space Grotesk",sans-serif;font-size:40px;font-weight:700}
+.vol h3{font-family:"Space Grotesk","Inter",system-ui,sans-serif;margin:4px 0 2px;font-size:18px}
+.vol .vol-pct{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:40px;font-weight:700}
 .vol input[type=range]{width:100%;margin:14px 0 6px}
 @media (prefers-reduced-motion: reduce){.boot-maze path{stroke-dashoffset:0}.boot-maze .boot-dia{opacity:1}}
 </style>
@@ -453,6 +642,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <!-- Ícones originais Maze — traço único 2px, grade 24x24, sem preenchimento -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="8.6" cy="9.6" r="1.5" fill="#fff"/><circle cx="15.4" cy="9.6" r="1.5" fill="#fff"/><path d="M8 14.2c1.1 1.3 2.4 2 4 2s2.9-.7 4-2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></symbol>
 <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19v-3M10 19v-6M15 19v-9M20 19v-12"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10a12 12 0 0 1 16 0M7 13.5a7 7 0 0 1 10 0M10 17a3.5 3.5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l10 7-10 7"/><path d="M17 5L7 12l10 7"/></symbol>
@@ -461,6 +651,10 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <symbol id="i-flash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M10 7h4v9a2 2 0 0 1-4 0z"/><path d="M12 18v2.5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 13A8 8 0 1 1 11 5a6.5 6.5 0 0 0 8 8z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 6.5-7 8-4-1.5-7-4-7-8V6z"/><path d="M12 9.5l2 2.5-2 2.5-2-2.5z"/></symbol>
+<symbol id="i-clima" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><circle cx="20" cy="18" r="9" fill="currentColor"/><circle cx="31" cy="30" r="7" fill="currentColor"/><circle cx="20" cy="32" r="6" fill="currentColor"/></g><circle cx="20" cy="18" r="9" fill="currentColor"/><circle cx="31" cy="30" r="7" fill="currentColor"/><circle cx="20" cy="32" r="6" fill="currentColor"/><circle cx="17" cy="15" r="2.4" fill="#fff" opacity=".55"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-check-double" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l3.5 3.5L11 10.5"/><path d="M10 12.5l3.5 3.5L20 9.5"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol>
 <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 13v5h5"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h5l-1 8 8-10h-5z"/></symbol>
@@ -496,11 +690,11 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 </svg>
 
 <div class="phone" id="phone" data-theme="light">
-  <div class="statusbar"><span class="sb-cluster"><span style="display:flex;align-items:center;gap:6px"><span class="live-dot" title="Maze OS vivo"></span><span id="sb-time">09:41</span></span><span class="icons">
+  <div class="statusbar"><span class="sb-left"><span style="display:flex;align-items:center;gap:6px"><span class="live-dot" title="Maze OS vivo"></span><span id="sb-time">09:41</span></span><span class="sb-appicons" id="sb-appicons"></span></span><span class="sb-right"><span class="icons">
     <button class="sb-mini" id="sb-net-btn" aria-label="Detalhes da rede"><svg class="ic16" title="Sinal"><use href="#i-signal"/></svg><span style="font-size:11px;font-weight:700">5G</span><svg class="ic16" title="Wi-Fi"><use href="#i-wifi"/></svg></button>
     <svg class="ic16" id="sb-bt" title="Bluetooth" style="display:none"><use href="#i-bt"/></svg>
     <button class="sb-mini" id="sb-batt-btn" aria-label="Detalhes da bateria"><svg class="ic20" viewBox="0 0 28 14" title="Bateria" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="22" height="10" rx="3"/><rect id="sb-batt-fill" x="3" y="4" width="18" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M25 5v4" stroke-linecap="round"/></svg><span id="sb-batt">100%</span></button>
-  </span></span><button class="sb-power" id="sb-power" aria-label="Botão de energia" title="Botão de energia"><svg class="ic16"><use href="#i-power"/></svg></button></div>
+  </span></span><button class="sb-power" id="sb-power" aria-label="Botão de energia" title="Botão de energia"><svg class="ic16"><use href="#i-power"/></svg></button></span></div>
   <div class="sb-popover" id="sb-popover" role="dialog" aria-label="Detalhes do sistema"></div>
 
   <div class="pages" id="pages">
@@ -508,10 +702,12 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="clock-big" id="clock">09:41</div>
       <div class="date-line" id="dateline">sexta-feira, 4 de dezembro</div>
       <div class="widgets">
-        <div class="widget wide" data-widget="clock"><button class="w-minus" data-remove="clock" aria-label="Remover widget Relógio">−</button><div class="row"><div><div class="big" id="w-clock">09:41</div><div class="sub" id="w-date">Taubaté · 24°C, nublado</div></div><button class="mini-btn icon-btn" id="btn-theme" aria-label="Alternar tema"><svg class="ic16"><use href="#i-moon"/></svg></button></div></div>
+        <div class="widget wide" data-widget="clock"><button class="w-minus" data-remove="clock" aria-label="Remover widget Relógio">−</button><div class="row"><div><div class="big" id="w-clock">09:41</div><div class="sub" id="w-date">Taubaté · 24°C, nublado</div></div><div class="w-daynum"><b id="w-daynum">04</b><span id="w-dayname">sex · dez</span></div><button class="mini-btn icon-btn" id="btn-theme" aria-label="Alternar tema"><svg class="ic16 morph-sun-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><g class="mm-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g><path class="mm-moon" d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg></button></div><div class="w-week" id="w-week"></div></div>
+        <div class="widget wide w-wx" data-widget="wx"><button class="w-minus" data-remove="wx" aria-label="Remover widget Clima">−</button><div class="wxw-top" id="wx-widget"><span class="wxw-ic" id="wxWidgetIcon"></span><div class="wxw-city"><b id="wxWidgetCity">Taubaté</b><span id="wxWidgetCond">Ensolarado</span></div><div class="wxw-temp"><span id="wxWidgetTemp">27</span>°</div><div class="wxw-mm"><span><span id="wxWidgetMax">31°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FC4D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span><span><span id="wxWidgetMin">21°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#21B4E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div></div><div class="wxw-sep"></div><div class="wxw-days" id="wxWidgetDays"></div></div>
+        <div class="widget wide w-timer" data-widget="timer"><button class="w-minus" data-remove="timer" aria-label="Remover widget Timer">−</button><div class="tm-chips"><button class="tm-chip" data-tm-min="5">5 mins</button><button class="tm-chip" data-tm-min="10">10 mins</button><button class="tm-chip on" data-tm-min="20">20 mins</button></div><div class="tm-card"><div class="tm-left"><p class="tm-label">Timer</p><div class="tm-time" id="tmWidgetTime">20:00</div><button class="tm-stop" id="tmWidgetStop">Stop</button></div><div class="tm-ring"><svg viewBox="0 0 120 120"><circle class="tm-track" cx="60" cy="60" r="52"/><circle class="tm-prog" id="tmWidgetRing" cx="60" cy="60" r="52"/></svg><button class="tm-center" id="tmWidgetCenter" aria-label="Iniciar ou pausar o timer"><span class="morph-pp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path class="mpp-play" d="M8 5.5v13l11-6.5z"/><g class="mpp-pause"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></g></svg></span></button></div></div></div>
         <div class="widget" data-widget="batt"><button class="w-minus" data-remove="batt" aria-label="Remover widget Bateria">−</button><div class="big" id="w-batt">100%</div><div class="battery-bar"><div class="battery-fill" id="w-batt-fill" style="width:100%"></div></div><div class="sub" id="w-batt-sub">Carregando</div></div>
-        <div class="widget" data-widget="music"><button class="w-minus" data-remove="music" aria-label="Remover widget Música">−</button><div class="big" style="font-size:16px">Westside 90s</div><div class="sub">Maze Player · faixa 3 de 12</div><div class="progress"><i id="music-prog"></i></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="btn-play">Pausar</button><button class="mini-btn" id="btn-next">Próxima</button></div></div>
-        <div class="widget wide" data-widget="cal"><button class="w-minus" data-remove="cal" aria-label="Remover widget Agenda">−</button><div class="big" style="font-size:18px">Revisão do Maze OS — 15:00</div><div class="sub">Hoje · sem notificações de nuvem, só local</div></div>
+        <div class="widget" data-widget="music"><button class="w-minus" data-remove="music" aria-label="Remover widget Música">−</button><div class="big" style="font-size:16px">Westside 90s</div><div class="sub">Maze Player · faixa 3 de 12</div><div class="progress"><i id="music-prog"></i></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="btn-play"><span class="morph-pp is-playing"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path class="mpp-play" d="M8 5.5v13l11-6.5z"/><g class="mpp-pause"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></g></svg></span><span class="bp-txt">Pausar</span></button><button class="mini-btn" id="btn-next">Próxima</button></div></div>
+        <div class="widget wide" data-widget="cal"><button class="w-minus" data-remove="cal" aria-label="Remover widget Agenda">−</button><div class="row" style="justify-content:space-between"><b>Hoje</b><span class="sub">3 eventos</span></div><div class="cal-agenda"><div class="sa-row"><span class="sa-time">10:00</span><div class="sa-tx"><b>Boot do Maze OS no QEMU</b><span>Emulador ARM64 virt</span></div><span class="sa-dot blue"></span></div><div class="sa-row"><span class="sa-time">15:00</span><div class="sa-tx"><b>Revisão do Maze OS</b><span>Hoje · só local</span></div><span class="sa-dot green"></span></div><div class="sa-row"><span class="sa-time">19:00</span><div class="sa-tx"><b>Aula — Engenharia de Software</b><span>Estácio</span></div><span class="sa-dot red"></span></div></div></div>
       </div>
       <div class="grid" id="grid0"></div>
     </div>
@@ -558,7 +754,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   <div class="indicator" id="indicator"><svg class="ic16" style="width:22px;height:22px;opacity:.85"><use href="#i-maze"/></svg></div>
 
   <div class="hint" id="hint"><b>Maze OS</b> · ↑ Recentes · ← Voltar · ↓ Gaveta <button class="mini-btn" id="hint-ok">Entendi</button></div>
-  <div class="toast" id="toast"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
   <div class="back-peek" id="back-peek"><span style="font-size:24px;font-weight:700">‹</span></div>
   <div class="zone-guide" id="zone-left"></div>
   <div class="zone-guide" id="zone-bottom"></div>
@@ -569,6 +765,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     <div class="lock-status"><svg class="ic16" style="width:20px;height:20px"><use href="#i-maze"/></svg><span class="icons"><svg class="ic16"><use href="#i-wifi"/></svg><span id="lock-batt-top">100%</span></span></div>
     <div class="face-ind" id="face-ind" title="Reconhecimento facial — sempre ativo"><svg class="ic18"><use href="#i-face"/></svg><span class="face-ring"></span></div>
     <div class="lock-clock"><div class="d" id="lock-date">segunda-feira, 4 de dezembro</div><div class="t" id="lock-time">09:41</div></div>
+    <div class="lock-weather" id="lock-weather"></div>
     <div class="lock-ncards" id="lock-ncards" aria-label="Notificações"></div>
     <div style="flex:1"></div>
     <div class="lock-bottom">
@@ -576,7 +773,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="lock-hint" id="lock-hint">Deslize para cima para desbloquear</div>
       <button class="lock-shortcut" id="lock-cam-btn" aria-label="Câmera"><svg class="ic24"><use href="#i-camera"/></svg></button>
     </div>
-    <div class="face-check" id="face-check" hidden><svg viewBox="0 0 72 72"><circle class="fc-ring" cx="36" cy="36" r="30"/><path class="fc-tick" d="M23 37l9 9 17-18"/></svg><span>Rosto reconhecido</span></div>
+    <div class="face-check" id="face-check" hidden><svg viewBox="0 0 72 72"><circle class="fc-ring" cx="36" cy="36" r="30"/><path class="fc-tick" d="M23 37l9 9 17-18"/></svg></div>
     <div class="pinpad secure" id="pinpad">
       <h3 id="pin-title">Digite o PIN</h3>
       <div class="sub" id="pin-sub">Desbloqueio automático ao completar · 3 erros bloqueiam por 15 s</div>
@@ -624,11 +821,11 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   <div class="off-screen" id="off-screen" aria-label="Aparelho desligado — toque para ligar"></div>
   <div class="power" id="power">
     <button class="power-btn" id="power-btn" aria-label="Botão de energia — segure para desligar ou reiniciar">
-      <svg class="ring" viewBox="0 0 152 152"><circle class="ring-bg" cx="76" cy="76" r="70"/><circle class="ring-fg" id="power-ring" cx="76" cy="76" r="70"/></svg>
-      <svg style="width:44px;height:44px"><use href="#i-power"/></svg>
+      <svg class="ring" viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="35"/><circle class="ring-fg" id="power-ring" cx="38" cy="38" r="35"/></svg>
+      <svg style="width:22px;height:22px"><use href="#i-power"/></svg>
     </button>
     <div class="power-label" id="power-label">Segure para desligar</div>
-    <div class="power-hint" id="power-hint">1 s desliga · 5 s reinicia · 5 toques abrem o SOS</div>
+    <div class="power-hint" id="power-hint">1 s — desliga · 5 s — reinicia</div><div class="power-hint dim">5 toques — emergência · 190</div>
     <button class="power-cancel" id="power-cancel">Cancelar</button>
   </div>
   <div class="sos" id="sos">
@@ -660,6 +857,7 @@ const APPS=[
  {id:'contacts',name:'Contatos',icon:'i-user'},
  {id:'camera',name:'Câmera',icon:'i-camera'},
  {id:'gallery',name:'Galeria',icon:'i-gallery'},
+ {id:'clima',name:'Clima',icon:'i-clima'},
  {id:'files',name:'Arquivos',icon:'i-files'},
  {id:'store',name:'Loja Maze',icon:'i-store'},
  {id:'clock',name:'Relógio',icon:'i-clock'},
@@ -708,10 +906,315 @@ function setSafeMargins(p){safePreset=p;safeMargins={...SAFE_PRESETS[p]};documen
 function toggleGuides(btn){showGuides=!showGuides;btn.textContent='Mostrar zonas: '+(showGuides?'ligado':'desligado');renderGuides()}
 /* ---- Tela de bloqueio ---- */
 let locked=true, lockMethod='pin', storedPin='1234', storedPass='maze', pinEntry='', pinAttempts=0, lockBlockedUntil=0, lockWall='praca', faceTimer=0, fingerTimer=0, faceUnlocked=false, faceScanTimer=0, faceSavedFilter=null, powerSavedFilter=null, pinReady=false;
-let lockPrefs={showPrivate:false,showNotifs:true,lockTimeout:30,autoUnlockPin:true,powerLock:'immediate',faceAutoUnlock:false,faceBright:false,storeFinger:false,clock:{font:'grotesk',size:'grande',color:'claro',weight:700}};
+let lockPrefs={showPrivate:false,showNotifs:true,lockTimeout:30,autoUnlockPin:true,powerLock:'immediate',faceAutoUnlock:false,faceBright:false,storeFinger:false,showLockWeather:true,clock:{font:'grotesk',size:'grande',color:'claro',weight:700}};
+      var OWM_PROXY = ""; /* URL do Worker (Cloudflare) do proxy do OpenWeatherMap — a definir após o deploy, ex.: "https://maze-weather-proxy.<subdominio>.workers.dev". Vazio = demonstração local, sem chamada de rede. NUNCA coloque chave de API aqui: a chave vive como segredo no Worker. */
+      var OWM_LAT = -23.03, OWM_LON = -45.55; /* Taubaté, SP */
+      var WX_CONDS = {
+        ensolarado: { label: "Ensolarado", temp: 27, feels: 29, hum: 55, wind: 12, precip: 0, uv: 8, hero: ["#F5B84C", "#F2D38A", "#E8843C"], night: false },
+        parcial: { label: "Parcialmente nublado", temp: 25, feels: 26, hum: 60, wind: 14, precip: 10, uv: 6, hero: ["#F5B84C", "#C9CDD0", "#E8EBEB"], night: false },
+        nublado: { label: "Nublado", temp: 23, feels: 24, hum: 70, wind: 16, precip: 20, uv: 3, hero: ["#9AA0A3", "#C9CDD0", "#767C80"], night: false },
+        chuva: { label: "Chuva", temp: 21, feels: 22, hum: 85, wind: 18, precip: 80, uv: 2, hero: ["#7FA8E8", "#5B7FB8", "#3D5A8A"], night: false },
+        tempestade: { label: "Tempestade", temp: 20, feels: 21, hum: 90, wind: 32, precip: 95, uv: 1, hero: ["#43484C", "#232628", "#5B6B7A"], night: false },
+        neve: { label: "Neve", temp: -2, feels: -5, hum: 80, wind: 10, precip: 60, uv: 1, hero: ["#E8EBEB", "#C9CDD0", "#F4F6F6"], night: false },
+        "chuva-neve": { label: "Chuva com neve", temp: 2, feels: -1, hum: 85, wind: 12, precip: 70, uv: 1, hero: ["#8A7AB8", "#B8A8D8", "#6A5A9A"], night: false },
+        noite: { label: "Noite", temp: 19, feels: 19, hum: 65, wind: 8, precip: 0, uv: 0, hero: ["#232B3D", "#3D4A63", "#17181A"], night: true },
+        crepusculo: { label: "Crepúsculo", temp: 22, feels: 22, hum: 60, wind: 10, precip: 0, uv: 1, hero: ["#7A5A8A", "#C97A8A", "#3D3A5A"], night: true },
+        madrugada: { label: "Madrugada", temp: 17, feels: 17, hum: 70, wind: 6, precip: 0, uv: 0, hero: ["#111214", "#23262B", "#0A0B0C"], night: true },
+        raiar: { label: "Raiar do dia", temp: 18, feels: 18, hum: 75, wind: 7, precip: 0, uv: 1, hero: ["#F2A88A", "#F5D6B8", "#E88A6E"], night: false },
+        desvanecer: { label: "Entardecer", temp: 24, feels: 24, hum: 58, wind: 11, precip: 0, uv: 2, hero: ["#E8843C", "#F2A85C", "#C96A3C"], night: false }
+      };
+      var WX = { cond: "ensolarado", source: "demo", city: "Taubaté", country: "Brasil", temp: 27, feels: 29, hum: 55, pres: 1013, wind: 12, windDir: "SE", vis: 10, uv: 8, precip: 0, sunrise: "05:48", sunset: "18:52", srDate: null, ssDate: null, updated: "Demonstração", hourly: [], daily: [], triedReal: false };
+      function wxHHMM(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+      function wxWindDir(deg) { var dirs = ["N", "NE", "L", "SE", "S", "SO", "O", "NO"]; return dirs[Math.round(deg / 45) % 8]; }
+      function wxUvLabel(uv) { return uv <= 2 ? "Baixo" : uv <= 5 ? "Moderado" : uv <= 7 ? "Alto" : uv <= 10 ? "Muito alto" : "Extremo"; }
+      /* Icones de esferas translucidas sobrepostas (ref. 1000002978):
+         sol/lua + esferas de nuvem, com o indicador de precipitacao
+         abaixo das nuvens (chuva, neve ou os dois). */
+      function wxSphereSvg(cond, size) {
+        size = size || 48;
+        var C = {
+          ensolarado: { sun: [19, 19, 13, "#F5B84C"], small: true },
+          parcial: { sun: [16, 17, 11, "#F5B84C"], small: true, cloud: "#F4F6F6", cloud2: "#D8DBDB" },
+          nublado: { sun: [34, 12, 5, "#F5B84C"], cloud: "#9AA0A3", cloud2: "#C9CDD0" },
+          chuva: { cloud: "#7FA8E8", cloud2: "#A8C4EE", rain: 3 },
+          tempestade: { cloud: "#5B6B7A", cloud2: "#7A8A9A", rain: 4 },
+          neve: { cloud: "#8AA8C8", cloud2: "#C9D8E8", snow: 3 },
+          "chuva-neve": { cloud: "#8A7AB8", cloud2: "#B8A8D8", rain: 2, snow: 2 },
+          noite: { sun: [33, 13, 8, "#F2F3F3"], cloud: "#5B6068", cloud2: "#767C80", stars: true },
+          madrugada: { sun: [33, 13, 8, "#D8DBDB"], cloud: "#34373B", cloud2: "#45494E", stars: true },
+          crepusculo: { sun: [18, 20, 10, "#C97A8A"], cloud: "#7A5A8A", cloud2: "#9A7AAA" },
+          raiar: { sun: [18, 20, 11, "#F2A88A"], cloud: "#F5D6B8", cloud2: "#E8C4A8" },
+          desvanecer: { sun: [18, 20, 11, "#E8843C"], cloud: "#C96A3C", cloud2: "#E8A868" }
+        };
+        var c = C[cond] || C.ensolarado;
+        var cloud = c.cloud || "#F4F6F6", cloud2 = c.cloud2 || "#C9CDD0";
+        var inner = "";
+        if (c.stars) inner += '<circle cx="8" cy="9" r="1.2" fill="#F4F6F6"/><circle cx="13" cy="6" r="1" fill="#F4F6F6"/><circle cx="42" cy="7" r="1" fill="#F4F6F6"/>';
+        if (c.sun) inner += '<circle cx="' + c.sun[0] + '" cy="' + c.sun[1] + '" r="' + c.sun[2] + '" fill="' + c.sun[3] + '"/>';
+        if (c.small) {
+          inner += '<circle cx="30" cy="33" r="6" fill="' + cloud + '" opacity=".95"/><circle cx="37" cy="31" r="5" fill="' + cloud2 + '" opacity=".95"/><circle cx="25" cy="35" r="4" fill="' + cloud + '" opacity=".95"/>';
+        } else {
+          inner += '<circle cx="15" cy="29" r="8" fill="' + cloud + '" opacity=".92"/><circle cx="26" cy="26" r="10" fill="' + cloud2 + '" opacity=".92"/><circle cx="33" cy="31" r="6" fill="' + cloud + '" opacity=".92"/>';
+        }
+        var i, x;
+        for (i = 0; i < (c.rain || 0); i++) { x = 14 + i * 7; inner += '<line x1="' + x + '" y1="42" x2="' + (x - 3) + '" y2="48" stroke="#7FA8E8" stroke-width="2" stroke-linecap="round"/>'; }
+        for (i = 0; i < (c.snow || 0); i++) { x = 15 + i * 8; inner += '<rect x="' + (x - 1) + '" y="42" width="2" height="5" rx="1" fill="#F4F6F6"/>'; }
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" aria-hidden="true">' + inner + '</svg>';
+      }
+      /* Cabecalho artistico (ref. Noida): circulos flat sobrepostos com
+         as cores da condicao + efeito animado (chuva, neve, estrelas). */
+      function wxHeroInner(cond) {
+        var c = WX_CONDS[cond] || WX_CONDS.ensolarado;
+        var pos = [[-10, -16, 62], [48, -8, 46], [16, 42, 54], [64, 34, 34]];
+        var orbs = c.hero.map(function (col, i) {
+          var p = pos[i] || [10, 10, 40];
+          return '<i class="wx-orb" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;aspect-ratio:1;background:' + col + '"></i>';
+        }).join("");
+        var fx = "", i;
+        if (cond === "chuva" || cond === "tempestade") {
+          var drops = "";
+          for (i = 0; i < 14; i++) drops += '<i style="left:' + (4 + i * 6.5) + '%;animation-delay:-' + (i % 5) * 0.2 + 's"></i>';
+          fx = '<div class="wx-fx wx-rain">' + drops + '</div>';
+        } else if (cond === "neve") {
+          var flakes = "";
+          for (i = 0; i < 12; i++) flakes += '<i style="left:' + (4 + i * 7.5) + '%;animation-delay:-' + (i % 6) * 0.5 + 's"></i>';
+          fx = '<div class="wx-fx wx-snow">' + flakes + '</div>';
+        } else if (cond === "noite" || cond === "madrugada") {
+          var stars = "";
+          for (i = 0; i < 16; i++) stars += '<i style="left:' + ((i * 37) % 92 + 4) + '%;top:' + ((i * 53) % 70 + 6) + '%;animation-delay:-' + (i % 5) * 0.5 + 's"></i>';
+          fx = '<div class="wx-fx wx-stars">' + stars + '</div>';
+        }
+        return orbs + fx;
+      }
+      /* Fase lunar calculada a partir da data (mes sinodico 29,53 d a
+         partir da lua nova de 2000-01-06). */
+      function wxMoon(now) {
+        var syn = 29.530588853;
+        var known = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+        var age = ((now.getTime() / 86400000 - known) % syn + syn) % syn;
+        var illum = Math.round((1 - Math.cos(2 * Math.PI * age / syn)) / 2 * 100);
+        var names = ["Nova", "Crescente", "Quarto crescente", "Gibosa crescente", "Cheia", "Gibosa minguante", "Quarto minguante", "Minguante"];
+        var idx = Math.floor(((age / syn) * 8 + 0.5)) % 8;
+        var toFull = ((14.77 - age) % syn + syn) % syn;
+        var toNew = ((syn - age) % syn + syn) % syn;
+        return { age: age, illum: illum, name: names[idx], nextFull: new Date(now.getTime() + toFull * 86400000), nextNew: new Date(now.getTime() + toNew * 86400000) };
+      }
+      function wxMoonSvg(age, size) {
+        size = size || 44;
+        var th = 2 * Math.PI * age / 29.530588853;
+        var off = 18 * (1 - Math.cos(th));
+        var cx = age < 14.77 ? 24 - off : 24 + off;
+        return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="wxMoonClip"><circle cx="24" cy="24" r="18"/></clipPath></defs><circle cx="24" cy="24" r="18" fill="#E8EBEB"/><circle cx="' + cx.toFixed(1) + '" cy="24" r="18" fill="#767C80" clip-path="url(#wxMoonClip)"/></svg>';
+      }
+      /* UV estimado localmente (a API gratuita nao devolve UV): 0 a noite;
+         de dia, base 9 no meio-dia solar, escalado pela elevacao do sol e
+         pela nebulosidade da condicao. */
+      function wxUvEstimate(cond, now, sr, ss) {
+        var t = now.getTime();
+        if (!sr || !ss || t < sr.getTime() || t > ss.getTime()) return 0;
+        var frac = (t - sr.getTime()) / (ss.getTime() - sr.getTime());
+        var elev = Math.sin(Math.PI * frac);
+        var cloud = { ensolarado: 1, parcial: .85, nublado: .55, chuva: .3, tempestade: .2, neve: .5, noite: 0, crepusculo: .25, madrugada: 0, raiar: .35, desvanecer: .4, "chuva-neve": .35 }[cond];
+        if (cloud == null) cloud = .7;
+        return Math.max(0, Math.round(9 * elev * cloud));
+      }
+      /* Codigo de condicao do OpenWeatherMap -> condicao Maze. */
+      function wxFromOwmId(id, isDay) {
+        if (id >= 200 && id < 300) return "tempestade";
+        if (id >= 300 && id < 400) return "chuva";
+        if (id >= 500 && id < 600) return id >= 502 ? "tempestade" : "chuva";
+        if (id >= 600 && id < 700) return (id === 611 || id === 612 || id === 613 || id === 615 || id === 616) ? "chuva-neve" : "neve";
+        if (id >= 700 && id < 800) return "nublado";
+        if (id === 800) return isDay ? "ensolarado" : "noite";
+        if (id === 801 || id === 802) return "parcial";
+        return "nublado";
+      }
+      /* Momentos do dia (só valem com ceu limpo/nublado): raiar do dia,
+         entardecer, crepusculo, noite e madrugada. Chuva, tempestade e
+         neve sempre vencem o horario. */
+      function wxTimeCond(base, now, sr, ss) {
+        if (["tempestade", "chuva", "neve", "chuva-neve"].indexOf(base) !== -1) return base;
+        var t = now.getTime(), m = 60000;
+        if (t >= sr.getTime() - 30 * m && t <= sr.getTime() + 45 * m) return "raiar";
+        if (t >= ss.getTime() - 45 * m && t <= ss.getTime()) return "desvanecer";
+        if (t > ss.getTime() && t <= ss.getTime() + 60 * m) return "crepusculo";
+        var h = now.getHours();
+        if (t < sr.getTime() || t > ss.getTime()) return (h >= 0 && h < 5) ? "madrugada" : "noite";
+        return base;
+      }
+      function wxDemoSeries(cond) {
+        var now = new Date();
+        var hourly = [];
+        for (var i = 0; i < 7; i++) {
+          var h = new Date(now.getTime() + i * 3600000);
+          hourly.push({ h: i === 0 ? "Agora" : wxHHMM(h), t: WX_CONDS[cond].temp + Math.round(Math.sin(i / 2) * 2) - (i > 4 ? 1 : 0), cond: cond });
+        }
+        var seq = ["ensolarado", "parcial", "nublado", "chuva", "ensolarado", "tempestade"];
+        var start = seq.indexOf(cond); if (start === -1) start = 0;
+        var days = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+        var daily = [];
+        for (var d = 0; d < 6; d++) {
+          var dt = new Date(now.getTime() + d * 86400000);
+          var dc = seq[(start + d) % seq.length];
+          var c2 = WX_CONDS[dc];
+          daily.push({ d: d === 0 ? "Hoje" : days[dt.getDay()], date: dt.getDate() + "/" + (dt.getMonth() + 1), min: c2.temp - 6, max: c2.temp + 2, cond: dc });
+        }
+        return { hourly: hourly, daily: daily };
+      }
+      function wxSetDemo(cond) {
+        var c = WX_CONDS[cond] || WX_CONDS.ensolarado;
+        var now = new Date();
+        var sr = new Date(now); sr.setHours(5, 48, 0, 0);
+        var ss = new Date(now); ss.setHours(18, 52, 0, 0);
+        WX.cond = cond; WX.source = "demo";
+        WX.temp = c.temp; WX.feels = c.feels; WX.hum = c.hum; WX.pres = 1013;
+        WX.wind = c.wind; WX.windDir = "SE"; WX.vis = 10; WX.uv = c.uv; WX.precip = c.precip;
+        WX.sunrise = "05:48"; WX.sunset = "18:52"; WX.srDate = sr; WX.ssDate = ss;
+        WX.updated = "Demonstração — toque numa condição para trocar";
+        var ser = wxDemoSeries(cond);
+        WX.hourly = ser.hourly; WX.daily = ser.daily;
+        wxRender();
+      }
+      function wxApplyOwm(cur, fc) {
+        var now = new Date();
+        var sr = new Date(cur.sys.sunrise * 1000), ss = new Date(cur.sys.sunset * 1000);
+        var isDay = now >= sr && now <= ss;
+        var base = wxFromOwmId(cur.weather[0].id, isDay);
+        WX.cond = wxTimeCond(base, now, sr, ss);
+        WX.source = "owm";
+        WX.city = cur.name || "Taubaté"; WX.country = cur.sys.country || "Brasil";
+        WX.temp = Math.round(cur.main.temp); WX.feels = Math.round(cur.main.feels_like);
+        WX.hum = cur.main.humidity; WX.pres = cur.main.pressure;
+        WX.vis = Math.round((cur.visibility || 10000) / 100) / 10;
+        WX.wind = Math.round((cur.wind.speed || 0) * 3.6); WX.windDir = wxWindDir(cur.wind.deg || 0);
+        WX.sunrise = wxHHMM(sr); WX.sunset = wxHHMM(ss); WX.srDate = sr; WX.ssDate = ss;
+        WX.uv = wxUvEstimate(WX.cond, now, sr, ss);
+        WX.precip = fc.list && fc.list[0] ? Math.round((fc.list[0].pop || 0) * 100) : 0;
+        WX.updated = "OpenWeatherMap · atualizado " + wxHHMM(now);
+        WX.hourly = (fc.list || []).slice(0, 7).map(function (e, i) {
+          var t = new Date(e.dt * 1000);
+          var day = t >= sr && t <= ss;
+          return { h: i === 0 ? "Agora" : wxHHMM(t), t: Math.round(e.main.temp), cond: wxFromOwmId(e.weather[0].id, day) };
+        });
+        var byDay = {};
+        (fc.list || []).forEach(function (e) {
+          var t = new Date(e.dt * 1000);
+          var k = t.getFullYear() + "-" + (t.getMonth() + 1) + "-" + t.getDate();
+          if (!byDay[k]) byDay[k] = { dt: t, min: 99, max: -99, ids: {} };
+          byDay[k].min = Math.min(byDay[k].min, e.main.temp_min);
+          byDay[k].max = Math.max(byDay[k].max, e.main.temp_max);
+          var id = e.weather[0].id; byDay[k].ids[id] = (byDay[k].ids[id] || 0) + 1;
+        });
+        var days = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+        WX.daily = Object.keys(byDay).sort().slice(0, 6).map(function (k, i) {
+          var g = byDay[k];
+          var top = Object.keys(g.ids).sort(function (a, b) { return g.ids[b] - g.ids[a]; })[0];
+          return { d: i === 0 ? "Hoje" : days[g.dt.getDay()], date: g.dt.getDate() + "/" + (g.dt.getMonth() + 1), min: Math.round(g.min), max: Math.round(g.max), cond: wxFromOwmId(+top, true) };
+        });
+        if (!WX.daily.length) { var ser = wxDemoSeries(WX.cond); WX.daily = ser.daily; }
+        if (!WX.hourly.length) { var ser2 = wxDemoSeries(WX.cond); WX.hourly = ser2.hourly; }
+      }
+      function wxFetchReal(done) {
+        var finished = false;
+        function fin(ok) { if (finished) return; finished = true; done(ok); }
+        if (!window.fetch) { fin(false); return; }
+        if (!OWM_PROXY) { fin(false); return; } /* Sem proxy configurado: demonstração local, sem chamada de rede. */
+        var to = setTimeout(function () { fin(false); }, 6000);
+        var q = "?lat=" + OWM_LAT + "&lon=" + OWM_LON + "&units=metric&lang=pt_br"; /* Sem appid no cliente: o proxy injeta a chave no servidor. */
+        Promise.all([
+          fetch(OWM_PROXY + "/data/2.5/weather" + q).then(function (r) { if (!r.ok) throw new Error("owm weather " + r.status); return r.json(); }),
+          fetch(OWM_PROXY + "/data/2.5/forecast" + q).then(function (r) { if (!r.ok) throw new Error("owm forecast " + r.status); return r.json(); })
+        ]).then(function (res) { clearTimeout(to); wxApplyOwm(res[0], res[1]); fin(true); })
+          .catch(function () { clearTimeout(to); fin(false); });
+      }
+      /* Widget da tela inicial (esferas + temperatura + condicao). */
+      function renderWxWidget() {
+        var ic = $("#wxWidgetIcon"), t = $("#wxWidgetTemp"), c = $("#wxWidgetCond"),
+            city = $("#wxWidgetCity"), mx = $("#wxWidgetMax"), mn = $("#wxWidgetMin");
+        if (!ic || !t) return;
+        ic.innerHTML = wxSphereSvg(WX.cond, 46);
+        t.textContent = String(WX.temp);
+        if (city) city.textContent = WX.city || "Taubaté";
+        if (c) c.textContent = (WX_CONDS[WX.cond] || WX_CONDS.ensolarado).label;
+        if (mx && WX.daily[0]) mx.textContent = WX.daily[0].max + "°";
+        if (mn && WX.daily[0]) mn.textContent = WX.daily[0].min + "°";
+        var dd = $("#wxWidgetDays");
+        if (dd && WX.daily && WX.daily.length) {
+          dd.innerHTML = WX.daily.slice(0, 6).map(function (d, i) {
+            var lbl = d.d === "Hoje" ? "Hoje" : d.d.charAt(0).toUpperCase() + d.d.slice(1);
+            return '<span class="wxd' + (i === 0 ? " on" : "") + '">' + lbl + wxSphereSvg(d.cond, 24) + "<b>" + d.max + "°</b></span>";
+          }).join("");
+        }
+      }
+      /* Faixa de clima na tela de bloqueio (só exibição). */
+      function renderLockWeather() {
+        if (typeof WX === "undefined") return;
+        var el = $("#lock-weather"); if (!el) return;
+        if (!lockPrefs.showLockWeather) { el.hidden = true; return; }
+        el.hidden = false;
+        el.innerHTML = wxSphereSvg(WX.cond, 26) + '<span class="lw-temp">' + WX.temp + '°</span><span class="lw-cond">' + (WX_CONDS[WX.cond] || WX_CONDS.ensolarado).label + ' · Taubaté</span>';
+      }
+      function wxRender() {
+        renderWxWidget();
+        renderLockWeather();
+        var root = $("#wxRoot"); if (!root) return;
+        var c = WX_CONDS[WX.cond] || WX_CONDS.ensolarado;
+        root.classList.toggle("wx-night", !!c.night);
+        var hero = $("#wxHero");
+        if (hero) { hero.className = "wx-hero wx-c-" + WX.cond; hero.innerHTML = wxHeroInner(WX.cond); }
+        var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+        set("wxCity", WX.city + ", " + WX.country);
+        set("wxUpd", WX.updated);
+        set("wxCond", c.label);
+        set("wxTemp", String(WX.temp));
+        set("wxMinMax", WX.daily[0] ? "Mín. " + WX.daily[0].min + "° · Máx. " + WX.daily[0].max + "°" : "");
+        var days = $("#wxDays");
+        if (days) days.innerHTML = WX.daily.slice(0, 5).map(function (d) {
+          return '<div class="wx-day"><b>' + d.d + '</b>' + wxSphereSvg(d.cond, 30) + '<span>' + d.min + '°/' + d.max + '°</span></div>';
+        }).join("");
+        $$("#wxChips .wx-chip").forEach(function (b) { b.classList.toggle("on", b.dataset.wxCond === WX.cond); });
+        var src = document.getElementById("wxSrc");
+        if (src) src.textContent = WX.source === "owm" ? "Fonte: OpenWeatherMap · " + WX.updated : "Demonstração — sem conexão com o OpenWeatherMap. Toque numa condição acima para trocar o tema.";
+        wxRenderDet();
+      }
+      function wxRenderDet() {
+        var det = $("#wxDet"); if (!det || det.hidden) return;
+        var c = WX_CONDS[WX.cond] || WX_CONDS.ensolarado;
+        var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+        set("wxDetCity", WX.city + ", " + WX.country);
+        set("wxDetDate", fmtDay.format(new Date()));
+        var gl = $("#wxDetGlyph"); if (gl) gl.innerHTML = wxSphereSvg(WX.cond, 44);
+        set("wxDetTemp", String(WX.temp));
+        set("wxDetCond", c.label + " · sensação " + WX.feels + "°");
+        var hr = $("#wxHourly");
+        if (hr) hr.innerHTML = WX.hourly.map(function (h) {
+          return '<div class="wx-hour"><b>' + h.h + '</b>' + wxSphereSvg(h.cond, 26) + '<span>' + h.t + '°</span></div>';
+        }).join("");
+        var gr = $("#wxGrid");
+        if (gr) {
+          var cells = [
+            ["Nascer do sol", WX.sunrise], ["Pôr do sol", WX.sunset],
+            ["Sensação térmica", WX.feels + "°"], ["Vento", WX.wind + " km/h " + WX.windDir],
+            ["Umidade", WX.hum + "%"], ["Pressão", WX.pres + " hPa"],
+            ["Visibilidade", WX.vis + " km"], ["UV (estimativa)", WX.uv + " · " + wxUvLabel(WX.uv)]
+          ];
+          gr.innerHTML = cells.map(function (cl) { return '<div class="wx-cell"><b>' + cl[0] + '</b><span>' + cl[1] + '</span></div>'; }).join("");
+        }
+        var moon = wxMoon(new Date());
+        var mn = $("#wxMoon");
+        if (mn) {
+          mn.innerHTML = wxMoonSvg(moon.age, 44) + '<div><b>Lua ' + moon.name + '</b><span>Iluminada ' + moon.illum + '% · cheia em ' + moon.nextFull.getDate() + '/' + (moon.nextFull.getMonth() + 1) + ' · nova em ' + moon.nextNew.getDate() + '/' + (moon.nextNew.getMonth() + 1) + '</span></div>';
+        }
+        var fc = $("#wxForecast");
+        if (fc) fc.innerHTML = WX.daily.map(function (d) {
+          return '<div class="wx-frow"><b>' + d.d + ' · ' + d.date + '</b>' + wxSphereSvg(d.cond, 26) + '<span>' + d.min + '° / ' + d.max + '°</span></div>';
+        }).join("");
+      }
+      wxSetDemo("ensolarado");
+
 let masterPass=null;
 let battLevel=100, battCharging=true;
-let protoVersion=22, protoLatestVersion=22; window.__mazeSetLatestVersion=v=>{protoLatestVersion=v;};
+let protoVersion=24, protoLatestVersion=24; window.__mazeSetLatestVersion=v=>{protoLatestVersion=v;};
 let lockMethods={swipe:false,pin:true,pass:false};
 let lockFingers=['Digital 1'], lockFaces=['Rosto 1'];
 let firstUnlock=true, savedLockMethod='pin', afterUnlockApp=null, lockCam=false, lockIdleLast=Date.now();
@@ -742,14 +1245,14 @@ function showFaceCheck(){
   faceUnlocked=true;faceBrightOff();
   const ind=$('#face-ind');if(ind)ind.classList.add('ok');
   const c=$('#face-check');if(c){c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>{c.hidden=true;},1900);}
-  const h=$('#lock-hint');if(h)h.textContent='Rosto reconhecido · arraste para cima para entrar';
   if(lockPrefs.faceAutoUnlock)setTimeout(unlock,600);
 }
 
 function unlock(){if(window.hideKbd)hideKbd();locked=false;pinAttempts=0;faceUnlocked=false;faceBrightOff();lockIdleLast=Date.now();clearTimeout(faceScanTimer);const fc=$('#face-check');if(fc)fc.hidden=true;const fi=$('#face-ind');if(fi)fi.classList.remove('ok');$('#pinpad').classList.remove('open');$('#lockscreen').classList.add('off');if(afterUnlockApp){const a=afterUnlockApp;afterUnlockApp=null;setTimeout(()=>{const app=APPS.find(x=>x.id===a);if(app)openApp(app)},400)}}
 function notifPrio(n){const k=n.app;if(k==='phone')return 0;if(k==='messages')return 1;if(k==='mail')return 2;return 3}
-function renderLock(){const box=$('#lock-ncards');if(!box)return;box.innerHTML='';applyLockClock();if(!lockPrefs.showNotifs)return;const un=NOTIFS.filter(n=>!n.read);const priv=lockPrefs.showPrivate;un.slice().sort((a,b)=>notifPrio(a)-notifPrio(b)).slice(0,4).forEach(n=>{const c=document.createElement('div');c.className='lock-ncard';c.innerHTML=`<span class="lnc-ic"><svg class="ic20"><use href="#${n.icon}"/></svg></span><div class="lnc-body"><div class="lnc-top"><b>${NOTIF_APP_NAMES[n.app]||n.app}</b><span class="lnc-time">${n.time}</span></div>${priv?`<div class="lnc-title">${n.title}</div><div class="lnc-text">${n.body}</div>`:''}</div>`;let sx=0,dx=0,dragging=false;c.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;dragging=false;try{c.setPointerCapture(e.pointerId)}catch(err){}});c.addEventListener('pointermove',e=>{dx=e.clientX-sx;if(Math.abs(dx)>20){dragging=true;e.stopPropagation();c.style.transform=`translateX(${dx}px)`;c.style.opacity=Math.max(.25,1-Math.abs(dx)/220)}});c.addEventListener('pointerup',e=>{e.stopPropagation();if(dragging&&Math.abs(dx)>70){c.classList.add('dismissing');c.style.transform=`translateX(${dx>0?120:-120}%)`;c.style.opacity='0';setTimeout(()=>{n.read=true;renderLock()},240)}else{c.style.transform='';c.style.opacity='';if(!dragging)openPinpad()}});box.appendChild(c)})}
-function applyLockClock(){const el=$('#lock-time');if(!el)return;const c=lockPrefs.clock;el.style.fontFamily=c.font==='inter'?'"Inter",sans-serif':c.font==='mono'?'"IBM Plex Mono",monospace':'"Space Grotesk",sans-serif';el.style.fontSize=c.size==='pequeno'?'48px':c.size==='medio'?'56px':'64px';el.style.color=c.color==='escuro'?'#111214':c.color==='cinza'?'#8A8D91':'#fff';el.style.fontWeight=String(c.weight)}
+function renderSbAppIcons(){const box=$('#sb-appicons');if(!box)return;const un=NOTIFS.filter(n=>!n.read).slice(0,4);box.innerHTML=un.map(n=>'<span class="sb-ai"><svg><use href="#'+n.icon+'"/></svg></span>').join('');}
+function renderLock(){const box=$('#lock-ncards');if(!box)return;box.innerHTML='';applyLockClock();renderLockWeather();renderSbAppIcons();if(!lockPrefs.showNotifs)return;const un=NOTIFS.filter(n=>!n.read);const priv=lockPrefs.showPrivate;un.slice().sort((a,b)=>notifPrio(a)-notifPrio(b)).slice(0,4).forEach(n=>{const c=document.createElement('div');c.className='lock-ncard';c.innerHTML=`<span class="lnc-ic"><svg class="ic20"><use href="#${n.icon}"/></svg></span><div class="lnc-body"><div class="lnc-top"><b>${NOTIF_APP_NAMES[n.app]||n.app}</b><span class="lnc-time">${n.time}</span></div>${priv?`<div class="lnc-title">${n.title}</div><div class="lnc-text">${n.body}</div>`:''}</div>`;let sx=0,dx=0,dragging=false;c.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;dragging=false;try{c.setPointerCapture(e.pointerId)}catch(err){}});c.addEventListener('pointermove',e=>{if(!(e.buttons&1))return;dx=e.clientX-sx;if(Math.abs(dx)>20){dragging=true;e.stopPropagation();c.style.transform=`translateX(${dx}px)`;c.style.opacity=Math.max(.25,1-Math.abs(dx)/220)}});c.addEventListener('pointerup',e=>{e.stopPropagation();if(dragging&&Math.abs(dx)>70){c.classList.add('dismissing');c.style.transform=`translateX(${dx>0?120:-120}%)`;c.style.opacity='0';setTimeout(()=>{n.read=true;renderLock()},240)}else{c.style.transform='';c.style.opacity='';if(!dragging)openPinpad()}});box.appendChild(c)})}
+function applyLockClock(){const el=$('#lock-time');if(!el)return;const c=lockPrefs.clock;el.style.fontFamily=c.font==='inter'?'"Inter",system-ui,sans-serif':c.font==='mono'?'"IBM Plex Mono",monospace':'"Space Grotesk","Inter",system-ui,sans-serif';el.style.fontSize=c.size==='pequeno'?'48px':c.size==='medio'?'56px':'64px';el.style.color=c.color==='escuro'?'#111214':c.color==='cinza'?'#8A8D91':'#fff';el.style.fontWeight=String(c.weight)}
 function clearFirstUnlock(){if(!firstUnlock)return;firstUnlock=false;lockMethod=savedLockMethod||'pin';syncPinUI()}
 function enabledPinMethods(){return ['pin','pass'].filter(m=>lockMethods[m])}
 function syncPinUI(){const f=$('#fp-mini');if(f)f.hidden=!lockFingers.length||firstUnlock;const a=$('#pin-alt');if(a)a.hidden=enabledPinMethods().length<2||firstUnlock;const fi=$('#face-ind');if(fi)fi.style.display=lockFaces.length?'':'none'}
@@ -768,7 +1271,10 @@ function wirePinPanel(m){
 if(m==='pin'){pinEntry='';pinReady=false;$$('#pin-panel [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫'){pinEntry=pinEntry.slice(0,-1)}else if(pinEntry.length<4){pinEntry+=k}$$('#pin-dots i').forEach((d,i)=>d.classList.toggle('on',i<pinEntry.length));if(pinEntry.length===4){if(pinEntry===storedPin){if(firstUnlock){pinEntry='';$$('#pin-dots i').forEach(d=>d.classList.remove('on'));toast('Use a senha alfanumérica no primeiro desbloqueio')}else if(lockPrefs.autoUnlockPin){unlock()}else{pinReady=true;const c=$('#pin-confirm');if(c)c.hidden=false;toast('PIN correto')}}else{pinAttempts++;const dots=$('#pin-dots');dots.classList.add('shake');setTimeout(()=>dots.classList.remove('shake'),320);pinEntry='';setTimeout(()=>$$('#pin-dots i').forEach(d=>d.classList.remove('on')),320);if(pinAttempts>=3){pinAttempts=0;lockBlockedUntil=Date.now()+15000;closePinpad();toast('3 tentativas erradas — bloqueado por 15 s')}else toast('PIN incorreto ('+pinAttempts+'/3)')}}});const pc=$('#pin-confirm');if(pc)pc.onclick=()=>{if(pinReady)unlock()}}
 if(m==='pass'){const inp=$('#pin-pass');inp.focus();inp.oninput=()=>{if(inp.value===storedPass&&lockPrefs.autoUnlockPin){clearFirstUnlock();unlock()}};$('#pin-enter').onclick=()=>{if(inp.value===storedPass){clearFirstUnlock();unlock()}else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),320);toast('Senha incorreta')}}}
 }
-function toast(m,err){const t=$('#toast');t.textContent=m;t.className='toast show'+(err?' err':'');setTimeout(()=>t.classList.remove('show'),2200)}
+const TOAST_ICONS={neutral:'i-info',gray:'i-info',blue:'i-bell',green:'i-check-double',yellow:'i-alert',warn:'i-alert',warning:'i-alert',red:'i-ban'};
+/* Toast padrao: 3 s, centro inferior (proximo ao rodape), cartao com icone num quadrado suave, titulo em negrito, subtitulo cinza e X. O X remove na hora, passando por cima do cooldown de 3 s. Tipos: neutral (cinza, info) · blue (concluido, sino) · green (aprovado, duplo check) · yellow (alerta, triangulo) · red (erro/recusado, proibido). Assinatura antiga preservada: toast(m) e toast(m, true) continuam funcionando. */
+function toast(m,kind,sub){let k=(kind===true)?'red':(kind||'gray');if(k==='gray')k='neutral';if(k==='warn'||k==='warning')k='yellow';const el=document.createElement('div');el.className='toast '+k;el.innerHTML=`<span class="t-ic"><svg width="18" height="18"><use href="#${TOAST_ICONS[k]||'i-info'}"/></svg></span><span class="t-tx"><b></b>${sub?'<span></span>':''}</span><button class="t-x" aria-label="Fechar notificação">✕</button>`;el.querySelector('b').textContent=m;if(sub)el.querySelector('.t-tx span').textContent=sub;let timer=null;const kill=()=>{if(timer)clearTimeout(timer);timer=null;el.classList.add('out');setTimeout(()=>el.remove(),300)};el.querySelector('.t-x').onclick=e=>{e.stopPropagation();kill()};$('#toasts').appendChild(el);timer=setTimeout(kill,3000)}
+window.__mazeToast = toast;
 function openPasswordFlow(kind,opts,onDone){
   let ov=$('#pw-flow');
   if(!ov){ov=document.createElement('div');ov.id='pw-flow';ov.className='pw-flow';ov.innerHTML=`<div class="pw-flow-card"><div class="pw-steps" id="pw-flow-steps"><i></i><i></i><i></i></div><h3 id="pw-flow-title"></h3><p id="pw-flow-text"></p><input class="secure" id="pw-flow-input" type="password" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><p id="pw-flow-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:0;text-align:center"></p><button class="btn-primary" id="pw-flow-ok" style="width:100%">Continuar</button><button class="lock-alt" id="pw-flow-cancel">Cancelar</button></div>`;$('#phone').appendChild(ov)}
@@ -801,6 +1307,32 @@ function openPasswordFlow(kind,opts,onDone){
   cancelBtn.onclick=()=>close(false);
   ov.classList.add('show');paint();
 }
+function verifyMasterPassword(done){
+  if(!masterPass){done(true);return;}
+  let ov=$('#master-verify');
+  if(!ov){
+    ov=document.createElement('div');ov.id='master-verify';ov.className='pw-flow';
+    ov.innerHTML='<div class="pw-flow-card"><h3>Digite a senha-mestre</h3><p style="color:var(--ink2);font-size:13px">A senha-mestre protege compras e alterações de segurança. Não há desvio por PIN, digital ou rosto.</p><input class="secure" id="mv-input" type="password" autocomplete="off" placeholder="Senha-mestre" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><p id="mv-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:0;text-align:center"></p><div style="display:flex;gap:8px"><button class="btn-primary" id="mv-ok" style="flex:1">Confirmar</button><button class="mini-btn" id="mv-cancel" style="flex:1">Cancelar</button></div></div>';
+    $('#phone').appendChild(ov);
+  }
+  const inp=$('#mv-input'),msg=$('#mv-msg'),ok=$('#mv-ok'),cancel=$('#mv-cancel');
+  let attempts=0,blockEnd=0,finished=false;
+  const close=v=>{if(finished)return;finished=true;ov.classList.remove('show');done(v);};
+  const tryIt=()=>{
+    if(Date.now()<blockEnd){msg.textContent='Bloqueado por segurança · tente em '+Math.ceil((blockEnd-Date.now())/1000)+' s';return;}
+    if(inp.value===masterPass){close(true);return;}
+    attempts++;
+    if(attempts>=3){blockEnd=Date.now()+15000;msg.textContent='3 tentativas erradas — bloqueado por 15 s';}
+    else msg.textContent='Senha-mestre incorreta · tentativa '+attempts+' de 3';
+    inp.value='';inp.focus();
+  };
+  inp.value='';msg.textContent='';
+  ok.onclick=tryIt;
+  inp.onkeydown=e=>{if(e.key==='Enter')tryIt();};
+  cancel.onclick=()=>close(false);
+  ov.classList.add('show');
+  setTimeout(()=>inp.focus(),200);
+}
 function showBioPrompt(done){let ov=$('#bio-prompt');if(!ov){ov=document.createElement('div');ov.id='bio-prompt';ov.className='bio-prompt';ov.innerHTML=`<div class="bio-prompt-card"><svg class="ic28"><use href="#i-finger"/></svg><h3>Confirme com a digital</h3><p>Toque no sensor para autorizar a compra na Maze Store.</p><button class="fp-mini" id="bio-prompt-btn" style="margin-top:6px"><svg class="ic28"><use href="#i-finger"/></svg></button><button class="lock-alt" id="bio-prompt-cancel">Cancelar</button></div>`;$('#phone').appendChild(ov)}ov.classList.add('show');let finished=false;const close=ok=>{if(finished)return;finished=true;ov.classList.remove('show');done(ok)};const btn=$('#bio-prompt-btn');let t=null;btn.onpointerdown=e=>{e.preventDefault();btn.classList.add('holding');t=setTimeout(()=>{btn.classList.remove('holding');close(true)},900)};btn.onpointerup=()=>{clearTimeout(t);btn.classList.remove('holding')};btn.onpointerleave=()=>{clearTimeout(t);btn.classList.remove('holding')};$('#bio-prompt-cancel').onclick=()=>close(false)}
 let launcher={homeGrid:{c:4,r:5},libGrid:{c:4,r:6},folderGrid:{c:3,r:4},lockLayout:false,badges:'dot',swipeDownDrawer:true,landscape:false,addNewApps:false,hideApps:[],mediaPage:false,showAppsIcon:false,appearance:'home+apps',folders:[]};
 let removedWidgets={}, currentFolder=null, editingProto=false;
@@ -831,14 +1363,16 @@ function renderApps(){
   applyLauncher();
 }
 function setPage(n){page=Math.max(0,Math.min(maxPage(),n));['page0','page1','page2'].forEach((id,i)=>{const el=$('#'+id);if(!el)return;el.className='page'+(i===page?'':(i<page?' hidden-left':' hidden-right'))});['dot0','dot1','dot2'].forEach((id,i)=>{const d=$('#'+id);if(d)d.className=i===page?'on':''})}
-function setTheme(t){theme=t;$('#phone').dataset.theme=t;$('#cc-theme').textContent=t==='dark'?'Tema claro':'Tema escuro'}
-function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;const _wc=$('#w-clock');if(_wc)_wc.textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const _wd=$('#w-date');if(_wd)_wd.textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#lock-batt-top').textContent=$('#sb-batt').textContent;if(playing){musicT=(musicT+1)%100;const _mp=$('#music-prog');if(_mp)_mp.style.width=musicT+'%'}if(!locked&&lockPrefs.lockTimeout>0&&Date.now()-lockIdleLast>lockPrefs.lockTimeout*1000)lockPhone();}
+function setTheme(t){theme=t;$('#phone').dataset.theme=t;$('#cc-theme').textContent=t==='dark'?'Tema claro':'Tema escuro';const mm=$('#btn-theme .morph-sun-moon');if(mm)mm.classList.toggle('is-dark',t==='dark')}
+let lastDayProto='';
+function buildWeekProto(now){const el=$('#w-week');if(!el)return;const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay());const letters=['D','S','T','Q','Q','S','S'];let cells='';for(let i=0;i<7;i++){const day=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);cells+=`<i class="${day.getDate()===now.getDate()?'on':''}">${letters[i]}<b>${day.getDate()}</b></i>`}el.innerHTML=cells}
+function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;const _wc=$('#w-clock');if(_wc)_wc.textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const _wd=$('#w-date');if(_wd)_wd.textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';const _ch=$('#clock-hero-time');if(_ch){_ch.textContent=hh+':'+mm;const _fg=$('#clock-ring-fg');if(_fg){const frac=(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400;_fg.style.strokeDashoffset=String(Math.round(490*(1-frac)))}}const _ds=d.toDateString();if(_ds!==lastDayProto){lastDayProto=_ds;const _dn=$('#w-daynum');if(_dn){_dn.textContent=String(d.getDate()).padStart(2,'0');$('#w-dayname').textContent=d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')+' · '+d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}buildWeekProto(d)}$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#lock-batt-top').textContent=$('#sb-batt').textContent;if(playing){musicT=(musicT+1)%100;const _mp=$('#music-prog');if(_mp)_mp.style.width=musicT+'%'}if(!locked&&lockPrefs.lockTimeout>0&&Date.now()-lockIdleLast>lockPrefs.lockTimeout*1000)lockPhone();}
 setInterval(tick,1000);tick();
 function setBatt(p,charging){battLevel=p;battCharging=charging;const _wb=$('#w-batt');if(_wb)_wb.textContent=p+'%';$('#sb-batt').textContent=p+'%';const _wf=$('#w-batt-fill');if(_wf)_wf.style.width=p+'%';$('#sb-batt-fill').setAttribute('width',String(Math.round(18*p/100)));const _ws=$('#w-batt-sub');if(_ws)_ws.textContent=charging?'Carregando':'Na bateria'}
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>setBatt(Math.round(b.level*100),b.charging);b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);u()});
 $('#btn-theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
 $('#cc-theme').onclick=()=>setTheme(theme==='dark'?'light':'dark');
-$('#btn-play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pausar':'Tocar';toast(playing?'Tocando Westside 90s':'Música pausada')};
+$('#btn-play').onclick=e=>{playing=!playing;const b=e.currentTarget;b.querySelector('.bp-txt').textContent=playing?'Pausar':'Tocar';b.querySelector('.morph-pp').classList.toggle('is-playing',playing);toast(playing?'Tocando Westside 90s':'Música pausada')};
 $('#btn-next').onclick=()=>{musicT=0;toast('Próxima faixa')};
 $('#brightness').oninput=e=>{$('#phone').style.filter=`brightness(${e.target.value/100})`};
 $('#hint-ok').onclick=()=>$('#hint').remove();
@@ -864,7 +1398,16 @@ $('#folder-delete-btn').onclick=()=>{if(!currentFolder)return;const name=current
 $('#appsIconBtn').onclick=()=>{if(launcher.appearance==='home-only'){toast('Aparência: apenas a tela inicial');return}setPage(1)};
 function enterEditProto(){if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}editingProto=true;$('#phone').classList.add('editing');toast('Modo de edição — toque em − para remover um widget')}
 function exitEditProto(){editingProto=false;$('#phone').classList.remove('editing')}
-$$('[data-remove]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}const w=document.querySelector(`.widget[data-widget="${btn.dataset.remove}"]`);if(!w)return;const slot=document.createElement('div');slot.className='widget-slot '+(w.classList.contains('wide')?'wide':'');slot.dataset.slotFor=btn.dataset.remove;slot.innerHTML='<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';slot.onclick=()=>{slot.replaceWith(w);delete removedWidgets[btn.dataset.remove];toast('Widget adicionado novamente')};w.replaceWith(slot);removedWidgets[btn.dataset.remove]=w});
+$$('[data-remove]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}const w=document.querySelector(`.widget[data-widget="${btn.dataset.remove}"]`);if(!w)return;const slot=document.createElement('div');slot.className='widget-slot '+(w.classList.contains('wide')?'wide':'');slot.style.height=w.offsetHeight+'px';slot.dataset.slotFor=btn.dataset.remove;slot.innerHTML='<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';slot.onclick=()=>{slot.replaceWith(w);delete removedWidgets[btn.dataset.remove];toast('Widget adicionado novamente')};w.replaceWith(slot);removedWidgets[btn.dataset.remove]=w});
+const _wxw=$('#wx-widget');if(_wxw)_wxw.onclick=()=>openApp(APPS.find(x=>x.id==='clima'));
+    /* Widget Timer (modelo 1000002991_3_k5z0.jpg) */
+    const tmW={total:20*60,left:20*60,timer:null};const TM_CIRC=2*Math.PI*52;
+    const tmFmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    const tmRender=()=>{const t=$('#tmWidgetTime');if(t)t.textContent=tmFmt(tmW.left);const r=$('#tmWidgetRing');if(r)r.style.strokeDashoffset=String(TM_CIRC*(1-(tmW.total?tmW.left/tmW.total:0)));const c=$('#tmWidgetCenter .morph-pp');if(c)c.classList.toggle('is-playing',!!tmW.timer)};
+    $$('.tm-chip').forEach(ch=>ch.onclick=()=>{$$('.tm-chip').forEach(x=>x.classList.toggle('on',x===ch));clearInterval(tmW.timer);tmW.timer=null;tmW.total=tmW.left=+ch.dataset.tmMin*60;tmRender()});
+    $('#tmWidgetCenter').onclick=()=>{if(tmW.timer){clearInterval(tmW.timer);tmW.timer=null;tmRender();return}if(tmW.left<=0)tmW.left=tmW.total;tmW.timer=setInterval(()=>{tmW.left--;tmRender();if(tmW.left<=0){clearInterval(tmW.timer);tmW.timer=null;tmRender();toast('Timer concluído','blue')}},1000);tmRender()};
+    $('#tmWidgetStop').onclick=()=>{clearInterval(tmW.timer);tmW.timer=null;tmW.left=tmW.total;tmRender()};
+    tmRender();
 let cornerTap=null,lpTimerProto=null;
 $('#pages').addEventListener('pointerdown',e=>{cornerTap={x:e.clientX,y:e.clientY,t:Date.now(),target:e.target};lpTimerProto=setTimeout(()=>{if(!locked&&!$('#appview').classList.contains('open')&&cornerTap&&!cornerTap.target.closest('.app,.widget,.dock'))enterEditProto()},560)});
 $('#pages').addEventListener('pointerup',e=>{clearTimeout(lpTimerProto);if(!cornerTap)return;const moved=Math.abs(e.clientX-cornerTap.x)>10||Math.abs(e.clientY-cornerTap.y)>10,dt=Date.now()-cornerTap.t,tg=cornerTap.target;cornerTap=null;if(moved||dt>400)return;if(editingProto){exitEditProto();return}if(locked||$('#appview').classList.contains('open'))return;if(tg.closest('.app,.widget,.dock,.dots'))return;openLauncherPanel()});
@@ -1197,11 +1740,12 @@ function openApp(a){
   recents=[a,...recents.filter(x=>x.id!==a.id)].slice(0,5);
   $('#appview').classList.toggle('cam-full',a.id==='camera');
   $('#app-title').textContent=a.name;const b=$('#app-body');
-  if(a.id==='settings'){b.innerHTML=`<div id="set-main-view"><div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Atualização</h3><p>Verifica se há uma versão nova da interface e aplica sem desinstalar.</p><div style="display:flex;gap:8px;align-items:center"><button class="mini-btn" id="set-check-update" style="flex:1">Verificar atualização</button></div><p id="set-update-status" style="color:var(--ink2);font-size:13px;margin:8px 0 0">Versão atual: v22</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div style="display:flex;gap:8px;margin:10px 0"><button class="mini-btn" id="set-open-lock" style="flex:1">Bloqueio de tela</button><button class="mini-btn" id="set-open-bio" style="flex:1">Biometria</button></div><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="mini-btn" onclick="changePin()" style="flex:1">Alterar PIN</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div><div class="card"><h3>Energia</h3><div class="switch-row"><span style="color:var(--red);font-weight:700">Desligar</span><button class="mini-btn" id="st-power">Abrir</button></div><p>Um só botão: segure 1 s para desligar, 5 s para reiniciar, 5 toques para o SOS.</p></div></div><div id="set-gate-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3 id="set-gate-title">Senha necessária</h3><p id="set-gate-hint" style="color:var(--ink2);font-size:13px">Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.</p><input class="secure" id="set-gate-pass" type="password" placeholder="Senha alfanumérica" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><button class="btn-primary" id="set-gate-ok" style="width:100%;margin-top:10px">Continuar</button><p id="set-gate-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0;text-align:center"></p></div></div><div id="set-lock-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Privacidade do bloqueio de tela</h3><div class="switch-row"><span>Exibir conteúdo privado das notificações com a tela bloqueada</span><div class="switch" data-pref="showPrivate"></div></div><div class="switch-row"><span>Ícones de notificações</span><div class="switch on" data-pref="showNotifs"></div></div></div><div class="card"><h3>Tempo de bloqueio</h3><div class="seg" id="lock-timeout-seg"><button data-to="15">15 s</button><button data-to="30" class="on">30 s</button><button data-to="60">1 min</button><button data-to="120">2 min</button><button data-to="300">5 min</button><button data-to="600">10 min</button><button data-to="1800">30 min</button><button data-to="0">Nunca</button></div><p style="color:var(--ink2);font-size:13px">Trava sozinho após esse tempo sem tocar na tela.</p></div><div class="card"><h3>Opções de segurança</h3><p style="color:var(--ink2);font-size:13px">Método principal</p><div class="seg" id="lock-primary-seg"><button data-seg="pin" class="on">PIN</button><button data-seg="pass">Senha</button><button data-seg="swipe">Deslizar</button></div><div class="switch-row"><span>Deslizar para cima</span><div class="switch" data-pref="mSwipe"></div></div><div class="switch-row"><span>PIN</span><div class="switch on" data-pref="mPin"></div></div><div class="switch-row"><span>Senha alfanumérica</span><div class="switch" data-pref="mSenha"></div></div><div class="switch-row"><span>Desbloquear automaticamente ao inserir PIN ou senha</span><div class="switch on" data-pref="autoUnlockPin"></div></div><p style="color:var(--ink2);font-size:13px">Bloquear ao pressionar o botão power</p><div class="seg" id="power-lock-seg"><button data-seg="immediate" class="on">Imediatamente</button><button data-seg="after5">Após 5 s ao escurecer</button></div><p style="color:var(--ink2);font-size:13px">Limite de tentativas: 3 erros bloqueiam por 15 s.</p></div><div class="card"><h3>Relógio da tela de bloqueio</h3><p style="color:var(--ink2);font-size:13px">Fonte</p><div class="seg" id="clock-font-seg"><button data-seg="grotesk" class="on">Grotesk</button><button data-seg="inter">Inter</button><button data-seg="mono">Mono</button></div><p style="color:var(--ink2);font-size:13px">Tamanho</p><div class="seg" id="clock-size-seg"><button data-seg="pequeno">Pequeno</button><button data-seg="medio">Médio</button><button data-seg="grande" class="on">Grande</button></div><p style="color:var(--ink2);font-size:13px">Cor</p><div class="seg" id="clock-color-seg"><button data-seg="claro" class="on">Claro</button><button data-seg="escuro">Escuro</button><button data-seg="cinza">Cinza</button></div><p style="color:var(--ink2);font-size:13px">Peso</p><div class="seg" id="clock-weight-seg"><button data-seg="300">Fino</button><button data-seg="500">Normal</button><button data-seg="700" class="on">Negrito</button></div></div><div class="card"><h3>Alterar códigos</h3><p style="color:var(--ink2);font-size:13px">Trocar o PIN ou a senha alfanumérica passa pelo fluxo de 3 passos: escolher, confirmar e o alerta obrigatório de 5 s.</p><div style="display:flex;gap:8px"><button class="mini-btn" id="lock-change-pin" style="flex:1">Alterar PIN</button><button class="mini-btn" id="lock-change-pass" style="flex:1">Alterar senha</button></div></div></div><div id="set-bio-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Senha-mestre</h3><p id="bio-master-status" style="color:var(--ink2);font-size:13px">Não definida</p><p style="color:var(--ink2);font-size:13px">A senha-mestre protege TODAS as alterações em Biometria. Ela não desbloqueia o aparelho — o desbloqueio continua com PIN, senha, rosto ou digital. Não existe “esqueci a senha”, recuperação ou redefinição: se perder a senha-mestre, não há como alterar nada em Biometria.</p><button class="btn-primary" id="bio-master-btn" style="width:100%;margin-top:8px">Definir senha-mestre</button></div><div class="card"><h3>Impressões digitais</h3><div id="bio-finger-list"></div><div id="bio-finger-enroll" hidden><div class="enroll-steps" id="bio-finger-steps"><i></i><i></i><i></i></div><p id="bio-finger-step-text" style="color:var(--ink2);font-size:13px">Toque o sensor</p><div style="display:flex;justify-content:center;margin:10px 0"><button class="fp-mini" id="bio-finger-btn" style="margin:0"><svg class="ic28"><use href="#i-finger"/></svg></button></div><p style="color:var(--ink2);font-size:13px;text-align:center">segure o sensor até vibrar</p></div><button class="btn-primary" id="bio-finger-add" style="width:100%;margin-top:10px">Adicionar digital</button><button class="mini-btn" id="bio-finger-remove-all" style="width:100%;margin-top:8px">Remover impressões digitais</button></div><div class="card"><h3>Compras</h3><div class="switch-row"><span>Exigir digital durante compras na Maze Store</span><div class="switch" data-pref="storeFinger"></div></div></div><div class="card"><h3>Reconhecimento facial</h3><div id="bio-face-list"></div><div id="bio-face-enroll" hidden><div class="enroll-steps" id="bio-face-steps"><i></i><i></i><i></i></div><p id="bio-face-step-text" style="color:var(--ink2);font-size:13px">Centralize o rosto no quadro</p><div style="display:flex;justify-content:center;margin:10px 0"><svg width="84" height="84" style="color:var(--ink2)"><use href="#i-face"/></svg></div><p style="color:var(--ink2);font-size:13px;text-align:center">a câmera está validando o rosto…</p></div><button class="btn-primary" id="bio-face-add" style="width:100%;margin-top:10px">Adicionar rosto</button><button class="mini-btn" id="bio-face-remove-all" style="width:100%;margin-top:8px">Remover rosto cadastrado</button><div class="switch-row"><span>Desbloquear automaticamente com o rosto</span><div class="switch" data-pref="faceAutoUnlock"></div></div><div class="switch-row"><span>Aumentar o brilho durante o reconhecimento facial</span><div class="switch" data-pref="faceBright"></div></div></div></div>`;
+  if(a.id==='settings'){b.innerHTML=`<div id="set-main-view"><div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Atualização</h3><p>Verifica se há uma versão nova da interface e aplica sem desinstalar.</p><div style="display:flex;gap:8px;align-items:center"><button class="mini-btn" id="set-check-update" style="flex:1">Verificar atualização</button></div><p id="set-update-status" style="color:var(--ink2);font-size:13px;margin:8px 0 0">Versão atual: v24</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div style="display:flex;gap:8px;margin:10px 0"><button class="mini-btn" id="set-open-lock" style="flex:1">Bloqueio de tela</button><button class="mini-btn" id="set-open-bio" style="flex:1">Biometria</button></div><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="mini-btn" onclick="changePin()" style="flex:1">Alterar PIN</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div><div class="card"><h3>Energia</h3><div class="switch-row"><span style="color:var(--red);font-weight:700">Desligar</span><button class="mini-btn" id="st-power">Abrir</button></div><p>Um só botão: segure 1 s para desligar, 5 s para reiniciar, 5 toques para o SOS.</p></div><div class="card"><h3>Componentes</h3><p style="color:var(--ink2);font-size:13px">Prancha de componentes do sistema — toque para testar os estados.</p><div class="mz-demo-row"><span class="lbl">Checkbox</span><label class="mz-check"><input type="checkbox" checked><span class="mz-box"></span>Marcado</label><label class="mz-check"><input type="checkbox"><span class="mz-box"></span>Vazio</label><label class="mz-check"><input type="checkbox" disabled><span class="mz-box"></span>Desabilitado</label></div><div class="mz-demo-row"><span class="lbl">Rádio</span><label class="mz-radio"><input type="radio" name="mz-demo-radio" checked><span class="mz-box"></span>Marcado</label><label class="mz-radio"><input type="radio" name="mz-demo-radio"><span class="mz-box"></span>Vazio</label><label class="mz-radio"><input type="radio" name="mz-demo-radio2" disabled><span class="mz-box"></span>Desabilitado</label></div><div class="mz-demo-row"><span class="lbl">Toggle</span><div class="switch" id="sw-mz-demo"></div><span style="font-size:13px;color:var(--ink2)">ligado = Corporate</span></div><div class="mz-demo-row"><span class="lbl">Indicadores</span><span class="mz-ind"><span class="mz-dot" style="--ind:var(--corp)"></span>Online</span><span class="mz-ind"><span class="mz-dot" style="--ind:var(--ok-sys)"></span>Ativo</span><span class="mz-ind"><span class="mz-dot" style="--ind:var(--att-sys)"></span>Atenção</span></div><div class="mz-demo-row"><span class="lbl">Avatares</span><span class="mz-avatar">LN</span><span class="mz-avatar" style="--av:var(--xp)">TF</span><span class="mz-avatar" style="--av:var(--c-pink)">SR</span></div><div class="mz-demo-row"><span class="lbl">Link e erro</span><a class="mz-link pill" href="#" onclick="return false">Link</a><span class="mz-error">Error</span></div><div class="mz-demo-row"><span class="lbl">Selos</span><span class="mz-badge"><span class="mz-smile"><svg><use href="#i-smile"/></svg></span>Hello</span><span class="mz-badge b-xp"><span class="mz-smile"><svg><use href="#i-smile"/></svg></span>Hello</span><span class="mz-badge b-ok"><span class="mz-smile"><svg><use href="#i-smile"/></svg></span>Hello</span><span class="mz-badge b-att"><span class="mz-smile"><svg><use href="#i-smile"/></svg></span>Hello</span><span class="mz-badge b-warn"><span class="mz-smile"><svg><use href="#i-smile"/></svg></span>Hello</span></div></div></div><div id="set-gate-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3 id="set-gate-title">Senha necessária</h3><p id="set-gate-hint" style="color:var(--ink2);font-size:13px">Digite a senha alfanumérica para abrir esta seção. O PIN não abre configurações de segurança — nem digital ou rosto.</p><input class="secure" id="set-gate-pass" type="password" placeholder="Senha alfanumérica" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink);text-align:center"><button class="btn-primary" id="set-gate-ok" style="width:100%;margin-top:10px">Continuar</button><p id="set-gate-msg" style="color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0;text-align:center"></p></div></div><div id="set-lock-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Privacidade do bloqueio de tela</h3><div class="switch-row"><span>Exibir conteúdo privado das notificações com a tela bloqueada</span><div class="switch" data-pref="showPrivate"></div></div><div class="switch-row"><span>Ícones de notificações</span><div class="switch on" data-pref="showNotifs"></div></div><div class="switch-row"><span>Mostrar o clima na tela de bloqueio</span><div class="switch on" data-pref="showLockWeather"></div></div></div><div class="card"><h3>Tempo de bloqueio</h3><div class="seg" id="lock-timeout-seg"><button data-to="15">15 s</button><button data-to="30" class="on">30 s</button><button data-to="60">1 min</button><button data-to="120">2 min</button><button data-to="300">5 min</button><button data-to="600">10 min</button><button data-to="1800">30 min</button><button data-to="0">Nunca</button></div><p style="color:var(--ink2);font-size:13px">Trava sozinho após esse tempo sem tocar na tela.</p></div><div class="card"><h3>Opções de segurança</h3><p style="color:var(--ink2);font-size:13px">Método principal</p><div class="seg" id="lock-primary-seg"><button data-seg="pin" class="on">PIN</button><button data-seg="pass">Senha</button><button data-seg="swipe">Deslizar</button></div><div class="switch-row"><span>Deslizar para cima</span><div class="switch" data-pref="mSwipe"></div></div><div class="switch-row"><span>PIN</span><div class="switch on" data-pref="mPin"></div></div><div class="switch-row"><span>Senha alfanumérica</span><div class="switch" data-pref="mSenha"></div></div><div class="switch-row"><span>Desbloquear automaticamente ao inserir PIN ou senha</span><div class="switch on" data-pref="autoUnlockPin"></div></div><p style="color:var(--ink2);font-size:13px">Bloquear ao pressionar o botão power</p><div class="seg" id="power-lock-seg"><button data-seg="immediate" class="on">Imediatamente</button><button data-seg="after5">Após 5 s ao escurecer</button></div><p style="color:var(--ink2);font-size:13px">Limite de tentativas: 3 erros bloqueiam por 15 s.</p></div><div class="card"><h3>Relógio da tela de bloqueio</h3><p style="color:var(--ink2);font-size:13px">Fonte</p><div class="seg" id="clock-font-seg"><button data-seg="grotesk" class="on">Grotesk</button><button data-seg="inter">Inter</button><button data-seg="mono">Mono</button></div><p style="color:var(--ink2);font-size:13px">Tamanho</p><div class="seg" id="clock-size-seg"><button data-seg="pequeno">Pequeno</button><button data-seg="medio">Médio</button><button data-seg="grande" class="on">Grande</button></div><p style="color:var(--ink2);font-size:13px">Cor</p><div class="seg" id="clock-color-seg"><button data-seg="claro" class="on">Claro</button><button data-seg="escuro">Escuro</button><button data-seg="cinza">Cinza</button></div><p style="color:var(--ink2);font-size:13px">Peso</p><div class="seg" id="clock-weight-seg"><button data-seg="300">Fino</button><button data-seg="500">Normal</button><button data-seg="700" class="on">Negrito</button></div></div><div class="card"><h3>Alterar códigos</h3><p style="color:var(--ink2);font-size:13px">Trocar o PIN ou a senha alfanumérica passa pelo fluxo de 3 passos: escolher, confirmar e o alerta obrigatório de 5 s.</p><div style="display:flex;gap:8px"><button class="mini-btn" id="lock-change-pin" style="flex:1">Alterar PIN</button><button class="mini-btn" id="lock-change-pass" style="flex:1">Alterar senha</button></div></div></div><div id="set-bio-view" hidden><button class="mini-btn set-back" data-setback>‹ Ajustes</button><div class="card"><h3>Senha-mestre</h3><p id="bio-master-status" style="color:var(--ink2);font-size:13px">Não definida</p><p style="color:var(--ink2);font-size:13px">A senha-mestre protege TODAS as alterações em Biometria. Ela não desbloqueia o aparelho — o desbloqueio continua com PIN, senha, rosto ou digital. Não existe “esqueci a senha”, recuperação ou redefinição: se perder a senha-mestre, não há como alterar nada em Biometria.</p><button class="btn-primary" id="bio-master-btn" style="width:100%;margin-top:8px">Definir senha-mestre</button></div><div class="card"><h3>Impressões digitais</h3><div id="bio-finger-list"></div><div id="bio-finger-enroll" hidden><div class="enroll-steps" id="bio-finger-steps"><i></i><i></i><i></i></div><p id="bio-finger-step-text" style="color:var(--ink2);font-size:13px">Toque o sensor</p><div style="display:flex;justify-content:center;margin:10px 0"><button class="fp-mini" id="bio-finger-btn" style="margin:0"><svg class="ic28"><use href="#i-finger"/></svg></button></div><p style="color:var(--ink2);font-size:13px;text-align:center">segure o sensor até vibrar</p></div><button class="btn-primary" id="bio-finger-add" style="width:100%;margin-top:10px">Adicionar digital</button><button class="mini-btn" id="bio-finger-remove-all" style="width:100%;margin-top:8px">Remover impressões digitais</button></div><div class="card"><h3>Compras</h3><div class="switch-row"><span>Exigir digital durante compras na Maze Store</span><div class="switch" data-pref="storeFinger"></div></div></div><div class="card"><h3>Reconhecimento facial</h3><div id="bio-face-list"></div><div id="bio-face-enroll" hidden><div class="enroll-steps" id="bio-face-steps"><i></i><i></i><i></i></div><p id="bio-face-step-text" style="color:var(--ink2);font-size:13px">Centralize o rosto no quadro</p><div style="display:flex;justify-content:center;margin:10px 0"><svg width="84" height="84" style="color:var(--ink2)"><use href="#i-face"/></svg></div><p style="color:var(--ink2);font-size:13px;text-align:center">a câmera está validando o rosto…</p></div><button class="btn-primary" id="bio-face-add" style="width:100%;margin-top:10px">Adicionar rosto</button><button class="mini-btn" id="bio-face-remove-all" style="width:100%;margin-top:8px">Remover rosto cadastrado</button><div class="switch-row"><span>Desbloquear automaticamente com o rosto</span><div class="switch" data-pref="faceAutoUnlock"></div></div><div class="switch-row"><span>Aumentar o brilho durante o reconhecimento facial</span><div class="switch" data-pref="faceBright"></div></div></div></div>`;
     $('#sw-theme').onclick=e=>{setTheme(theme==='dark'?'light':'dark');e.target.classList.toggle('on')};
     $('#sw-priv').onclick=e=>{privacy=!privacy;e.target.classList.toggle('on');toast(privacy?'Modo privacidade ligado':'Modo privacidade desligado')};
     $('#sw-kbd').onclick=e=>{kbdOn=!kbdOn;e.target.classList.toggle('on',kbdOn);if(!kbdOn)hideKbd();toast(kbdOn?'Teclado do sistema ligado':'Teclado do sistema desligado')};
     $('#sw-kbdsnd').onclick=e=>{kbdSound=!kbdSound;e.target.classList.toggle('on',kbdSound);toast(kbdSound?'Som das teclas ligado':'Som das teclas desligado')};
+    $('#sw-mz-demo').onclick=e=>{e.target.classList.toggle('on')};
     $('#st-power').onclick=()=>{closeApp();openPower()};
     /* Secoes de seguranca: portao de senha alfanumerica (o PIN nao abre) */
     let gateTarget=null, gateAttempts=0, gateBlockEnd=0, faceEnrollTimer=null;
@@ -1213,9 +1757,9 @@ function openApp(a){
     $('#set-open-lock').onclick=()=>openGate('lock');
     $('#set-open-bio').onclick=()=>openGate('bio');
     $$('[data-setback]').forEach(b=>b.onclick=()=>{if(faceEnrollTimer){clearInterval(faceEnrollTimer);faceEnrollTimer=null;const fe=$('#bio-face-enroll');if(fe)fe.hidden=true}setViews(true,false,false,false)});
-    const prefVal=id=>({showPrivate:lockPrefs.showPrivate,showNotifs:lockPrefs.showNotifs,autoUnlockPin:lockPrefs.autoUnlockPin,storeFinger:lockPrefs.storeFinger,faceAutoUnlock:lockPrefs.faceAutoUnlock,faceBright:lockPrefs.faceBright,mSwipe:lockMethods.swipe,mPin:lockMethods.pin,mSenha:lockMethods.pass})[id];
+    const prefVal=id=>({showPrivate:lockPrefs.showPrivate,showNotifs:lockPrefs.showNotifs,showLockWeather:lockPrefs.showLockWeather,autoUnlockPin:lockPrefs.autoUnlockPin,storeFinger:lockPrefs.storeFinger,faceAutoUnlock:lockPrefs.faceAutoUnlock,faceBright:lockPrefs.faceBright,mSwipe:lockMethods.swipe,mPin:lockMethods.pin,mSenha:lockMethods.pass})[id];
     const syncPrefSwitches=()=>{$$('#app-body [data-pref]').forEach(sw=>sw.classList.toggle('on',!!prefVal(sw.dataset.pref)))};
-    $$('#app-body [data-pref]').forEach(sw=>sw.onclick=()=>{const on=!sw.classList.contains('on');const id=sw.dataset.pref;if(id==='mSwipe'||id==='mPin'||id==='mSenha'){const key={mSwipe:'swipe',mPin:'pin',mSenha:'pass'}[id];const enabled=['pin','pass','swipe'].filter(m=>lockMethods[m]);if(!on&&enabled.length<=1){toast('Ao menos um método precisa ficar habilitado');return}lockMethods[key]=on;if(!on&&lockMethod===key){const first=['pin','pass','swipe'].filter(m=>lockMethods[m])[0];if(first)setLockMethod(first)}syncPinUI();syncLockSegs();sw.classList.toggle('on',on);return}sw.classList.toggle('on',on);if(id==='showPrivate')lockPrefs.showPrivate=on;else if(id==='showNotifs')lockPrefs.showNotifs=on;else if(id==='autoUnlockPin')lockPrefs.autoUnlockPin=on;else if(id==='storeFinger')lockPrefs.storeFinger=on;else if(id==='faceAutoUnlock')lockPrefs.faceAutoUnlock=on;else if(id==='faceBright')lockPrefs.faceBright=on;renderLock()});
+    $$('#app-body [data-pref]').forEach(sw=>sw.onclick=()=>{const on=!sw.classList.contains('on');const id=sw.dataset.pref;if(id==='mSwipe'||id==='mPin'||id==='mSenha'){const key={mSwipe:'swipe',mPin:'pin',mSenha:'pass'}[id];const enabled=['pin','pass','swipe'].filter(m=>lockMethods[m]);if(!on&&enabled.length<=1){toast('Ao menos um método precisa ficar habilitado');return}lockMethods[key]=on;if(!on&&lockMethod===key){const first=['pin','pass','swipe'].filter(m=>lockMethods[m])[0];if(first)setLockMethod(first)}syncPinUI();syncLockSegs();sw.classList.toggle('on',on);return}sw.classList.toggle('on',on);if(id==='showPrivate')lockPrefs.showPrivate=on;else if(id==='showNotifs')lockPrefs.showNotifs=on;else if(id==='showLockWeather')lockPrefs.showLockWeather=on;else if(id==='autoUnlockPin')lockPrefs.autoUnlockPin=on;else if(id==='storeFinger')lockPrefs.storeFinger=on;else if(id==='faceAutoUnlock')lockPrefs.faceAutoUnlock=on;else if(id==='faceBright')lockPrefs.faceBright=on;renderLock()});
     const syncLockSegs=()=>{$$('#lock-timeout-seg [data-to]').forEach(x=>x.classList.toggle('on',+x.dataset.to===lockPrefs.lockTimeout));$$('#lock-primary-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockMethod));$$('#power-lock-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.powerLock));$$('#clock-font-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.font));$$('#clock-size-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.size));$$('#clock-color-seg [data-seg]').forEach(x=>x.classList.toggle('on',x.dataset.seg===lockPrefs.clock.color));$$('#clock-weight-seg [data-seg]').forEach(x=>x.classList.toggle('on',+x.dataset.seg===lockPrefs.clock.weight));syncPrefSwitches()};
     $$('#lock-timeout-seg [data-to]').forEach(x=>x.onclick=()=>{$$('#lock-timeout-seg [data-to]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockPrefs.lockTimeout=+x.dataset.to;lockIdleLast=Date.now();toast('Tempo de bloqueio: '+x.textContent)});
     $$('#lock-primary-seg [data-seg]').forEach(x=>x.onclick=()=>{$$('#lock-primary-seg [data-seg]').forEach(y=>y.classList.remove('on'));x.classList.add('on');lockMethods[x.dataset.seg]=true;setLockMethod(x.dataset.seg);syncLockSegs();toast('Método principal: '+x.textContent)});
@@ -1272,14 +1816,52 @@ function openApp(a){
         }else{updStatus.textContent='Você já está na versão mais recente (v'+protoVersion+')'}
       },800);
     };
-  }else if(a.id==='phone'){b.innerHTML=`<div class="card"><h3>Discar</h3><div style="font-family:'Space Grotesk';font-size:32px;text-align:center;min-height:40px">${dial||'&nbsp;'}</div><div class="dial">${[1,2,3,4,5,6,7,8,9,'*',0,'#'].map(n=>`<button data-d="${n}">${n}</button>`).join('')}</div><button class="btn-primary" id="call" style="width:100%;margin-top:14px">Ligar</button><button class="btn-ghost" id="to-contacts" style="width:100%;margin-top:8px">Contatos</button><p class="err-text" id="dial-err"></p></div>`;
+  }else if(a.id==='clima'){b.innerHTML='<div class="wx-root" id="wxRoot">' +
+            '<div class="wx-pres" id="wxPres">' +
+            '<div class="wx-hero" id="wxHero"></div>' +
+            '<div class="wx-pres-body">' +
+            '<p class="wx-city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="wxCity">Taubaté, Brasil</span></p>' +
+            '<p class="wx-upd" id="wxUpd">Demonstração</p>' +
+            '<p class="wx-cond" id="wxCond">Ensolarado</p>' +
+            '<p class="wx-temp"><span id="wxTemp">27</span>°</p>' +
+            '<p class="wx-minmax" id="wxMinMax">Mín. 21° · Máx. 29°</p>' +
+            '</div>' +
+            '<div class="wx-chips" id="wxChips"></div>' +
+            '<div class="wx-days" id="wxDays"></div>' +
+            '<button class="btn primary block" data-wx-details style="margin-top:14px">Ver detalhes</button>' +
+            '<p class="wx-src" id="wxSrc">Demonstração — sem conexão com o OpenWeatherMap.</p>' +
+            '</div>' +
+            '<div class="wx-det" id="wxDet" hidden>' +
+            '<button class="wx-back" data-wx-back>‹ Apresentação</button>' +
+            '<div class="wx-det-top"><div><p class="wx-city" id="wxDetCity">Taubaté, Brasil</p><p class="wx-date" id="wxDetDate">—</p></div><span class="wx-det-glyph" id="wxDetGlyph"></span></div>' +
+            '<p class="wx-det-temp"><span id="wxDetTemp">27</span>°</p>' +
+            '<p class="wx-det-cond" id="wxDetCond">Ensolarado · sensação 29°</p>' +
+            '<div class="wx-hourly" id="wxHourly"></div>' +
+            '<div class="wx-grid" id="wxGrid"></div>' +
+            '<div class="wx-moon" id="wxMoon"></div>' +
+            '<div class="wx-forecast" id="wxForecast"></div>' +
+            '<button class="btn raised block" data-wx-update style="margin-top:14px">Atualizar dados</button>' +
+            '</div>' +
+            '</div>';
+          var chips = $("#wxChips");
+          if (chips) chips.innerHTML = Object.keys(WX_CONDS).map(function (k) { return '<button class="wx-chip" data-wx-cond="' + k + '">' + WX_CONDS[k].label + '</button>'; }).join("");
+          $$("[data-wx-cond]").forEach(function (b) { b.addEventListener("click", function () { wxSetDemo(b.dataset.wxCond); }); });
+          var det = $("[data-wx-details]");
+          if (det) det.addEventListener("click", function () { $("#wxPres").hidden = true; $("#wxDet").hidden = false; wxRenderDet(); });
+          var back = $("[data-wx-back]");
+          if (back) back.addEventListener("click", function () { $("#wxDet").hidden = true; $("#wxPres").hidden = false; });
+          var upd = $("[data-wx-update]");
+          if (upd) upd.addEventListener("click", function () { toast("Atualizando clima…"); wxFetchReal(function (ok) { wxRender(); toast(ok ? "Clima atualizado (OpenWeatherMap)" : "Sem conexão — mantida a demonstração", !ok); }); });
+          wxRender();
+          if (!WX.triedReal) { WX.triedReal = true; wxFetchReal(function (ok) { if (ok) wxRender(); }); }
+  }else if(a.id==='phone'){b.innerHTML=`<div class="card"><h3>Discar</h3><div style="font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:32px;text-align:center;min-height:40px">${dial||'&nbsp;'}</div><div class="dial">${[1,2,3,4,5,6,7,8,9,'*',0,'#'].map(n=>`<button data-d="${n}">${n}</button>`).join('')}</div><button class="btn-primary" id="call" style="width:100%;margin-top:14px">Ligar</button><button class="btn-ghost" id="to-contacts" style="width:100%;margin-top:8px">Contatos</button><p class="err-text" id="dial-err"></p></div>`;
     $$('#app-body .dial button').forEach(x=>x.onclick=()=>{dial+=x.dataset.d;openApp(a)});
     $('#call').onclick=()=>{if(!dial){$('#dial-err').textContent='Erro: digite um número antes de ligar.';toast('Erro: digite um número.',true)}else toast(`Ligando para ${dial}…`)};
     $('#to-contacts').onclick=()=>openApp(APPS.find(x=>x.id==='contacts'));
   }else if(a.id==='messages'){b.innerHTML=`<div class="card"><h3>Tainara</h3><div class="msg">Oi! Viu a homescreen nova do Maze?</div><div class="msg me">Vi! Ficou limpa demais, só cinza.</div><div class="msg">Depois me mostra os gestos.</div></div><div class="card"><h3>Sara</h3><p>Pai, cadê meu jogo?</p></div>`;
   }else if(a.id==='camera'){b.innerHTML=`<div class="vf" id="vf"><div class="vf-scene" id="vf-scene"><div class="vf-sun"></div><svg class="vf-city" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V70h30V45h25v25h20V30h30v40h25V55h30v15h20V35h35v35h25V50h30v20h25V40h30v30h20V60h30v60z" fill="#14141a"/></svg></div><div class="vf-grid" id="vf-grid" hidden></div><div class="vf-frame" id="vf-frame"></div><div class="vf-focus" id="vf-focus" hidden></div><div class="vf-top"><button class="vf-pill" id="vf-fmt">4K · 60</button><div class="vf-top-r"><button class="vf-ic" id="vf-flash" aria-label="Flash"><svg class="ic20"><use href="#i-flash"/></svg></button><button class="vf-ic" id="vf-night" aria-label="Modo Noite"><svg class="ic20"><use href="#i-moon"/></svg></button></div></div><div class="vf-rec" id="vf-rec" hidden><i></i><span id="vf-rec-t">00:00</span></div><div class="vf-pano" id="vf-pano" hidden><i id="vf-pano-i"></i></div><div class="vf-bottom"><div class="vf-ctl" id="vf-ctl" hidden><div class="vf-ctl-row" id="vf-ctl-row"></div><div class="vf-ctl-opts" id="vf-ctl-opts"></div></div><div class="vf-light" id="vf-light" hidden></div><div class="vf-zoom" id="vf-zoom"></div><div class="vf-modes" id="vf-modes"></div><div class="vf-shoot"><button class="vf-thumb" id="vf-thumb" aria-label="Última foto"><span class="vf-thumb-n" id="vf-thumb-n">12</span></button><button class="vf-shutter" id="vf-shutter" aria-label="Capturar"></button><button class="vf-flip" id="vf-flip" aria-label="Virar câmera"><svg class="ic20"><use href="#i-flip"/></svg></button></div><button class="vf-chev" id="vf-chev">⌃ Controles</button></div><div class="vf-flashfx" id="vf-flashfx" hidden></div></div>`;wireCamera();
   }else if(a.id==='store'){b.innerHTML=APPS.map(x=>`<div class="card"><h3>${x.name}</h3><p>Pacote .mzp · <span class="tag tag-ok">Verificado</span> · 0 permissões por padrão</p><button class="mini-btn">Instalar</button></div>`).join('')+`<p style="color:var(--ink2);font-size:13px">A Loja Maze só instala pacotes .mzp assinados e verificados. Instalação concluída aparece como <span class="tag tag-done">Concluído</span>.</p>`;
-    $$('#app-body .mini-btn').forEach(btn=>btn.onclick=()=>{const finish=()=>{btn.textContent='Instalado';btn.disabled=true;toast('Instalação concluída');if(launcher.addNewApps){const card=btn.closest('.card');const nm=card?card.querySelector('h3'):null;const a=nm?APPS.find(x=>x.name===nm.textContent):null;if(a){launcher.hideApps=launcher.hideApps.filter(x=>x!==a.id);launcher.folders.forEach(f=>{f.apps=f.apps.filter(x=>x!==a.id)});renderApps();toast(a.name+' na tela inicial')}}};if(lockPrefs.storeFinger&&lockFingers.length){showBioPrompt(ok=>{if(ok)finish();else toast('Compra cancelada — digital não confirmada')})}else finish()});
+    $$('#app-body .mini-btn').forEach(btn=>btn.onclick=()=>{const finish=()=>{btn.textContent='Instalado';btn.disabled=true;toast('Instalação concluída');if(launcher.addNewApps){const card=btn.closest('.card');const nm=card?card.querySelector('h3'):null;const a=nm?APPS.find(x=>x.name===nm.textContent):null;if(a){launcher.hideApps=launcher.hideApps.filter(x=>x!==a.id);launcher.folders.forEach(f=>{f.apps=f.apps.filter(x=>x!==a.id)});renderApps();toast(a.name+' na tela inicial')}}};const buy=()=>{if(lockPrefs.storeFinger&&lockFingers.length){showBioPrompt(ok=>{if(ok)finish();else toast('Compra cancelada — digital não confirmada')})}else finish()};if(masterPass){verifyMasterPassword(ok=>{if(ok)buy();else toast('Compra cancelada — senha-mestre não confirmada')})}else buy()});
   }else if(a.id==='browser'){b.innerHTML=`<div class="card"><input type="text" value="maze://inicio" readonly><p style="margin-top:10px">Navegador Maze — sem rastreadores, sem telemetria. Bloqueador ligado por padrão.</p></div><div class="card"><h3>Favoritos</h3><p>NSC Studios · Documentação Maze OS · Loja Maze</p></div>`;
   }else if(a.id==='files'){b.innerHTML=`<div class="card"><h3>launcher.mzp</h3><p>1,7 KB · <span class="tag tag-ok">Verificado</span> <span class="tag tag-done">Instalado</span></p></div><div class="card"><h3>foto-erro.mzp</h3><p><span class="tag tag-err">Erro: assinatura inválida</span> — pacote recusado, não instalado.</p></div><div class="card"><h3>Arquivos locais</h3><p>Documentos, fotos e downloads — tudo criptografado no aparelho.</p></div>`;
   }else if(a.id==='contacts'){b.innerHTML=`<div class="card"><input type="text" id="ct-search" placeholder="Buscar contatos…"><div id="ct-list" style="margin-top:10px"></div></div><button class="btn-primary" id="ct-new" style="width:100%">Novo contato</button>`;
@@ -1289,18 +1871,45 @@ function openApp(a){
     $('#ct-new').onclick=()=>toast('Novo contato — preencha nome e número (protótipo)');
   }else if(a.id==='notes'){b.innerHTML=`<div class="card"><input type="text" id="nt-input" placeholder="Nova nota…"><button class="btn-primary" id="nt-add" style="width:100%;margin-top:8px">Salvar nota</button></div><div id="nt-list"><div class="card"><h3>Ideias Maze OS</h3><p>Gaveta de atalhos, ícones originais, .mzp.</p></div><div class="card"><h3>Lista de compras</h3><p>Café, pão, queijo minas.</p></div></div>`;
     $('#nt-add').onclick=()=>{const v=$('#nt-input').value.trim();if(!v){toast('Erro: escreva a nota primeiro.',true);return}const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${v}</h3><p>Agora mesmo · só local.</p>`;$('#nt-list').prepend(d);$('#nt-input').value='';toast('Nota salva')};
-  }else if(a.id==='recorder'){b.innerHTML=`<div class="card" style="text-align:center"><div style="font-family:'Space Grotesk';font-size:32px" id="rec-time">00:00</div><p id="rec-state">Pronto para gravar · microfone desligado até você tocar</p><button class="btn-primary" id="rec-btn" style="width:100%">● Gravar</button></div><div class="card"><h3>Gravações</h3><p>Ideia do Maze — 00:42 · Reunião NSC — 03:10</p></div>`;
+  }else if(a.id==='recorder'){b.innerHTML=`<div class="card" style="text-align:center"><div style="font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:32px" id="rec-time">00:00</div><p id="rec-state">Pronto para gravar · microfone desligado até você tocar</p><button class="btn-primary" id="rec-btn" style="width:100%">● Gravar</button></div><div class="card"><h3>Gravações</h3><p>Ideia do Maze — 00:42 · Reunião NSC — 03:10</p></div>`;
     let rec=null,sec=0;$('#rec-btn').onclick=e=>{if(rec){clearInterval(rec);rec=null;e.target.textContent='● Gravar';$('#rec-state').textContent='Gravação salva em Arquivos · só local.';toast('Gravação salva')}else{sec=0;e.target.textContent='■ Parar';$('#rec-state').textContent='Gravando… microfone em uso';rec=setInterval(()=>{sec++;$('#rec-time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)}};
-  }else if(a.id==='calendar'){b.innerHTML=`<div class="card"><h3>Dezembro 2026</h3><div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;margin-top:10px"></div></div><div class="card"><h3>Hoje, 4 de dezembro</h3><p><span class="tag tag-done">Concluído</span> Teste do emulador — PASS</p><p style="margin-top:8px">15:00 — Revisão do Maze OS</p></div>`;
-    const g=$('#cal-grid');['D','S','T','Q','Q','S','S'].forEach(d=>{const s=document.createElement('b');s.textContent=d;g.appendChild(s)});for(let d=1;d<=31;d++){const c=document.createElement('span');c.textContent=d;c.style.cssText=d===4?'background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 0;font-weight:700':'padding:6px 0';g.appendChild(c)}
+  }else if(a.id==='calendar'){b.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><button class="mini-btn" id="cal-prev" aria-label="Mês anterior">‹</button><h3 id="cal-title" style="flex:1;text-align:center">Dezembro 2026</h3><button class="mini-btn" id="cal-next" aria-label="Próximo mês">›</button><button class="mini-btn" id="cal-add" style="color:var(--red)">+ Evento</button></div><div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:13px;margin-top:10px"></div></div><div class="card"><h3>Agenda</h3><div id="cal-agenda"></div></div><div class="card"><h3>Novo evento</h3><input id="ev-title" placeholder="Título do evento" style="width:100%;border:0;background:var(--surface2);border-radius:10px;padding:10px 12px;font:400 14px Inter,system-ui,sans-serif;color:var(--ink);outline:none"><input id="ev-when" placeholder="Quando? Ex.: sexta · 15:00" style="width:100%;border:0;background:var(--surface2);border-radius:10px;padding:10px 12px;font:400 14px Inter,system-ui,sans-serif;color:var(--ink);outline:none;margin-top:8px"><button class="mini-btn" id="ev-add" style="margin-top:8px">Adicionar evento</button></div>`;
+    const CAL_EV=[{day:4,mo:11,time:'10:00',title:'Boot do Maze OS no QEMU',sub:'Emulador ARM64 virt'},{day:4,mo:11,time:'13:00 – 18:00',title:'Turno MOBI PHONE',sub:'Bancada · Taubaté'},{day:5,mo:11,time:'19:00',title:'Aula — Engenharia de Software',sub:'Estácio'},{day:8,mo:11,time:'15:00',title:'Revisão do Maze OS',sub:'Protótipo local'}];
+    let calOff=0;
+    const renderCal=()=>{const base=new Date(),d0=new Date(base.getFullYear(),base.getMonth()+calOff,1),y=d0.getFullYear(),m=d0.getMonth(),today=new Date();$('#cal-title').textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(d0);const g=$('#cal-grid');g.innerHTML='';['D','S','T','Q','Q','S','S'].forEach(d=>{const s=document.createElement('b');s.textContent=d;g.appendChild(s)});const first=d0.getDay(),days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();for(let i=first-1;i>=0;i--){const c=document.createElement('span');c.textContent=prev-i;c.style.cssText='opacity:.3;padding:6px 0';g.appendChild(c)}for(let d=1;d<=days;d++){const c=document.createElement('span');c.textContent=d;const isT=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();const hasEv=CAL_EV.some(e=>e.mo===m&&e.day===d);c.style.cssText=(isT?'background:var(--accent);color:var(--on-accent);border-radius:99px;font-weight:700;':'')+'padding:6px 0;position:relative';if(hasEv){const dot=document.createElement('i');dot.style.cssText='position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--red)';c.appendChild(dot)}g.appendChild(c)}const ag=$('#cal-agenda');const evs=CAL_EV.filter(e=>e.mo===m).sort((a,b)=>a.day-b.day||(a.time<b.time?-1:1));ag.innerHTML=evs.length?evs.map(e=>`<div class="ag-row"><b class="ag-day">${String(e.day).padStart(2,'0')}</b><div class="ag-tx"><span class="ag-next">Próximo compromisso</span><b>${e.time}</b><span>${e.title}${e.sub?' · '+e.sub:''}</span></div><span class="ag-chev">›</span></div>`).join(''):'<p style="color:var(--ink2);font-size:13px">Nenhum evento neste mês.</p>'};
+    renderCal();
+    $('#cal-prev').onclick=()=>{calOff--;renderCal()};
+    $('#cal-next').onclick=()=>{calOff++;renderCal()};
+    $('#cal-add').onclick=()=>{const t=$('#ev-title');if(t){t.focus();t.scrollIntoView({block:'center',behavior:'smooth'})}};
+    $('#ev-add').onclick=()=>{const t=$('#ev-title').value.trim();if(!t){toast('Dê um título ao evento',true);return}const w=$('#ev-when').value.trim()||'hoje';const hm=w.match(/(\d{1,2}:\d{2})/);const d0=new Date(new Date().getFullYear(),new Date().getMonth()+calOff,1);CAL_EV.push({day:new Date().getDate(),mo:d0.getMonth(),time:hm?hm[1]:'—',title:t,sub:w});renderCal();$('#ev-title').value='';$('#ev-when').value='';toast('Evento adicionado ao calendário','blue')};
   }else if(a.id==='mail'){b.innerHTML=`<div class="card"><h3>Caixa de entrada</h3><div class="switch-row"><span><b>NSC Studios</b><br><small style="color:var(--ink2)">Build do Maze OS concluído</small></span><span class="tag tag-ok">Novo</span></div><div class="switch-row"><span><b>Tainara</b><br><small style="color:var(--ink2)">Fotos da Sara</small></span><small style="color:var(--ink2)">08:20</small></div></div><button class="btn-primary" style="width:100%">Escrever</button><p style="color:var(--ink2);font-size:13px">Imagens remotas bloqueadas por padrão — anti-rastreamento.</p>`;
-  }else if(a.id==='music'){b.innerHTML=`<div class="card"><h3>Westside 90s</h3><p>Maze Player · faixa 3 de 12</p><div class="progress"><i id="eq-prog"></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="mu-play">Pausar</button><button class="mini-btn" id="mu-next">Próxima</button></div></div><div class="card"><h3>Equalizador</h3>${['60Hz','230Hz','1kHz','4kHz','14kHz'].map(f=>`<label style="font-size:12px;color:var(--ink2)">${f}</label><input type="range" min="-12" max="12" value="0">`).join('')}<p style="margin-top:8px">Pré-ajustes: Plano · Graves · Agudos · Voz</p></div>`;
-    $('#mu-play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pausar':'Tocar'};
+  }else if(a.id==='music'){b.innerHTML=`<div class="card"><h3>Westside 90s</h3><p>Maze Player · faixa 3 de 12</p><div class="progress"><i id="eq-prog"></i></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="mu-play"><span class="morph-pp is-playing"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path class="mpp-play" d="M8 5.5v13l11-6.5z"/><g class="mpp-pause"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></g></svg></span><span class="bp-txt">Pausar</span></button><button class="mini-btn" id="mu-next">Próxima</button></div></div><div class="card"><h3>Equalizador</h3>${['60Hz','230Hz','1kHz','4kHz','14kHz'].map(f=>`<label style="font-size:12px;color:var(--ink2)">${f}</label><input type="range" min="-12" max="12" value="0">`).join('')}<p style="margin-top:8px">Pré-ajustes: Plano · Graves · Agudos · Voz</p></div>`;
+    $('#mu-play').onclick=e=>{playing=!playing;const b=e.currentTarget;b.querySelector('.bp-txt').textContent=playing?'Pausar':'Tocar';b.querySelector('.morph-pp').classList.toggle('is-playing',playing)};
     $('#mu-next').onclick=()=>{musicT=0;toast('Próxima faixa')};
-  }else if(a.id==='clock'){b.innerHTML=`<div class="card"><h3>Alarme — 07:00</h3><p>Seg a sex · som local · <span class="tag tag-ok">Ativo</span></p></div><div class="card"><h3>Cronômetro</h3><div style="font-family:'Space Grotesk';font-size:32px" id="sw-time">00:00.0</div><div class="row" style="margin-top:8px"><button class="mini-btn" id="sw-start">Iniciar</button><button class="mini-btn" id="sw-reset">Zerar</button></div></div><div class="card"><h3>Hora mundial</h3><p>Taubaté 09:41 · São Paulo 09:41 · Lisboa 12:41 · Tóquio 21:41</p></div><div class="card"><h3>Modo sono</h3><p>22:30 – 07:00 · tela escurecida, notificações silenciadas, alarmes ativos.</p></div>`;
+  }else if(a.id==='clock'){b.innerHTML=`<div class="card clock-hero"><div class="clock-ring"><svg viewBox="0 0 168 168"><circle class="ring-bg" cx="84" cy="84" r="78"/><circle class="ring-fg" id="clock-ring-fg" cx="84" cy="84" r="78" stroke-dasharray="490" stroke-dashoffset="490"/></svg><div class="ring-time"><b id="clock-hero-time">--:--</b><span id="clock-hero-sub">—</span></div></div><p style="color:var(--ink2);font-size:12.5px;margin:8px 0 0" id="clock-next-alarm">Próximo alarme 06:30</p></div><div class="card"><h3>Alarmes</h3><div id="alarm-list"><div class="switch-row"><span><b>06:30</b><br><small style="color:var(--ink2)">seg – sex · Trabalho MOBI PHONE</small></span><button class="switch red on" aria-label="Alarme 06:30"></button></div><div class="switch-row"><span><b>18:45</b><br><small style="color:var(--ink2)">seg – qui · Aula Estácio</small></span><button class="switch red on" aria-label="Alarme 18:45"></button></div><div class="switch-row"><span><b>08:00</b><br><small style="color:var(--ink2)">sábado · F1 RC</small></span><button class="switch red" aria-label="Alarme 08:00"></button></div></div><button class="mini-btn" id="alarm-add" style="margin-top:8px">+ Novo alarme</button></div><div class="card" id="alarm-wheel-card" hidden><h3>Novo alarme</h3><div class="wheel-row"><div class="wheel" id="wheel-h"></div><span class="wheel-colon">:</span><div class="wheel" id="wheel-m"></div></div><p style="color:var(--ink2);font-size:12.5px;text-align:center" id="wheel-in">Alarme em —</p><div class="switch-row"><span><b>Melodia</b><br><small style="color:var(--ink2)">som local</small></span><span style="color:var(--ink2);font-size:13px">Melodia 5</span></div><div class="switch-row"><span><b>Fade in</b><br><small style="color:var(--ink2)">aumenta o volume aos poucos</small></span><button class="switch red on" id="wheel-fade" aria-label="Fade in"></button></div><div class="switch-row"><span><b>Vibração</b><br><small style="color:var(--ink2)">vibra ao tocar</small></span><button class="switch red on" id="wheel-vib" aria-label="Vibração"></button></div><div class="row" style="margin-top:10px"><button class="mini-btn" id="wheel-cancel">Cancelar</button><button class="mini-btn" id="wheel-save">Salvar alarme</button></div></div><div class="card"><h3>Cronômetro</h3><div style="font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:32px" id="sw-time">00:00.0</div><div class="row" style="margin-top:8px"><button class="mini-btn" id="sw-start">Iniciar</button><button class="mini-btn" id="sw-reset">Zerar</button></div></div><div class="card"><h3>Temporizador</h3><div style="font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:32px" id="tm-time">05:00</div><div class="row" style="margin-top:8px"><button class="mini-btn" id="tm-start">Iniciar</button><button class="mini-btn" id="tm-reset">Zerar</button></div></div><div class="card"><h3>Contagens</h3><div class="switch-row"><span><b>Ano Novo</b><br><small style="color:var(--ink2)">1º de janeiro de 2027</small></span><b id="cd-newyear">—</b></div></div><div class="card"><h3>Hora mundial</h3><p>Taubaté 09:41 · São Paulo 09:41 · Lisboa 12:41 · Tóquio 21:41</p></div><div class="card"><h3>Modo sono</h3><p>22:30 – 07:00 · tela escurecida, notificações silenciadas, alarmes ativos.</p></div>`;
     let sw=null,swT=0;$('#sw-start').onclick=e=>{if(sw){clearInterval(sw);sw=null;e.target.textContent='Iniciar'}else{e.target.textContent='Parar';sw=setInterval(()=>{swT++;$('#sw-time').textContent='00:'+String(Math.floor(swT/10)).padStart(2,'0')+'.'+(swT%10)},100)}};
     $('#sw-reset').onclick=()=>{if(sw)clearInterval(sw);sw=null;swT=0;$('#sw-time').textContent='00:00.0';$('#sw-start').textContent='Iniciar'};
-  }else if(a.id==='calculator'){b.innerHTML=`<div class="card"><div style="font-family:'Space Grotesk';font-size:32px;text-align:right;min-height:40px" id="calc-disp">0</div><div class="dial">${['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','±','0',',','='].map(n=>`<button data-k="${n}">${n}</button>`).join('')}</div></div><p style="color:var(--ink2);font-size:13px">Calculadora Maze · 0 permissões · científica em paisagem.</p>`;
+    const updateClockHeroP=()=>{const now=new Date();const ht=$('#clock-hero-time');if(ht)ht.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');const hs=$('#clock-hero-sub');if(hs)hs.textContent=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const fg=$('#clock-ring-fg');if(fg){const frac=(now.getHours()*3600+now.getMinutes()*60+now.getSeconds())/86400;fg.style.strokeDashoffset=String(Math.round(490*(1-frac)))}};
+    const updateNextAlarmProto=()=>{const el=$('#clock-next-alarm');if(!el)return;const now=new Date();let best=null;$$('#alarm-list .switch-row').forEach(row=>{const b=row.querySelector('b');if(!b)return;const sw2=row.querySelector('.switch');if(sw2&&!sw2.classList.contains('on'))return;const p=b.textContent.split(':');if(p.length<2)return;const t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1],0);if(t<=now)t.setDate(t.getDate()+1);if(!best||t<best.t)best={t,label:b.textContent}});if(!best){el.textContent='Nenhum alarme ativo';return}const mins=Math.round((best.t-now)/60000);el.textContent='Próximo alarme '+best.label+' · em '+Math.floor(mins/60)+' h '+(mins%60)+' min'};
+    updateClockHeroP();updateNextAlarmProto();
+    const cd=$('#cd-newyear');if(cd){const ny=new Date(2027,0,1),d0=new Date();const days=Math.ceil((ny-new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()))/86400000);cd.textContent=days+(days===1?' dia':' dias')};
+    $$('#alarm-list .switch').forEach(sw2=>sw2.onclick=()=>{sw2.classList.toggle('on');updateNextAlarmProto()});
+    const wheelFillP=(el,n)=>{if(!el)return;el.innerHTML='<i></i><i></i>'+Array.from({length:n},(_,i)=>`<i data-v="${i}">${String(i).padStart(2,'0')}</i>`).join('')+'<i></i><i></i>'};
+    const wH=$('#wheel-h'),wM=$('#wheel-m');wheelFillP(wH,24);wheelFillP(wM,60);
+    const wheelIdxP=el=>{if(!el)return 0;const items=el.querySelectorAll('i[data-v]');return Math.max(0,Math.min(items.length-1,Math.round((el.scrollTop-22)/44)))};
+    const wheelValP=el=>{if(!el)return 0;const items=el.querySelectorAll('i[data-v]');return +items[wheelIdxP(el)].dataset.v};
+    const wheelMarkP=el=>{if(!el)return;const items=el.querySelectorAll('i[data-v]');const idx=wheelIdxP(el);items.forEach((it,i)=>it.classList.toggle('on',i===idx))};
+    const wheelInP=()=>{const now=new Date();const target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),wheelValP(wH),wheelValP(wM),0);if(target<=now)target.setDate(target.getDate()+1);const mins=Math.round((target-now)/60000);const el=$('#wheel-in');if(el)el.textContent='Alarme em '+(Math.floor(mins/60)?Math.floor(mins/60)+' h ':'')+(mins%60)+' min'};
+    let wheelTP=null;const wheelSnapP=el=>{if(!el)return;el.scrollTo({top:wheelIdxP(el)*44+22,behavior:'smooth'});wheelMarkP(el);wheelInP()};
+    [wH,wM].forEach(el=>{if(!el)return;el.addEventListener('scroll',()=>{wheelMarkP(el);if(wheelTP)clearTimeout(wheelTP);wheelTP=setTimeout(()=>wheelSnapP(el),120)})});
+    ['#wheel-fade','#wheel-vib'].forEach(sel=>{const b=$(sel);if(b)b.onclick=()=>b.classList.toggle('on')});
+    $('#alarm-add').onclick=()=>{const card=$('#alarm-wheel-card');if(!card)return;card.hidden=false;card.scrollIntoView({block:'nearest',behavior:'smooth'});if(wH)wH.scrollTop=22+7*44;if(wM)wM.scrollTop=22;wheelMarkP(wH);wheelMarkP(wM);wheelInP()};
+    $('#wheel-cancel').onclick=()=>{$('#alarm-wheel-card').hidden=true};
+    $('#wheel-save').onclick=()=>{const hh=String(wheelValP(wH)).padStart(2,'0'),mm=String(wheelValP(wM)).padStart(2,'0');const list=$('#alarm-list');const row=document.createElement('div');row.className='switch-row';row.innerHTML=`<span><b>${hh}:${mm}</b><br><small style="color:var(--ink2)">todos os dias · Melodia 5</small></span><button class="switch red on" aria-label="Alarme ${hh}:${mm}"></button>`;list.appendChild(row);row.querySelector('.switch').onclick=e=>{e.target.classList.toggle('on');updateNextAlarmProto()};$('#alarm-wheel-card').hidden=true;toast('Alarme salvo para '+hh+':'+mm,'green');updateNextAlarmProto()};
+    let tmLeft=300,tmIv=null;const tmRenderP=()=>{const el=$('#tm-time');if(el)el.textContent=String(Math.floor(tmLeft/60)).padStart(2,'0')+':'+String(tmLeft%60).padStart(2,'0')};
+    $('#tm-start').onclick=e=>{if(tmIv){clearInterval(tmIv);tmIv=null;e.target.textContent='Continuar';return}if(tmLeft<=0)tmLeft=300;e.target.textContent='Pausar';tmIv=setInterval(()=>{tmLeft--;tmRenderP();if(tmLeft<=0){clearInterval(tmIv);tmIv=null;$('#tm-start').textContent='Iniciar';toast('Temporizador concluído','blue')}},1000)};
+    $('#tm-reset').onclick=()=>{if(tmIv)clearInterval(tmIv);tmIv=null;tmLeft=300;tmRenderP();$('#tm-start').textContent='Iniciar'};
+  }else if(a.id==='calculator'){b.innerHTML=`<div class="card"><div style="font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-size:32px;text-align:right;min-height:40px" id="calc-disp">0</div><div class="dial">${['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','±','0',',','='].map(n=>`<button data-k="${n}">${n}</button>`).join('')}</div></div><p style="color:var(--ink2);font-size:13px">Calculadora Maze · 0 permissões · científica em paisagem.</p>`;
     let expr='';$$('#app-body .dial button').forEach(x=>x.onclick=()=>{const k=x.dataset.k;if(k==='C'){expr='';$('#calc-disp').textContent='0'}else if(k==='='){try{const v=Function('return ('+expr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-').replace(/,/g,'.')+')')();$('#calc-disp').textContent=String(v).replace('.',',');expr=String(v)}catch(e){$('#calc-disp').textContent='Erro';expr=''}}else if(k==='±'){expr=expr.startsWith('-')?expr.slice(1):'-'+expr;$('#calc-disp').textContent=expr||'0'}else{expr+=k;$('#calc-disp').textContent=expr}});
   }else if(a.id==='gallery'){b.innerHTML=`<div class="gal"><div class="gal-head"><div class="gal-head-r" style="margin-left:auto"><button class="gal-ic" id="gal-search-btn" aria-label="Buscar">⌕</button><button class="gal-ic" id="gal-density" aria-label="Grade">▦</button><button class="gal-ic" id="gal-more" aria-label="Mais">⋮</button></div></div><div class="gal-search" id="gal-search" hidden><input type="text" id="gal-q" placeholder="Buscar por nome, lugar ou pessoa…"></div><div class="gal-menu" id="gal-menu" hidden><button id="gal-slideshow">Apresentação de slides</button><button id="gal-group">Agrupar semelhantes</button></div><div class="gal-body" id="gal-body"></div><nav class="gal-nav" id="gal-nav"><button data-tab="pics"><svg class="ic20"><use href="#i-gallery"/></svg>Fotos</button><button data-tab="albums"><svg class="ic20"><use href="#i-files"/></svg>Álbuns</button><button data-tab="stories"><svg class="ic20"><use href="#i-play"/></svg>Histórias</button><button data-tab="menu"><svg class="ic20"><use href="#i-menu"/></svg>Menu</button></nav><div class="gal-viewer" id="gal-viewer" hidden><div class="gv-prog" id="gv-prog" hidden></div><div class="gv-photo" id="gv-photo"><div class="gv-img" id="gv-img"></div></div><div class="gv-top" id="gv-top"><button id="gv-back">‹ Voltar</button><div style="display:flex;gap:8px"><button id="gv-fav">♡</button><button id="gv-more">⋮</button></div></div><div class="gv-edit" id="gv-edit" hidden></div><div class="gv-info" id="gv-info" hidden></div><div class="gv-bar" id="gv-bar"><button data-act="fav">Favorito</button><button data-act="edit">Editar</button><button data-act="info">Informações</button><button data-act="share">Compartilhar</button><button data-act="del">Excluir</button></div></div></div>`;wireGallery();
   }else{b.innerHTML=`<div class="card"><h3>${a.name}</h3><p>App Maze em formato .mzp. Esta é a tela inicial do app no protótipo da homescreen.</p></div><button class="btn-primary" onclick="document.querySelector('#app-close').click()">Voltar à homescreen</button>`;}
@@ -1387,7 +1996,7 @@ function playShutdown(next){
 }
 function powerOff(){ closePower(); playShutdown(()=>{ $('#off-screen').classList.add('on'); }); }
 function powerRestart(){ closePower(); playShutdown(()=>{ lockPhone(); startBoot(); }); }
-function setRing(frac){ const c=$('#power-ring'); if(c) c.style.strokeDashoffset=String(440*(1-Math.min(frac,1))); }
+function setRing(frac){ const c=$('#power-ring'); if(c) c.style.strokeDashoffset=String(220*(1-Math.min(frac,1))); }
 function setPowerLabel(t){ const l=$('#power-label'); if(l) l.textContent=t; }
 function armPowerIdle(){ clearTimeout(powerState.idle); powerState.idle=setTimeout(()=>{ if($('#power').classList.contains('open')){ closePower(); lockPhone(); toast('Aparelho bloqueado'); } },POWER_IDLE_MS); }
 function openPower(){ closeDrawer(); const p=$('#power'); p.classList.add('open'); setPowerLabel('Segure para desligar'); setRing(0); powerState.taps=0; armPowerIdle(); }

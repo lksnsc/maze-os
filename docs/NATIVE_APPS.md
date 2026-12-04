@@ -83,6 +83,7 @@ Ver `docs/DESIGN_SYSTEM.md` §9 e a seção “Ícones” no fim deste documento
 - Tudo local por padrão. Sincronização só opt-in, com servidor escolhido pelo usuário.
 - Permissões: nenhuma por padrão (só `notifications` para lembretes).
 - Integração: Notificações, Widgets (próximo compromisso), Relógio (alarmes).
+- **Redesenho v24 (referências `1000002983_15_agn6.jpg` e `1000002984_16_872f.jpg`):** grade mensal com navegação ‹ › (mês atual + anteriores/próximos), hoje em destaque, pontos vermelhos nos dias com eventos; agenda com **dias gigantes verticais** (número em Space Grotesk 38 px) + "Próximo compromisso" + horário + título + chevron vermelho; botão **"+ Evento" vermelho** (foca o formulário); novo evento entra na agenda e marca o ponto na grade.
 
 ## 6. Bloco de notas — `studio.nsc.maze.notes`
 
@@ -140,6 +141,7 @@ Ver `docs/DESIGN_SYSTEM.md` §9 e a seção “Ícones” no fim deste documento
 - Hora mundial com cidades offline (banco local).
 - Permissões: `notifications` (alarmes/lembretes).
 - Integração: Calendário, Modo sono do sistema, Widgets.
+- **Redesenho v24 (referência `1000002985_17_wz8k.jpg`):** relógio gigante com **anel de progresso do dia** (arco vermelho, 168 px) + data + "Próximo alarme · em X h Y min"; alarmes com **toggles vermelhos**; **novo alarme por rodas** (horas 00–23 / minutos 00–59, scroll-snap, "Alarme em X h Y min", Melodia, Volume, Fade in, Vibração); **Contagens** (dias até o Ano Novo, calculado); temporizador e cronômetro mantidos.
 
 ## 12. Email — `studio.nsc.maze.mail`
 
@@ -253,3 +255,23 @@ linguagem do Maze (cinza, sem copiar os ícones da Samsung):
 - Ajustes › Teclado: ligar/desligar o teclado do sistema e o
   som das teclas. O gesto de voltar fecha o teclado antes de
   fechar o app.
+
+## Clima — `studio.nsc.maze.weather` (adicionado 2026-12-04, v23)
+
+App de sistema + widget + faixa na tela de bloqueio. 100% dinâmico:
+12 condições com tema visual e efeitos animados próprios
+(sol/verão, tempestade, neve, noite, crepúsculo, madrugada, raiar
+do dia, desvanecer), seletor de condição para demonstração, itens
+técnicos (sensação, vento, pressão, umidade, visibilidade, UV,
+precipitação, nascer/pôr do sol, calendário lunar). Apresentação
+inicial (ref. Noida) e detalhes (ref. Hagen); ícones de esferas
+translúcidas (ref. 1000002978) nos widgets e na tela de bloqueio;
+tipografia Maze (Space Grotesk + Inter) nas duas telas.
+
+Fonte de dados real: OpenWeatherMap **via proxy Cloudflare Worker**
+(`services/weather-proxy/`), com a chave como segredo do servidor —
+**nunca no cliente** (ver `WEATHER.md`). Sem proxy configurado,
+demonstração local com a condição selecionável.
+
+Permissões: 0 (localização fixa em Taubaté, SP, na demonstração;
+rede só para o proxy, quando configurado).

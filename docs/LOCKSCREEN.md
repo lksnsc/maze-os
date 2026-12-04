@@ -204,3 +204,36 @@ sistema:
 - Para ALTERAR, há um passo 0: digitar a senha atual primeiro.
 - Os valores de demo (PIN `1234`, senha `maze`) continuam até
   serem alterados por esse fluxo.
+
+## Refinamentos v23 (2026-12-04) — elementos flat na tela de bloqueio
+
+A tela de bloqueio permanece EXATAMENTE como está (estrutura e
+aparência: data, relógio grande, cartões de notificação, atalhos de
+telefone/câmera, deslize para cima, papel de parede). Só os elementos
+flat foram aplicados nela:
+
+- **Relógio centralizado** com a fonte flat do tema (Space Grotesk,
+  com fallback local — ver `DESIGN_SYSTEM.md` §15).
+- **Cartões de notificação flat** adaptados ao tema (fundo
+  `rgba(247,248,248,.92)`, raio 14 px, texto `#1D1F21`; ícones 34 px,
+  raio 8 px).
+- **Ícone de rosto centralizado no topo**, sem nenhum aviso de texto
+  ("Rosto reconhecido" e afins foram removidos — só o ícone com a
+  animação de check é válido).
+- **Faixa de clima na tela de bloqueio** (ver `WEATHER.md`): esferas
+  translúcidas + temperatura + condição, centralizada abaixo do
+  relógio. Controlada por Ajustes › Bloqueio de tela › "Mostrar o
+  clima na tela de bloqueio" (padrão: ligada). Só exibição — não
+  desbloqueia.
+
+## Senha-mestre sem senha de bloqueio (v23, 2026-12-04)
+
+Se o bloqueio de tela ficar sem senha (só deslizar), a senha-mestre
+CONTINUA sendo exigida para pagamentos (Maze Store) e outras opções
+de segurança — o modo sem senha não desativa os portões da
+senha-mestre. Na Maze Store, quando há senha-mestre definida, a
+compra pede a senha-mestre PRIMEIRO (verificação com 3 tentativas
+erradas → 15 s de bloqueio); só depois segue o fluxo de digital
+(se `storeFinger` estiver ligado). O portão de Biometria continua
+exigindo a senha-mestre (ou a senha alfanumérica, se ainda não
+houver senha-mestre definida).

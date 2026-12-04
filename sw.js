@@ -4,7 +4,7 @@
    frescos na rede (cache: no-store); o cache só entra como reserva
    offline. Assim, uma nova publicação no mesmo link aparece ao fechar
    e reabrir o app — sem desinstalar. */
-var CACHE = "maze-os-v22";
+var CACHE = "maze-os-v24";
 var PAGE = "./";       // este SW vive na raiz do site; a página está no mesmo nível
 var CORE = [
   PAGE,
