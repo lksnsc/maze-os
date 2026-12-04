@@ -20,7 +20,7 @@
          domínio dela. Por isso esta página só oferece o botão "Instalar"
          quando o Chrome dispara beforeinstallprompt de verdade; em qualquer
          outro contexto, o cartão é um aviso honesto — sem caminho inventado. -->
-    <meta name="maze-version" content="25" />
+    <meta name="maze-version" content="26" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, instalável em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -2729,7 +2729,7 @@
          Sem rede, chave invalida ou cota: cai para a demonstracao com a
          condicao selecionavel, sem quebrar. UV e fase lunar: calculo
          local (a fase lunar e calculada a partir da data). */
-      var OWM_PROXY = ""; /* URL do Worker (Cloudflare) do proxy do OpenWeatherMap — a definir após o deploy, ex.: "https://maze-weather-proxy.<subdominio>.workers.dev". Vazio = demonstração local, sem chamada de rede. NUNCA coloque chave de API aqui: a chave vive como segredo no Worker. */
+      var OWM_PROXY = "https://maze-weather-proxy.nsc-f00.workers.dev"; /* URL do Worker (Cloudflare) do proxy do OpenWeatherMap — implantado em 2026-12-04. Vazio = demonstração local, sem chamada de rede. NUNCA coloque chave de API aqui: a chave vive como segredo no Worker. */
       var OWM_LAT = -23.03, OWM_LON = -45.55; /* Taubaté, SP */
       var WX_CONDS = {
         ensolarado: { label: "Ensolarado", temp: 27, feels: 29, hum: 55, wind: 12, precip: 0, uv: 8, hero: ["#F5B84C", "#F2D38A", "#E8843C"], night: false },

@@ -907,7 +907,7 @@ function toggleGuides(btn){showGuides=!showGuides;btn.textContent='Mostrar zonas
 /* ---- Tela de bloqueio ---- */
 let locked=true, lockMethod='pin', storedPin='1234', storedPass='maze', pinEntry='', pinAttempts=0, lockBlockedUntil=0, lockWall='praca', faceTimer=0, fingerTimer=0, faceUnlocked=false, faceScanTimer=0, faceSavedFilter=null, powerSavedFilter=null, pinReady=false;
 let lockPrefs={showPrivate:false,showNotifs:true,lockTimeout:30,autoUnlockPin:true,powerLock:'immediate',faceAutoUnlock:false,faceBright:false,storeFinger:false,showLockWeather:true,clock:{font:'grotesk',size:'grande',color:'claro',weight:700}};
-      var OWM_PROXY = ""; /* URL do Worker (Cloudflare) do proxy do OpenWeatherMap — a definir após o deploy, ex.: "https://maze-weather-proxy.<subdominio>.workers.dev". Vazio = demonstração local, sem chamada de rede. NUNCA coloque chave de API aqui: a chave vive como segredo no Worker. */
+      var OWM_PROXY = "https://maze-weather-proxy.nsc-f00.workers.dev"; /* URL do Worker (Cloudflare) do proxy do OpenWeatherMap — implantado em 2026-12-04. Vazio = demonstração local, sem chamada de rede. NUNCA coloque chave de API aqui: a chave vive como segredo no Worker. */
       var OWM_LAT = -23.03, OWM_LON = -45.55; /* Taubaté, SP */
       var WX_CONDS = {
         ensolarado: { label: "Ensolarado", temp: 27, feels: 29, hum: 55, wind: 12, precip: 0, uv: 8, hero: ["#F5B84C", "#F2D38A", "#E8843C"], night: false },
