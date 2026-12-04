@@ -34,11 +34,23 @@ Critério de saída: suíte completa usável no emulador.
 - Loja com verificação de assinatura
 - Testes de privacidade: app sem permissão não acessa nada
 
-## Fase 4 — Hardware real
-Critério de saída: 1 aparelho de referência bootando Maze OS.
-- Escolher aparelho de referência
-- BSP + device tree + HAL daquele SoC
-- Testes de bateria, rádio, câmera, sensores naquele modelo
+## Fase 4 — Hardware real (em preparação, 2026-12-04)
+Critério de saída: firmware genérico utilizável no dia a dia em smartphones Android (qualquer SoC), validado em aparelho de referência A DEFINIR + emulador.
+Plano completo: `docs/PHASE4.md`.
+- [x] Escolher aparelho de referência — ~~Samsung Galaxy S20 `x1s`
+  (SM-G980F, Exynos 990)~~ **DESCARTADO em 2026-12-04 (ordem do Lucas); referência A DEFINIR**
+- [ ] Portão: baseline do kernel congelada (agente de estabilização;
+  build #6 + regressão + reprodutibilidade) — **ainda fechado**
+- [ ] Decisão de kernel do BSP: a definir com o novo aparelho de referência (pesquisa Exynos 990/6.13+ fica só como pesquisa, não é o alvo)
+- [ ] Bancada: aparelho dedicado + backup completo (dump + EFS)
+- [ ] Bootloader: OEM unlock + lk3rd (`fastboot oem
+  enable-mainline-quirks`) — Knox 0x1 permanente, só com aprovação
+  explícita do Lucas; nunca no telefone diário sem ela
+- [ ] BSP + device tree + HAL daquele SoC (etapas 4.5–4.9)
+- [ ] Testes de bateria, rádio, câmera, sensores naquele modelo
+  (escopo v1: bateria + Wi-Fi/BT; modem/câmera/áudio fora do v1)
+- [ ] Partições + dm-verity/dm-crypt/FBE no hardware; update A/B
+  adaptado ao particionamento do aparelho escolhido
 - Só depois: segundo modelo
 
 ## Fora do roadmap v1.0

@@ -7,7 +7,7 @@
     <!-- Maze OS — protótipo de interface do sistema (uso interno de desenvolvimento/teste).
      O sistema não tem navegador nem canal web: esta página é só o protótipo visual,
      e o canal de atualização é o app Atualização do sistema, com instalação pelo Maze Recovery. -->
-    <meta name="maze-version" content="28" />
+    <meta name="maze-version" content="29" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -356,12 +356,13 @@
       .drag-placeholder { border-radius: 20px; background: var(--surface-2); opacity: .6; }
       .app.swap-sel .tile { transform: scale(1.06); background: var(--surface-2); }
       .widget.gone { display: none; }
-      /* Launcher Maze: slot que segura o lugar do widget removido */
-      .widget-slot { border-radius: var(--r5); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); cursor: pointer; min-height: 64px; }
-      .widget-slot.span4 { grid-column: span 4; }
-      .widget-slot.span2 { grid-column: span 2; }
-      .widget-slot .plus { font-size: 18px; font-weight: 300; }
-      .widget-slot span { font-size: 11px; font-weight: 600; }
+      /* Item removido some da interface e o lugar fica vazio: o proprio
+         elemento fica no DOM com visibility:hidden — segura a celula da
+         grade (nada se move, nada reflui) sem nenhum placeholder, texto
+         ou "+". O toque na celula vazia atravessa para a pagina e abre o
+         Espaco Maze (o comportamento de tocar em area vazia). */
+      .widget.removed { visibility: hidden; }
+      .app.app-hidden { visibility: hidden; }
       .app .badge.dot { min-width: 9px; width: 9px; height: 9px; padding: 0; font-size: 0; border-radius: 50%; }
       .apps-icon-btn { border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; background: var(--surface); color: var(--ink-2); padding: 0; margin-left: 4px; }
       .folder-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; }
@@ -623,7 +624,7 @@
 
       /* Folha de widgets */
       .overlay.sheet-wrap { align-items: flex-end; }
-      .sheet { width: 100%; max-height: 78%; overflow-y: auto; border-radius: 30px 30px 0 0; padding: 14px 20px calc(34px + var(--sab)); scrollbar-width: none; }
+      .sheet { position: relative; width: 100%; max-height: 78%; overflow-y: auto; border-radius: 30px 30px 0 0; padding: 14px 20px calc(34px + var(--sab)); scrollbar-width: none; }
       .overlay.open .sheet { animation: sheet-in .32s cubic-bezier(.3,.8,.3,1); }
       @keyframes sheet-in { from { transform: translateY(26px); } }
       .sheet::-webkit-scrollbar { display: none; }
@@ -3464,7 +3465,7 @@
       var byId = {}; APPS.forEach(function (a) { byId[a.id] = a; });
       /* ---------- Launcher Maze: grade, pastas, selos, aparência ---------- */
       var launcher = {
-        homeGrid: { c: 4, r: 2 }, libGrid: { c: 4, r: 6 }, folderGrid: { c: 3, r: 4 },
+        homeGrid: { c: 4, r: 5 }, libGrid: { c: 4, r: 6 }, folderGrid: { c: 3, r: 4 },
         lockLayout: false, badges: "dot",
         swipeDownDrawer: true, landscape: false, addNewApps: false,
         hideApps: [], mediaPage: false, showAppsIcon: false,
@@ -3520,7 +3521,10 @@
          Remover um ícone reflui a grade da página (sem vão morto, sem
          posição guardada); o vão que guarda posição vale SÓ para widget
          removido (regra anterior, inalterada). */
-      function pageAppIds(list) { return list.filter(function (id) { return launcher.hideApps.indexOf(id) === -1 && !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); }
+      function pageAppIds(list) { return list.filter(function (id) { return launcher.hideApps.indexOf(id) === -1 && !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); };
+      /* Ids que ocupam celulas da grade: pastas saem (vivem na pasta), mas
+         app oculto CONTINUA na grade, invisivel, segurando a celula. */
+      function pageGridIds(list) { return list.filter(function (id) { return !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); };
       function folderButton(f) {
         var b = document.createElement("button");
         b.className = "app"; b.dataset.folder = f.id;
@@ -3546,11 +3550,16 @@
         dots = $$(".pagebar .dot");
       }
       function renderHomeGrids() {
+        /* Grade 4x5 por padrao: 4 colunas e 5 linhas explicitas — as celulas
+           vazias sao linhas de verdade, nao um buraco no layout. App oculto
+           continua no DOM com visibility:hidden: a celula fica vazia e nada
+           se move (a ordem da grade continua). */
         var cols = "repeat(" + launcher.homeGrid.c + ", 1fr)";
-        var box1 = $("#appsP1"); box1.innerHTML = ""; box1.style.gridTemplateColumns = cols;
-        pageAppIds(PAGE1).forEach(function (id) { box1.appendChild(appButton(byId[id])); });
-        var box2 = $("#appsP2"); box2.innerHTML = ""; box2.style.gridTemplateColumns = cols;
-        pageAppIds(PAGE2).forEach(function (id) { box2.appendChild(appButton(byId[id])); });
+        var rows = "repeat(" + launcher.homeGrid.r + ", 1fr)";
+        var box1 = $("#appsP1"); box1.innerHTML = ""; box1.style.gridTemplateColumns = cols; box1.style.gridTemplateRows = rows;
+        pageGridIds(PAGE1).forEach(function (id) { var b = appButton(byId[id]); if (launcher.hideApps.indexOf(id) !== -1) b.classList.add("app-hidden"); box1.appendChild(b); });
+        var box2 = $("#appsP2"); box2.innerHTML = ""; box2.style.gridTemplateColumns = cols; box2.style.gridTemplateRows = rows;
+        pageGridIds(PAGE2).forEach(function (id) { var b = appButton(byId[id]); if (launcher.hideApps.indexOf(id) !== -1) b.classList.add("app-hidden"); box2.appendChild(b); });
         launcher.folders.forEach(function (f) { box2.appendChild(folderButton(f)); });
         var dk = $("#dock"); dk.innerHTML = "";
         DOCK.filter(function (id) { return launcher.hideApps.indexOf(id) === -1; }).forEach(function (id) { dk.appendChild(appButton(byId[id], true)); });
@@ -3571,8 +3580,8 @@
         else { mp.hidden = true; if (state.page > 1) setPage(1); pageCount = 2; }
         var ai = $("#appsIconBtn");
         ai.hidden = !(launcher.showAppsIcon && launcher.appearance === "home+apps");
-        var mg = $("#appsMedia"); mg.innerHTML = ""; mg.style.gridTemplateColumns = "repeat(" + launcher.homeGrid.c + ", 1fr)";
-        ["musica", "galeria", "camera", "sysupdate"].forEach(function (id) { if (launcher.hideApps.indexOf(id) === -1) mg.appendChild(appButton(byId[id])); });
+        var mg = $("#appsMedia"); mg.innerHTML = ""; mg.style.gridTemplateColumns = "repeat(" + launcher.homeGrid.c + ", 1fr)"; mg.style.gridTemplateRows = "repeat(" + launcher.homeGrid.r + ", 1fr)";
+        ["musica", "galeria", "camera", "sysupdate"].forEach(function (id) { var b = appButton(byId[id]); if (launcher.hideApps.indexOf(id) !== -1) b.classList.add("app-hidden"); mg.appendChild(b); });
         var gv = $("#lpGridVal"); if (gv) gv.textContent = launcher.homeGrid.c + " × " + launcher.homeGrid.r;
         renderDots();
       }
@@ -4832,7 +4841,7 @@
         var box = $("#widgetList"); box.innerHTML = "";
         Object.keys(WIDGETS).forEach(function (id) {
           var el = $('.widget[data-widget="' + id + '"]');
-          var present = el && !el.classList.contains("gone");
+          var present = el && !el.classList.contains("gone") && !removedWidgets[id];
           var row = document.createElement("div");
           row.className = "wrow";
           row.innerHTML = '<div class="info"><b>' + WIDGETS[id].name + "</b><span>" + WIDGETS[id].desc + "</span></div>";
@@ -4840,21 +4849,15 @@
           btn.className = "raised-sm"; btn.textContent = present ? "Na tela" : "Adicionar";
           btn.disabled = !!present;
           btn.addEventListener("click", function () {
-            var target = el;
-            if (target && target.classList.contains("gone")) {
-              /* volta para o lugar do slot — os icones nao se movem */
-              var slot = $('.widget-slot[data-slot-for="' + id + '"]');
-              if (slot) slot.replaceWith(target);
-              else { var grid = $$(".page")[state.page].querySelector(".widgets"); grid.appendChild(target); }
-              target.classList.remove("gone");
+            if (removedWidgets[id]) {
+              /* o widget nunca saiu do DOM: so volta a aparecer, no mesmo lugar */
+              removedWidgets[id].classList.remove("removed");
               delete removedWidgets[id];
-            } else if (removedWidgets[id]) {
-              var w2 = removedWidgets[id];
-              var slot2 = $('.widget-slot[data-slot-for="' + id + '"]');
-              if (slot2) slot2.replaceWith(w2);
-              else { var grid2 = $$(".page")[state.page].querySelector(".widgets"); grid2.appendChild(w2); }
-              w2.classList.remove("gone");
-              delete removedWidgets[id];
+            } else if (el && el.classList.contains("gone")) {
+              /* widget do catalogo (nunca colocado): entra na grade da pagina atual */
+              var grid = $$(".page")[state.page].querySelector(".widgets");
+              grid.appendChild(el);
+              el.classList.remove("gone");
             }
             renderWidgetList();
           });
@@ -4872,13 +4875,10 @@
           if (launcher.lockLayout) { toast("Layout travado — destrave em Ajustes › Launcher", "red"); return; }
           var w = $('.widget[data-widget="' + btn.dataset.remove + '"]');
           if (!w) return;
-          var slot = document.createElement("div");
-          slot.className = "widget-slot " + (w.classList.contains("span2") ? "span2" : "span4");
-          slot.style.height = w.offsetHeight + "px"; /* altura exata do widget: os icones nao se movem */
-          slot.dataset.slotFor = btn.dataset.remove;
-          slot.innerHTML = '<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';
-          slot.addEventListener("click", function () { openOverlay("sheet"); });
-          w.replaceWith(slot);
+          /* O widget some da interface: sem placeholder, sem texto, sem "+".
+             Ele fica no DOM invisivel (visibility:hidden) e segura a celula:
+             os icones nao se movem. A restauracao e pelo Espaco Maze. */
+          w.classList.add("removed");
           removedWidgets[btn.dataset.remove] = w;
           renderWidgetList();
         });
@@ -4967,16 +4967,29 @@
         var d = drag; drag = null;
         if (!d.active) return; /* toque curto: o clique abre o app normalmente */
         var apply = !cancelled && !d.outside && !!d.ph.parentNode;
-        var targetIndex = apply ? Array.prototype.indexOf.call(d.grid.children, d.ph) : -1;
         var list = d.grid.id === "appsP1" ? PAGE1 : PAGE2;
+        /* Destino por id: o app que vem logo depois do placeholder na grade.
+           Celulas vazias (apps ocultos) contam como posicao e podem receber
+           o arrastar. Soltar no mesmo lugar e no-op: a ordem volta igual. */
+        var draggedId = d.el.dataset.app, beforeId = null;
+        if (apply) {
+          var seen = false, kids = d.grid.children;
+          for (var i = 0; i < kids.length; i++) {
+            if (kids[i] === d.ph) { seen = true; continue; }
+            if (seen && kids[i].dataset && kids[i].dataset.app) { beforeId = kids[i].dataset.app; break; }
+          }
+        }
         if (d.ph.parentNode) d.ph.parentNode.removeChild(d.ph);
         d.el.classList.remove("drag-ghost");
         d.el.style.left = ""; d.el.style.top = ""; d.el.style.width = "";
         if (d.el.parentNode) d.el.parentNode.removeChild(d.el); /* o ícone saiu da grade no levantar; o re-render o recria */
-        if (apply && targetIndex !== -1 && targetIndex !== d.startIndex) {
-          var id = list[d.startIndex];
-          list.splice(d.startIndex, 1);
-          list.splice(targetIndex, 0, id);
+        if (apply && draggedId) {
+          var from = list.indexOf(draggedId);
+          if (from !== -1) {
+            list.splice(from, 1);
+            if (beforeId) { var to = list.indexOf(beforeId); list.splice(to === -1 ? list.length : to, 0, draggedId); }
+            else list.push(draggedId);
+          }
         }
         renderHomeGrids();
         /* o clique que viria depois da soltura não pode abrir o app */
@@ -5946,7 +5959,7 @@
           '<div class="card raised"><h4>Atualização do sistema</h4>' +
           row("i-flip", "Verificar atualização", "busca a versão mais recente publicada e aplica sem desinstalar", '<button class="mini-btn raised-sm" id="sysSetUpdate">Verificar atualização</button>') +
           row("i-download", "Atualização do sistema", "versão atual, nova versão, download e instalação pelo Recovery", '<button class="mini-btn raised-sm" id="setSysUpdateRow">Abrir</button>') +
-          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 28 · Galaxy S20 FHD+ (20:9)</span></div></div></div>' +
+          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 29 · 1080×2400 (20:9)</span></div></div></div>' +
           '<div class="card raised"><h4>Sistema</h4>' +
           row("i-gear", "Sobre o Maze OS", "Fase 0 · kernel Linux 6.12 LTS ARM64", '<span class="val">Detalhes</span>') +
           row("i-box", "HAL de hardware", "Qualcomm · Exynos · MediaTek · Kirin · UNISOC", '<span class="val">5 famílias</span>') +
@@ -8062,7 +8075,7 @@
       /* ---------- Ajustes: linha de versão do sistema ---------- */
       function syncSettingsLine() {
         var ver = document.getElementById("sysVersionLine");
-        var vv = "build " + CURRENT + " · Galaxy S20 FHD+ (20:9)";
+        var vv = "build " + CURRENT + " · 1080×2400 (20:9)";
         if (ver && ver.textContent !== vv && ver.textContent.indexOf("recente") === -1 && ver.textContent.indexOf("Verificando") === -1) ver.textContent = vv;
       }
       if (window.MutationObserver) {

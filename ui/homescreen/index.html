@@ -75,6 +75,12 @@ svg{display:block}
 .statusbar .sb-ic{display:flex;align-items:center;justify-content:center;height:16px;min-width:16px;color:inherit}.statusbar .sb-ic[hidden]{display:none}.statusbar .sb-btn{background:none;border:0;padding:6px 2px;margin:-6px -2px;cursor:pointer;min-height:28px;display:flex;align-items:center;gap:6px;color:inherit;pointer-events:auto}
 .pages{flex:1;position:relative;overflow:hidden}
 .page{position:absolute;inset:0;padding:calc(42px + env(safe-area-inset-top, 0px)) 20px 8px;overflow-y:auto;transition:transform .35s cubic-bezier(.32,.72,.35,1),opacity .35s}
+/* Grade 4x5: o relogio grande + data da pagina 0 duplicam o widget
+   "Relogio e data" e roubam o espaco que as 5 linhas precisam (a pagina
+   tem 638px; com eles, a 5a linha caia sob o dock e nao era tocavel).
+   Ficam ocultos (NAO removidos: tick() atualiza #clock/#dateline sem
+   guarda, e o widget continua mostrando hora + data). */
+#page0 .clock-big,#page0 .date-line{display:none}
 .page.hidden-left{transform:translateX(-40px);opacity:0;pointer-events:none}
 .page.hidden-right{transform:translateX(40px);opacity:0;pointer-events:none}
 .clock-big{font-family:"Space Grotesk",Inter,sans-serif;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:0}
@@ -84,10 +90,12 @@ svg{display:block}
 .widget.gone{display:none}
 .widget.wide{grid-column:1/-1}
 .widget{position:relative}
-.widget-slot{border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink2);cursor:pointer;min-height:64px}
-.widget-slot.wide{grid-column:1/-1}
-.widget-slot .plus{font-size:18px;font-weight:300}
-.widget-slot span{font-size:11px;font-weight:600}
+/* Item removido some da interface e o lugar fica vazio: o proprio elemento
+   fica no DOM com visibility:hidden — segura a celula da grade (nada se
+   move, nada reflui) sem nenhum placeholder, texto ou "+". O toque na
+   celula vazia atravessa para a pagina e abre o Espaco Maze. */
+.widget.removed{visibility:hidden}
+.app.app-hidden{visibility:hidden}
 .w-daynum{text-align:right;margin-left:auto}.w-daynum b{font:700 26px "Space Grotesk","Inter",system-ui,sans-serif;line-height:1;letter-spacing:-.02em}.w-daynum span{display:block;font-size:11px;color:var(--ink2);text-transform:capitalize}
 .w-week{display:flex;gap:3px;margin-top:6px}.w-week i{flex:1;font-style:normal;text-align:center;font-size:10px;line-height:1.5;padding:3px 0 2px;border-radius:8px;color:var(--ink2)}.w-week i b{display:block;font-size:11px;color:var(--ink)}.w-week i.on{background:var(--corp);color:#fff}.w-week i.on b{color:#fff}
 
@@ -704,7 +712,8 @@ input[type=range]{width:100%;accent-color:var(--ink)}
    embaixo. Modais (volume, SOS, sheets) ficam como estao. */
 .page{display:flex;flex-direction:column}
 .page .clock-big,.page .date-line,.page .widgets{flex:none}
-.page .grid{flex:1 0 auto;align-content:space-evenly;min-height:0}
+.page .grid{flex:1 1 auto;align-content:space-evenly;min-height:0}
+#grid0{gap:10px 8px;margin-top:8px} /* grade inicial 4x5: gap/margem compactos p/ as 5 linhas caberem acima dos pontos e do dock */
 #appview:not(.cam-full) .body,#searchview .body{display:flex;flex-direction:column;justify-content:space-between}
 .drawer-notifs{display:flex;flex-direction:column}
 #notif-list{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
@@ -837,6 +846,13 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <input class="secure" id="lp-folder-name" placeholder="Nome da pasta" maxlength="24" style="width:100%;padding:12px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink)" />
       <button class="btn-primary" id="lp-folder-create-btn" style="width:100%;margin-top:8px">Criar pasta</button>
     </div>
+  </div>
+  <div class="lp-sheet" id="widget-sheet" role="dialog" aria-label="Adicionar widget">
+    <div class="grab"></div>
+    <h3>Widgets</h3>
+    <p class="sub">Toque em Adicionar para colocar o widget de volta na tela inicial.</p>
+    <div id="proto-widget-list"></div>
+    <button class="btn-primary" id="widget-sheet-done" style="width:100%;margin-top:12px">Concluir</button>
   </div>
   <div class="lp-sheet" id="folder-sheet" role="dialog" aria-label="Pasta">
     <div class="grab"></div>
@@ -1584,7 +1600,7 @@ function verifyMasterPassword(done){
   window.__mazeSecRoute.requestElevation({kind:'payment',title:'Confirmar pagamento',text:'Esta compra será autorizada com a senha-mestre.'},done);
 }
 function showBioPrompt(done){let ov=$('#bio-prompt');if(!ov){ov=document.createElement('div');ov.id='bio-prompt';ov.className='bio-prompt';ov.innerHTML=`<div class="bio-prompt-card"><svg class="ic28"><use href="#i-finger"/></svg><h3>Confirme com a digital</h3><p>Toque no sensor para autorizar a compra na Maze Store.</p><button class="fp-mini" id="bio-prompt-btn" style="margin-top:6px"><svg class="ic28"><use href="#i-finger"/></svg></button><button class="lock-alt" id="bio-prompt-cancel">Cancelar</button></div>`;$('#phone').appendChild(ov)}ov.classList.add('show');let finished=false;const close=ok=>{if(finished)return;finished=true;ov.classList.remove('show');done(ok)};const btn=$('#bio-prompt-btn');let t=null;btn.onpointerdown=e=>{e.preventDefault();btn.classList.add('holding');t=setTimeout(()=>{btn.classList.remove('holding');close(true)},900)};btn.onpointerup=()=>{clearTimeout(t);btn.classList.remove('holding')};btn.onpointerleave=()=>{clearTimeout(t);btn.classList.remove('holding')};$('#bio-prompt-cancel').onclick=()=>close(false)}
-let launcher={homeGrid:{c:4,r:2},libGrid:{c:4,r:6},folderGrid:{c:3,r:4},lockLayout:false,badges:'dot',swipeDownDrawer:true,landscape:false,addNewApps:false,hideApps:[],mediaPage:false,showAppsIcon:false,appearance:'home+apps',folders:[]};
+let launcher={homeGrid:{c:4,r:5},libGrid:{c:4,r:6},folderGrid:{c:3,r:4},lockLayout:false,badges:'dot',swipeDownDrawer:true,landscape:false,addNewApps:false,hideApps:[],mediaPage:false,showAppsIcon:false,appearance:'home+apps',folders:[]};
 let removedWidgets={}, currentFolder=null, editingProto=false;
 function maxPage(){return launcher.appearance==='home-only'?0:(launcher.mediaPage?2:1)}
 function badgeFor(a){return NOTIFS.filter(n=>!n.read&&n.app===a.id).length}
@@ -1597,15 +1613,19 @@ function applyLauncher(){
   const ai=$('#appsIconBtn');if(ai)ai.hidden=!(launcher.showAppsIcon&&launcher.appearance==='home+apps');
   if(page>maxPage())setPage(maxPage());
   const gv=$('#lp-grid-val');if(gv)gv.textContent=launcher.homeGrid.c+' × '+launcher.homeGrid.r;
-  const gm=$('#gridMedia');if(gm){gm.innerHTML='';gm.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;['music','gallery','camera'].forEach(id=>{const a=APPS.find(x=>x.id===id);if(a&&launcher.hideApps.indexOf(id)===-1)gm.appendChild(mkApp(a))})}
+  const gm=$('#gridMedia');if(gm){gm.innerHTML='';gm.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;gm.style.gridTemplateRows=`repeat(${launcher.homeGrid.r},minmax(0,1fr))`;['music','gallery','camera'].forEach(id=>{const a=APPS.find(x=>x.id===id);if(a){const b=mkApp(a);if(launcher.hideApps.indexOf(id)!==-1)b.classList.add('app-hidden');gm.appendChild(b)}})}
 }
 function mkApp(a,i){const b=document.createElement('button');b.className='app anim-in';b.dataset.app=a.id;b.style.animationDelay=((i||0)*35)+'ms';const bc=badgeFor(a);b.innerHTML=`<span class="ic"><svg class="ic24"><use href="#${a.icon}"/></svg></span>${bc&&launcher.badges==='number'?`<span class="badge">${bc}</span>`:bc&&launcher.badges==='dot'?'<span class="badge dot"></span>':''}<span>${a.name}</span>`;b.onclick=()=>{/* O clique que chega logo depois de soltar um arrastar não abre o app. Em edição, o toque é a troca por toque (alternativa ao arrastar). */if(Date.now()<protoSuppressClickUntil)return;if(editingProto){swapTapProto(a.id);return}openApp(a)};return b}
 function folderBtn(f){const b=document.createElement('button');b.className='app anim-in';b.dataset.folder=f.id;b.innerHTML=`<span class="ic"><svg class="ic24"><use href="#i-files"/></svg></span><span>${f.name}</span>`;b.onclick=()=>openFolderProto(f.id);return b}
+function gridApps(){return APPS.filter(a=>!launcher.folders.some(f=>f.apps.indexOf(a.id)!==-1))}
 function renderApps(){
   const vis=visibleApps();
   const cap=launcher.appearance==='home-only'?Infinity:launcher.homeGrid.c*launcher.homeGrid.r;
-  const g0=$('#grid0');g0.innerHTML='';g0.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;
-  vis.slice(0,cap).forEach((a,i)=>g0.appendChild(mkApp(a,i)));
+  /* Grade 4x5 por padrao: 4 colunas e 5 linhas explicitas. App oculto
+     continua no DOM com visibility:hidden: a celula fica vazia e nada
+     se move (a ordem da grade continua). */
+  const g0=$('#grid0');g0.innerHTML='';g0.style.gridTemplateColumns=`repeat(${launcher.homeGrid.c},1fr)`;g0.style.gridTemplateRows=`repeat(${launcher.homeGrid.r},minmax(0,1fr))`;
+  gridApps().slice(0,cap).forEach((a,i)=>{const b=mkApp(a,i);if(launcher.hideApps.indexOf(a.id)!==-1)b.classList.add('app-hidden');g0.appendChild(b)});
   launcher.folders.forEach(f=>g0.appendChild(folderBtn(f)));
   const g1=$('#grid1');g1.innerHTML='';g1.style.gridTemplateColumns=`repeat(${launcher.libGrid.c},1fr)`;
   vis.forEach((a,i)=>g1.appendChild(mkApp(a,i)));
@@ -1634,11 +1654,14 @@ $('#lock-phone-btn').onclick=()=>{afterUnlockApp='phone';if(faceUnlocked)unlock(
 $('#lock-cam-btn').onclick=()=>{openLockedCamera()};
 /* ---- Launcher: painel, pastas e modo de edição ---- */
 function openLauncherPanel(){closeLauncherSheets();const gv=$('#lp-grid-val');if(gv)gv.textContent=launcher.homeGrid.c+' × '+launcher.homeGrid.r;$('#lp-folder-create').hidden=true;$('#launcher-panel').classList.add('open')}
-function closeLauncherSheets(){$('#launcher-panel').classList.remove('open');$('#folder-sheet').classList.remove('open')}
+function closeLauncherSheets(){$('#launcher-panel').classList.remove('open');$('#folder-sheet').classList.remove('open');const ws=$('#widget-sheet');if(ws)ws.classList.remove('open')}
+const PROTO_WIDGETS={clock:{name:'Relógio e data',desc:'hora, data e semana'},wx:{name:'Clima',desc:'temperatura e condição'},timer:{name:'Timer',desc:'contagem regressiva'},batt:{name:'Bateria',desc:'carga e estimativa'},music:{name:'Música',desc:'reprodução e progresso'},cal:{name:'Agenda',desc:'compromissos do dia'}};
+function renderProtoWidgetList(){const box=$('#proto-widget-list');if(!box)return;box.innerHTML='';Object.keys(PROTO_WIDGETS).forEach(id=>{const el=document.querySelector(`.widget[data-widget="${id}"]`);const present=el&&!el.classList.contains('gone')&&!removedWidgets[id];const row=document.createElement('div');row.className='lp-row';row.innerHTML=`<span class="lp-ic">+</span><div><b>${PROTO_WIDGETS[id].name}</b><span>${PROTO_WIDGETS[id].desc}</span></div>`;const btn=document.createElement('button');btn.className='mini-btn';btn.style.marginLeft='auto';btn.textContent=present?'Na tela':'Adicionar';btn.disabled=!!present;btn.onclick=()=>{if(removedWidgets[id]){removedWidgets[id].classList.remove('removed');delete removedWidgets[id]}else if(el&&el.classList.contains('gone')){el.classList.remove('gone')}renderProtoWidgetList()};row.appendChild(btn);box.appendChild(row)})}
 function openFolderProto(id){const f=launcher.folders.find(x=>x.id===id);if(!f)return;currentFolder=f;$('#folder-sheet-title').textContent=f.name;$('#folder-sheet-sub').textContent=f.apps.length+(f.apps.length===1?' app':' apps')+' · grade '+launcher.folderGrid.c+' × '+launcher.folderGrid.r;renderFolderAppsProto(f);$('#folder-picker').hidden=true;$('#folder-add-btn').textContent='Adicionar apps';closeLauncherSheets();$('#folder-sheet').classList.add('open')}
 function renderFolderAppsProto(f){const box=$('#folder-apps');box.innerHTML='';box.style.gridTemplateColumns=`repeat(${launcher.folderGrid.c},1fr)`;f.apps.forEach(id=>{const a=APPS.find(x=>x.id===id);if(!a)return;const wrap=document.createElement('div');const b=mkApp(a);const minus=document.createElement('button');minus.className='fminus';minus.textContent='−';minus.setAttribute('aria-label','Remover '+a.name+' da pasta');minus.onclick=e=>{e.stopPropagation();f.apps=f.apps.filter(x=>x!==id);renderFolderAppsProto(f);renderApps()};wrap.appendChild(b);wrap.appendChild(minus);box.appendChild(wrap)});if(!f.apps.length)box.innerHTML='<p style="color:var(--ink2);font-size:13px">Pasta vazia — toque em “Adicionar apps”.</p>'}
 function renderFolderPickerProto(f){const pk=$('#folder-picker');pk.innerHTML='';const avail=APPS.filter(a=>a.id!=='settings'&&launcher.hideApps.indexOf(a.id)===-1&&!launcher.folders.some(x=>x.apps.indexOf(a.id)!==-1));if(!avail.length){pk.innerHTML='<p style="color:var(--ink2);font-size:13px">Nenhum app disponível para adicionar.</p>';return}avail.forEach(a=>{const row=document.createElement('div');row.className='switch-row';row.innerHTML=`<span>${a.name}</span>`;const btn=document.createElement('button');btn.className='mini-btn';btn.textContent='Adicionar';btn.onclick=()=>{f.apps.push(a.id);renderFolderAppsProto(f);renderFolderPickerProto(f);renderApps();};row.appendChild(btn);pk.appendChild(row)})}
-$('#lp-widgets').onclick=()=>{closeLauncherSheets();};
+$('#lp-widgets').onclick=()=>{closeLauncherSheets();renderProtoWidgetList();$('#widget-sheet').classList.add('open');};
+$('#widget-sheet-done').onclick=()=>closeLauncherSheets();
 $('#lp-folder').onclick=()=>{$('#lp-folder-create').hidden=false;setTimeout(()=>$('#lp-folder-name').focus(),200)};
 $('#lp-folder-create-btn').onclick=()=>{const name=$('#lp-folder-name').value.trim();if(!name){toast('Dê um nome para a pasta');return}const f={id:'f'+Date.now(),name,apps:[]};launcher.folders.push(f);$('#lp-folder-name').value='';$('#lp-folder-create').hidden=true;renderApps();openFolderProto(f.id)};
 $('#lp-grid').onclick=()=>{closeLauncherSheets();openApp(APPS.find(x=>x.id==='settings'))};
@@ -1705,15 +1728,17 @@ function finishDragProto(cancelled){
   const d=dragProto;dragProto=null;
   if(!d.active)return; /* toque curto: o clique abre o app normalmente */
   const apply=!cancelled&&!d.outside&&!!d.ph.parentNode;
-  /* destino = quantos atalhos estão antes do placeholder (pastas fora) */
-  let targetIndex=-1;
-  if(apply){targetIndex=0;for(const c of d.grid.children){if(c===d.ph)break;if(c.dataset.app)targetIndex++}}
+  /* destino = o app que vem logo depois do placeholder na grade (por id:
+     celulas vazias — apps ocultos — contam como posicao e podem receber
+     o arrastar). Soltar no mesmo lugar e no-op: a ordem volta igual. */
+  let before=null;
+  if(apply){let seen=false;for(const c of d.grid.children){if(c===d.ph){seen=true;continue}if(seen&&c.dataset.app){before=APPS.find(x=>x.id===c.dataset.app);break}}}
   if(d.ph.parentNode)d.ph.parentNode.removeChild(d.ph);
   d.el.classList.remove('drag-ghost');d.el.style.left='';d.el.style.top='';d.el.style.width='';
   if(d.el.parentNode)d.el.parentNode.removeChild(d.el); /* o re-render recria o ícone */
-  if(apply&&targetIndex!==-1&&targetIndex!==d.startIndex){
-    const vis=visibleApps();const a=APPS.find(x=>x.id===d.appId);
-    if(a){const vis2=vis.filter(x=>x!==a);const before=vis2[targetIndex]||null;APPS.splice(APPS.indexOf(a),1);if(before)APPS.splice(APPS.indexOf(before),0,a);else APPS.push(a)}
+  if(apply){
+    const a=APPS.find(x=>x.id===d.appId);
+    if(a){APPS.splice(APPS.indexOf(a),1);if(before)APPS.splice(APPS.indexOf(before),0,a);else APPS.push(a)}
   }
   renderApps();
   protoSuppressClickUntil=Date.now()+300; /* o clique da soltura não abre o app */
@@ -1737,7 +1762,7 @@ document.addEventListener('pointerup',()=>{
   if(wasActive)protoSuppressClickUntil=Date.now()+300;
 });
 document.addEventListener('pointercancel',()=>{if(dragProto)finishDragProto(true)});
-$$('[data-remove]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}const w=document.querySelector(`.widget[data-widget="${btn.dataset.remove}"]`);if(!w)return;const slot=document.createElement('div');slot.className='widget-slot '+(w.classList.contains('wide')?'wide':'');slot.style.height=w.offsetHeight+'px';slot.dataset.slotFor=btn.dataset.remove;slot.innerHTML='<span class="plus">+</span><span>Widget removido — toque para adicionar</span>';slot.onclick=()=>{slot.replaceWith(w);delete removedWidgets[btn.dataset.remove];};w.replaceWith(slot);removedWidgets[btn.dataset.remove]=w});
+$$('[data-remove]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(launcher.lockLayout){toast('Layout travado — destrave em Ajustes › Launcher');return}const w=document.querySelector(`.widget[data-widget="${btn.dataset.remove}"]`);if(!w)return;/* O widget some da interface: sem placeholder, sem texto, sem "+". Fica no DOM invisivel e segura a celula — os icones nao se movem. A restauracao e pelo Espaco Maze. */w.classList.add('removed');removedWidgets[btn.dataset.remove]=w;renderProtoWidgetList()});
 const _wxw=$('#wx-widget');if(_wxw)_wxw.onclick=()=>openApp(APPS.find(x=>x.id==='clima'));
     /* Widget Timer (modelo 1000002991_3_k5z0.jpg) */
     const tmW={total:20*60,left:20*60,timer:null};const TM_CIRC=2*Math.PI*52;
@@ -1758,7 +1783,7 @@ $('#pages').addEventListener('pointerdown',e=>{cornerTap={x:e.clientX,y:e.client
 document.addEventListener('pointermove',e=>{if(cornerTap&&lpTimerProto&&(Math.abs(e.clientX-cornerTap.x)>10||Math.abs(e.clientY-cornerTap.y)>10))clearTimeout(lpTimerProto)},true);
 document.addEventListener('pointerup',()=>clearTimeout(lpTimerProto),true);
 document.addEventListener('pointercancel',()=>clearTimeout(lpTimerProto),true);
-$('#pages').addEventListener('pointerup',e=>{clearTimeout(lpTimerProto);if(!cornerTap)return;const moved=Math.abs(e.clientX-cornerTap.x)>10||Math.abs(e.clientY-cornerTap.y)>10,dt=Date.now()-cornerTap.t,tg=cornerTap.target;cornerTap=null;if(moved||dt>400)return;/* Em edição, só o toque em área vazia sai da edição — tocar num app é a troca por toque e tocar no "−" remove o widget, sem sair. */if(editingProto){if(!tg.closest('.app,.widget,.dock,.dots,.widget-slot'))exitEditProto();return}if(locked||$('#appview').classList.contains('open'))return;if(tg.closest('.app,.widget,.dock,.dots'))return;openLauncherPanel()});
+$('#pages').addEventListener('pointerup',e=>{clearTimeout(lpTimerProto);if(!cornerTap)return;const moved=Math.abs(e.clientX-cornerTap.x)>10||Math.abs(e.clientY-cornerTap.y)>10,dt=Date.now()-cornerTap.t,tg=cornerTap.target;cornerTap=null;if(moved||dt>400)return;/* Em edição, só o toque em área vazia sai da edição — tocar num app é a troca por toque e tocar no "−" remove o widget, sem sair. */if(editingProto){if(!tg.closest('.app,.widget,.dock,.dots'))exitEditProto();return}if(locked||$('#appview').classList.contains('open'))return;if(tg.closest('.app,.widget,.dock,.dots'))return;openLauncherPanel()});
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lockIdleLast=Date.now()},true));
 $('#face-ind').onclick=()=>{if(locked)startFaceScan();};
 /* ---- Popover da statusbar: bateria e rede ---- */

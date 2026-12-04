@@ -7,20 +7,24 @@ inicial) e `workspace/user/files/1000002962_3_ww4q.png` (aparência).
 **A One UI NÃO foi copiada** — inspiração apenas; o desenho é
 original Maze (full flat, escala de cinza, ícones originais).
 
-## 1. Remover widgets sem mover os ícones
-- Ao remover um widget, um **slot do mesmo tamanho** ocupa o lugar
-  dele (mesma largura: `span4` ou `span2`). Os ícones abaixo não
-  se movem — nada de reflow/reorganização da grade.
-- O slot mostra "+" e "Widget removido — toque para adicionar";
-  tocar nele abre a folha de widgets. Restaurar pelo painel
-  recoloca o widget exatamente no lugar do slot.
-- Proteção: o tick de 1 s e a bateria tocam ids que vivem dentro
-  de widgets removíveis (relógio, pilha, foco). Quando o widget é
-  destacado do DOM, esses lookups voltam `null` — todos têm guard
-  (`if (el)`) para não gerar `TypeError` a cada segundo.
+## 1. Remover widget — ele some, o lugar fica vazio (2026-12-04)
+- Ao remover um widget, **ele some da interface por completo**: sem
+  cartão no lugar, sem "+" e sem texto "Widget removido". A regra
+  antiga do slot visível está **REVOGADA** — o slot com "+" e o texto
+  foi removido dos dois arquivos.
+- O lugar fica vazio e **os ícones não se movem**: o próprio widget
+  fica no DOM com `visibility:hidden` (classe `.removed`), segurando
+  a célula da grade — nada de reflow/reorganização.
+- **Tocar no espaço vazio abre o Espaço Maze** (o comportamento de
+  tocar em canto/área vazia): o widget volta pelo catálogo de widgets
+  ("Adicionar"), não por tocar num placeholder — não há mais
+  placeholder para tocar.
+- O widget continua no DOM enquanto removido: o tick de 1 s e a
+  bateria seguem encontrando os ids dentro dele (os guards `if (el)`
+  continuam lá por segurança).
 
 ## 2. Grade totalmente personalizável
-- **Tela inicial:** **4×2 (padrão, v27)**, 3×4, 4×4, 4×5, 4×6, 5×5,
+- **Tela inicial:** **4×5 (padrão, desde 2026-12-04)**, 3×4, 4×4, 4×6, 5×5,
   5×6 (colunas × linhas por página).
 - **Tela de aplicativos (biblioteca):** 3×4, 4×5, 4×6 (padrão),
   5×6.
@@ -29,12 +33,14 @@ original Maze (full flat, escala de cinza, ícones originais).
   a aparência "Tela inicial e de aplicativos".
 - **Semântica por página (v27, arquivo principal):** as páginas são
   definidas pelas listas PAGE1 e PAGE2; a grade (`homeGrid`) controla
-  as **colunas** e as linhas fluem naturalmente — o valor de linhas
+  as **colunas e as linhas** — a grade de atalhos tem
+  `grid-template-rows: repeat(r, 1fr)`, então as linhas vazias são
+  células de verdade, não um buraco no layout. O valor de linhas
   (`r`) não fatia mais as páginas (antes, `cap = c*r` cortava apps
   quando a capacidade era menor que 17 e jogava os 17 na página 1
   quando era 20). No protótipo a grade continua fatiando por
-  capacidade (`cap = c*r`): com 4×2 a tela inicial mostra 8 apps e
-  o resto fica na biblioteca.
+  capacidade (`cap = c*r`): com 4×5 a tela inicial mostra até 20 apps
+  e o resto fica na biblioteca.
 
 ## 3. Tocar num canto vazio abre o painel
 - Um toque curto num canto vazio da tela inicial (não sobre
@@ -96,8 +102,8 @@ tela de bloqueio estilo iOS continuam como documentado em
 - Novo widget largo **Clima** na tela inicial (esferas
   translúcidas + temperatura + condição + mín./máx.), logo após o
   widget de relógio. Toque abre o app Clima.
-- Remoção segue a regra de slots: o slot ocupa a altura exata do
-  widget removido — os ícones não se movem.
+- Remoção segue a regra do §1: o widget some e o lugar fica vazio,
+  sem placeholder — os ícones não se movem.
 - Detalhes do app em `WEATHER.md`.
 - Faixa horária no widget (v24): 5 entradas com esferas + temperatura (referência de widgets `1000002982_14_5o97.jpg`).
 - **Desde a v27 o Clima NÃO é mais widget padrão** — a tela inicial
@@ -116,26 +122,31 @@ Origem: print do S20 do usuário (`workspace/user/files/image_0_7_svtf.jpg`)
   página 2 = Foco. Clima e Timer (página 1) e Privacidade e Notas
   (página 2) ficam no catálogo do Espaço Maze, de onde podem ser
   adicionados de volta — mesmo comportamento de antes.
-- **Oito atalhos de apps como de costume, grade 4×2** (nova opção
-  "4 × 2", agora o padrão) + o dock com 4 ícones.
+- **Oito atalhos de apps como de costume, grade 4×5** (o padrão passou
+  de 4×2 para 4×5 em 2026-12-04) + o dock com 4 ícones.
 - Página 1 (arquivo principal): Calendário, Arquivos, Maze Store,
   Ajustes, Galeria, Clima, Mapas, Email. Página 2: Gravador, Relógio,
   Notas, Calculadora, Contatos, Música, Pacotes, Privacidade,
-  Terminal. Dock: Telefone, Mensagens, Navegador, Câmera.
+  Terminal. Dock: Telefone, Mensagens, Atualização do sistema, Câmera.
 - **Protótipo (`ui/homescreen/index.html`):** só há uma página
   inicial (a página 2 dele é a Mídia, com 1 cartão estático "Hoje
   no Maze") — a regra de 1 widget por página já vale lá; os widgets
   Foco/Privacidade/Notas não existem no protótipo.
 
-### 8.2 Remover um ícone de app — o espaço fica TOTALMENTE livre
-- Ao remover (ocultar) um ícone de app, **a grade reflui e outros
-  atalhos ocupam o lugar** — sem vão morto e sem posição guardada.
-  (Verificado: ocultar Mapas leva a página 1 de 8 para 7 atalhos,
-  refluídos; "Mostrar" restaura os 8.)
-- **O vão que guarda posição continua valendo SÓ para widget
-  removido** (§1, regra anterior, inalterada): o slot tem a altura
-  exata do widget removido e os ícones abaixo não se movem; tocar
-  no slot reabre o catálogo e recoloca o widget no mesmo lugar.
+### 8.2 Remover um ícone de app — a ordem continua (2026-12-04)
+- A regra antiga de reflow está **REVOGADA**: ao remover (ocultar) um
+  ícone de app, **a grade NÃO reflui** — os demais atalhos mantêm
+  exatamente as mesmas posições e o lugar do removido fica vazio
+  (célula livre), igual ao widget removido (§1). Remover ícone agora
+  se comporta como remover widget: some, lugar vazio, resto parado.
+- Implementação: o app oculto continua no DOM com
+  `visibility:hidden` (classe `.app-hidden`), segurando a célula.
+  "Mostrar" (Ajustes › Launcher › Ocultar aplicativos) devolve o
+  ícone ao mesmo lugar.
+- A célula vazia pode ser preenchida por uma ação do usuário:
+  mostrar o app de volta ou **arrastar um atalho para lá** (§9.3).
+  A célula vazia de um widget volta pelo catálogo de widgets (§1) —
+  atalhos não são arrastados para a zona de widgets.
 
 ## 9. Toque e arrastar na tela inicial (2026-12-04)
 
@@ -191,7 +202,10 @@ vazia sai da edição — tocar num app é a troca por toque e tocar no
   é gravada: `PAGE1`/`PAGE2` no arquivo principal; `APPS` no
   protótipo, preservando a posição relativa dos apps ocultos e de
   pastas). **Soltar fora da grade ou no mesmo lugar devolve** o
-  ícone à posição original.
+  ícone à posição original. **Células vazias aceitam o arrastar:**
+  soltar sobre a célula de um app oculto coloca o ícone nela — o
+  destino é calculado por id, então apps ocultos contam como
+  posição.
 - **Sem conflito entre os três gestos:** toque curto abre o app;
   segurar 450 ms levanta para arrastar (e entra em edição); segurar
   560 ms em área vazia/widget entra em edição. Mover mais de 10 px
@@ -249,22 +263,109 @@ metade de cima, ~1750 px de vazio no meio, pagebar e dock lá embaixo.
 
 - **A página ocupa 100dvh e distribui o conteúdo por toda a
   altura:** `.page` é coluna flex; `.widgets` fica fixo no topo e
-  `.apps` cresce (`flex: 1 0 auto`) com as linhas distribuídas
-  (`align-content: space-evenly`). Widget no topo, atalhos no meio,
-  pagebar + dock no rodapé. O espaçamento entre as fileiras cresce
-  para preencher — em telas altas (20:9, QHD+) o layout continua
-  cheio, sem buraco. Vale para as páginas 1, 2 e de mídia.
-- **Medido (arquivo principal):** gap abaixo dos atalhos de 1756 px
+  `.apps` cresce (`flex: 1 0 auto`) com **5 linhas explícitas**
+  (`grid-template-rows: repeat(5, 1fr)`, o padrão 4×5): o widget fica
+  no topo, os atalhos ocupam as 2 primeiras linhas e as 3 linhas
+  restantes são células vazias de verdade — sem buraco fora da
+  grade. Vale para as páginas 1, 2 e de mídia.
+- **Medido (v28, grade 4×2):** gap abaixo dos atalhos de 1756 px
   → 12 px na página 1 e de 1739 px → 12 px na página 2, em
   1080×2400; de 334 px → 8 px e 310 px → 8 px em 390×844.
+  **Com a grade 4×5 (2026-12-04), o espaço abaixo dos atalhos passa
+  a ser as 3 linhas vazias da própria grade** — não é mais "gap",
+  são células (verificação no §11).
 - **Protótipo (`ui/homescreen/index.html`):** mesma regra dentro da
   moldura do aparelho (`.page` flex + `.grid` com `flex: 1` e
   `align-content: space-evenly`). Medido: home p1 264 px → 8 px
   (1080×2400, moldura 430×932) e 196 px → 8 px (390×844); p2
   continua rolando (conteúdo longo) com gap 10 px.
-- **Não muda:** 1 widget por página (§8.1), grade 4×2, dock,
+- **Não muda:** 1 widget por página (§8.1), grade 4×5, dock,
   rótulos, gestos (troca de página, pressionar longo, arrastar) nem
   as margens seguras. Com conteúdo longo (muitos apps), a página
   volta a rolar do topo — a distribuição só atua quando há espaço
   livre. O cartão PWA, quando aparece, continua flutuando sobre a
   zona do pagebar/dock até ser dispensado (transitório, por desenho).
+
+## 11. Grade 4×5 + ordem que continua (2026-12-04)
+
+Origem: três ordens do Lucas no mesmo pacote — (1) widget removido
+tem que sumir da interface, sem placeholder; (2) grade 4×5 vertical
+pré-configurada como padrão; (3) remover qualquer coisa não reordena
+a grade.
+
+### 11.1 O que mudou
+- **Remoção sem placeholder (§1):** widget ou ícone removido some;
+  o lugar fica vazio (o elemento fica no DOM invisível, segurando
+  a célula). Nenhum cartão, nenhum "+", nenhum texto no lugar.
+- **Grade padrão 4×5 (§2, §8.1):** 4 colunas × 5 linhas, vertical,
+  nas páginas 1 e 2 (e na página de mídia). Widget nas linhas de
+  cima, atalhos abaixo; células vazias ficam vazias. O dock continua
+  separado. A grade continua configurável no Espaço Maze e em
+  Ajustes › Launcher — só o padrão mudou.
+- **A ordem continua (§8.2):** remover widget OU ícone não reordena
+  e não faz refluir. A regra antiga de reflow ao remover ícone está
+  revogada. A célula vazia só é preenchida por ação do usuário:
+  mostrar o item de volta, adicionar pelo catálogo, ou arrastar um
+  atalho para lá (§9.3).
+
+### 11.2 Verificação
+Playwright (`~/workspace/maze-verify/test-grid-v29.js`, 390×844 e
+1080×2400) — **55 PASS, 0 FAIL** (2026-12-04). Números medidos
+(390×844, arquivo principal):
+- Grade: 4 colunas × 5 linhas (trilhas computadas) nas páginas 1 e 2;
+  painel do Espaço Maze mostra "4 × 5"; 8 atalhos visíveis na página 1,
+  9 na página 2; dock separado com 4 ícones; sem overflow horizontal.
+- Widget Relógio: modo normal (20, 50, 350×156); em edição (20, 132)
+  — a barra de edição empurra o conteúdo +82px. A comparação de
+  restauração usa a posição do modo normal.
+- Remover widget: zero texto "Widget removido", zero `.widget-slot`;
+  widget fica `.removed` + `visibility:hidden` segurando a célula
+  (156px de altura); os 8 atalhos ficam nas MESMAS coordenadas (≤1px).
+  Tocar no espaço vazio abre o Espaço Maze; "Adicionar" no catálogo
+  devolve o widget a (20, 50) (≤2px).
+- Ocultar Mapas (Ajustes › Launcher): demais atalhos nas MESMAS
+  coordenadas (≤1px); Mapas fica `.app-hidden` + `visibility:hidden`;
+  grade continua 4×5; "Mostrar" devolve os 8 visíveis.
+- Arrastar Email para a célula vazia de Mapas: cai lá (≤25px do centro
+  da célula); a célula de Mapas continua vazia. Arrastar no mesmo
+  lugar é no-op.
+- Protótipo: mesmo comportamento (mover = Calculadora, último visível,
+  arrastado para a célula vazia da Galeria; ordem confirmada pelo array
+  APPS). Ocultar "Galeria" pela UI não move os demais (após esperar a
+  animação de entrada `anim-in` terminar — medir durante ela dá
+  coordenadas deslocadas).
+- 1080×2400 (arquivo principal): grade 4×5, 8 atalhos + dock 4, sem
+  overflow. Zero pageerrors nas três seções; 404s só os conhecidos
+  (favicon + 4 PNGs de ícone, upload manual pendente).
+
+Dois bugs REAIS encontrados pela verificação e corrigidos no pacote:
+1. **Folhas do painel intocáveis (arquivo principal):** `.sheet` não
+   tinha `position`, então o `.scrim` (absolute, tela toda) pintava por
+   cima da folha e engolia todos os toques — `elementFromPoint` no
+   centro de "Adicionar widget" devolvia o scrim. Correção: `.sheet {
+   position: relative; }` (mesmo padrão de `.drawer` e `.recents-view`).
+   Verificado: linhas do painel tocáveis, scrim não cobre a folha.
+2. **Linha 5 do protótipo sob o dock (protótipo):** a grade ia até
+   y=819 e o dock (656–748) + barra indicadora (756–794) cobriam a
+   5ª linha — o app da última linha não era tocável nem arrastável
+   (`dragProto` nunca era criado). Causa: a página do protótipo tem
+   638px (o conjunto pontos/dock/indicador fica fora dela) e o relógio
+   grande + data duplicavam o widget de relógio. Correção: relógio
+   grande e data da página 0 ocultos por CSS (NÃO removidos — `tick()`
+   atualiza `#clock`/`#dateline` sem guarda; o widget continua
+   mostrando hora + data); linhas da grade `minmax(0,1fr)`; `#grid0`
+   com gap 10px e margin-top 8px; `.page .grid` com `flex-shrink: 1`.
+   Depois: grade termina em y=630, pontos em 638, Calculadora em
+   (61, 590) tocável, arrastar reordena (verificado pela ordem do APPS).
+   A 5ª linha foi conferida por screenshot (`/tmp/grid-proto-home.png`;
+   arquivo principal em `/tmp/grid-main-home.png`).
+
+Regressão (re-rodada após as mudanças, 2026-12-04): `test-v28-final.js`
+40/40, `test-sb-recents.js` 36/36, `test-touch.js` 51/51. O touch
+falhou 1 vez durante a verificação: "soltar fora da grade devolve o
+atalho" — o ponto de soltura do teste (y~749) estava DENTRO da grade
+4×5 (fundo 751 em edição; o centro do app 1 é y~338, não ~419 como na
+grade 4×2), então o app ia corretamente para o fim (celula vazia).
+Corrigido o TESTE (8 passos, solta em y~778, fora da grade): o app é
+o comportamento, não o teste, que estava desatualizado — o app já
+devolvia o atalho ao soltar fora da grade.
