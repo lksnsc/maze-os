@@ -4,7 +4,7 @@
    frescos na rede (cache: no-store); o cache só entra como reserva
    offline. Assim, uma nova publicação no mesmo link aparece ao fechar
    e reabrir o app — sem desinstalar. */
-var CACHE = "maze-os-v26";
+var CACHE = "maze-os-v27";
 var PAGE = "./";       // este SW vive na raiz do site; a página está no mesmo nível
 var CORE = [
   PAGE,
@@ -13,7 +13,12 @@ var CORE = [
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",
-  "./apple-touch-icon.png"
+  "./apple-touch-icon.png",
+  "./ui/sounds/tile.ogg",
+  "./ui/sounds/duotone.ogg",
+  "./ui/sounds/incoming.ogg",
+  "./ui/sounds/upscalling.ogg",
+  "./ui/sounds/alarm.ogg"
 ];
 
 self.addEventListener("install", function (event) {

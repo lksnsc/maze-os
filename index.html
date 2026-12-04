@@ -20,7 +20,7 @@
          domínio dela. Por isso esta página só oferece o botão "Instalar"
          quando o Chrome dispara beforeinstallprompt de verdade; em qualquer
          outro contexto, o cartão é um aviso honesto — sem caminho inventado. -->
-    <meta name="maze-version" content="26" />
+    <meta name="maze-version" content="27" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, instalável em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -64,6 +64,7 @@
         --ly-basement: #B8B8CC; --ly-bg: #E6E8EF; --ly-1: #F6F7FB; --ly-2: #F8F8FB; --ly-3: #FFFFFF;
         /* Cores de sistema (prancha Colors 1000002995_2_ln3c.jpg) */
         --corp: #008FEC; --xp: #9013FE;
+        --on-accent: #fff;   /* texto/ícone sobre Corporate, XP e cores semânticas */
         --corp-80: rgba(0, 143, 236, .8); --corp-64: rgba(0, 143, 236, .64); --corp-40: rgba(0, 143, 236, .4); --corp-24: rgba(0, 143, 236, .24);
         --xp-80: rgba(144, 19, 254, .8); --xp-64: rgba(144, 19, 254, .64); --xp-40: rgba(144, 19, 254, .4); --xp-24: rgba(144, 19, 254, .24);
         --warn-sys: #FC4D64; --ok-sys: #3BD041; --att-sys: #F5AD38;
@@ -293,13 +294,19 @@
          empurrar os icones para a borda oposta. */
       .phone .statusbar .sensor { display: none; }
       .statusbar .sb-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-      .statusbar .sb-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-      .statusbar .sb-appicons { display: flex; align-items: center; gap: 4px; }
-      .statusbar .sb-appicons .sb-ai { width: 20px; height: 20px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); display: flex; align-items: center; justify-content: center; }
-      .statusbar .sb-appicons .sb-ai svg { width: 12px; height: 12px; }
+      .statusbar .sb-right { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+      .statusbar .sb-appicons { display: flex; align-items: center; gap: 3px; }
+      .statusbar .sb-appicons .sb-ai { display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
+      .statusbar .sb-appicons .sb-more { font-size: 10px; font-weight: 700; color: var(--ink-3); letter-spacing: 1px; line-height: 1; }
+      .statusbar .sb-appicons .sb-ai svg { width: 8px; height: 8px; }
       .phone .statusbar .sb-btn { margin-left: 0; }
-      .statusbar .sb-keys { margin-left: 2px; }
-      .sb-mini { background: none; border: 0; padding: 6px 2px; margin: -6px -2px; cursor: pointer; color: inherit; display: flex; align-items: center; gap: 6px; min-height: 36px; }
+      /* Grade única de ícones de sistema: mesma medida (16px), mesma linha
+         de base (flex centrado), espaçamento uniforme de 5px, bateria à
+         extrema direita. Sinal/bateria mantêm a proporção horizontal
+         natural (barras e pilha); os glifos são 16×16 na grade Maze. */
+      .statusbar .sb-ic { display: flex; align-items: center; justify-content: center; height: 16px; min-width: 16px; color: inherit; }
+      .statusbar .sb-ic[hidden] { display: none; }
+      .statusbar .sb-btn { background: none; border: 0; padding: 6px 2px; margin: -6px -2px; cursor: pointer; min-height: 28px; }
       .sb-popover { position: absolute; top: calc(56px + var(--sat)); right: 12px; z-index: 48; width: min(300px, calc(100vw - 24px)); background: var(--bg); border-radius: 16px; padding: 14px 16px; display: none; }
       .sb-popover.show { display: block; }
       .sb-popover h4 { margin: 0 0 6px; font: 700 15px "Space Grotesk", "Inter", system-ui, sans-serif; display: flex; align-items: center; gap: 8px; }
@@ -320,8 +327,8 @@
       .page { width: 100%; flex: none; height: 100%; overflow-y: auto; padding: 8px 20px 12px; scrollbar-width: none; }
       .page::-webkit-scrollbar { display: none; }
 
-      .widgets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-      .widget { border-radius: var(--r5); padding: 14px 16px; position: relative; overflow: hidden; min-height: 96px; }
+      .widgets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+      .widget { border-radius: var(--r5); padding: 10px 14px; position: relative; overflow: hidden; min-height: 64px; }
       .widget.span4 { grid-column: span 4; }
       .widget.span2 { grid-column: span 2; }
       .widget .w-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
@@ -335,96 +342,100 @@
       .editing .widget .w-label { margin-left: 30px; transition: margin .25s; }
       .widget.gone { display: none; }
       /* Launcher Maze: slot que segura o lugar do widget removido */
-      .widget-slot { border-radius: var(--r5); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); cursor: pointer; min-height: 96px; }
+      .widget-slot { border-radius: var(--r5); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); cursor: pointer; min-height: 64px; }
       .widget-slot.span4 { grid-column: span 4; }
       .widget-slot.span2 { grid-column: span 2; }
-      .widget-slot .plus { font-size: 22px; font-weight: 300; }
-      .widget-slot span { font-size: 12px; font-weight: 600; }
+      .widget-slot .plus { font-size: 18px; font-weight: 300; }
+      .widget-slot span { font-size: 11px; font-weight: 600; }
       .app .badge.dot { min-width: 9px; width: 9px; height: 9px; padding: 0; font-size: 0; border-radius: 50%; }
       .apps-icon-btn { border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 14px; background: var(--surface); color: var(--ink-2); padding: 0; margin-left: 4px; }
       .folder-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 6px; }
       .folder-apps > div { position: relative; }
-      .folder-apps .fminus { position: absolute; top: -6px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; border: 0; font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
+      .folder-apps .fminus { position: absolute; top: -6px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: var(--on-accent); border: 0; font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; z-index: 2; }
       .lock-layout .minus { display: none !important; }
       @media (orientation: landscape) { .phone.lock-portrait { width: min(430px, 100vw); margin-left: auto; margin-right: auto; } }
 
-      /* Widget relógio */
-      .w-clock .big { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: clamp(38px, 11.7cqw, 62px); font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-      .w-clock .big small { font-size: 19px; color: var(--ink-3); font-weight: 500; }
-      .w-clock .date { margin-top: 5px; font-size: 13.5px; color: var(--ink-2); text-transform: capitalize; }
+      /* Widget relógio — compacto: relógio + data (datenum) + faixa da semana */
+      .w-clock .big { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: clamp(26px, 7.5cqw, 34px); font-weight: 700; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+      .w-clock .big small { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+      .w-clock .date { display: none; /* redundante: o datenum já mostra o dia */ }
 
       /* Pilha inteligente — cartões empilhados em grade: a altura do widget
          é a do cartão mais alto (nada é cortado, em nenhuma resolução) */
       .w-stack { padding: 0; display: grid; }
-      .stack-card { grid-area: 1 / 1; min-width: 0; padding: 14px 16px 26px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s, transform .3s, visibility 0s linear .3s; pointer-events: none; }
+      .stack-card { grid-area: 1 / 1; min-width: 0; padding: 10px 14px 18px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s, transform .3s, visibility 0s linear .3s; pointer-events: none; }
       .stack-card.active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .3s, transform .3s; }
-      .w-datenum { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
-      .w-datenum b { font: 700 44px "Space Grotesk", "Inter", system-ui, sans-serif; line-height: 1; letter-spacing: -.02em; }
-      .w-datenum span { font-size: 13px; font-weight: 600; color: var(--ink-2); text-transform: capitalize; }
-      .w-week { display: flex; gap: 4px; margin-top: 10px; }
-      .w-week i { flex: 1; font-style: normal; text-align: center; font-size: 11px; line-height: 1.5; padding: 4px 0 3px; border-radius: 8px; color: var(--ink-2); }
-      .w-week i b { display: block; font-size: 12.5px; color: var(--ink); }
-      .w-week i.on { background: var(--tile-dark); color: var(--tile-dark-ink); }
-      .w-week i.on b { color: var(--tile-dark-ink); }
-      /* Widget Clima — modelo da referencia 1000002990_5_2m3x.jpg: cartao escuro,
-         cidade + condicao em caixa alta, temperatura gigante, max/min com setas,
-         faixa de 6 dias com esferas translucidas, dia selecionado em Corporate. */
-      .home .widget.w-wx { background: #10131A; color: #F6F7FB; }
-      .w-wx .minus { background: rgba(246, 247, 251, .18); color: #F6F7FB; }
-      .w-wx .wxw-top { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+      .w-datenum { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+      .w-datenum b { font: 700 26px "Space Grotesk", "Inter", system-ui, sans-serif; line-height: 1; letter-spacing: -.02em; }
+      .w-datenum span { font-size: 11px; font-weight: 600; color: var(--ink-2); text-transform: capitalize; }
+      .w-week { display: flex; gap: 3px; margin-top: 6px; }
+      .w-week i { flex: 1; font-style: normal; text-align: center; font-size: 10px; line-height: 1.5; padding: 3px 0 2px; border-radius: 8px; color: var(--ink-2); }
+      .w-week i b { display: block; font-size: 11px; color: var(--ink); }
+      .w-week i.on { background: var(--corp); color: var(--on-accent); }
+      .w-week i.on b { color: var(--on-accent); }
+      /* Widget Clima — modelo da referencia 1000002990_5_2m3x.jpg: cartao em
+         cinza da paleta (nunca preto #10131A), cidade + condicao em caixa
+         alta, temperatura compacta, max/min com setas, faixa de 6 dias com
+         esferas translucidas, dia selecionado em Corporate. Cor só em
+         elementos pequenos: o ícone do sol e o dia selecionado. */
+      .home .widget.w-wx { background: var(--surface); color: var(--ink); }
+      .w-wx .wxw-top { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
       .w-wx .wxw-ic { flex: none; display: flex; }
-      .w-wx .wxw-ic svg { width: 46px; height: 46px; }
+      .w-wx .wxw-ic svg { width: 28px; height: 28px; }
       .w-wx .wxw-city { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-      .w-wx .wxw-city b { font: 700 16px "Space Grotesk", "Inter", system-ui, sans-serif; }
-      .w-wx .wxw-city span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #A3A3A3; }
-      .w-wx .wxw-temp { font: 700 46px/1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-      .w-wx .wxw-mm { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-variant-numeric: tabular-nums; color: #D4D4D4; }
+      .w-wx .wxw-city b { font: 700 14px "Space Grotesk", "Inter", system-ui, sans-serif; }
+      .w-wx .wxw-city span { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+      .w-wx .wxw-temp { font: 700 28px/1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+      .w-wx .wxw-mm { display: flex; flex-direction: column; gap: 2px; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
       .w-wx .wxw-mm > span { display: flex; align-items: center; gap: 3px; }
-      .w-wx .wxw-sep { border-top: 1px dashed rgba(246, 247, 251, .28); margin: 12px 0 10px; }
+      .w-wx .wxw-sep { border-top: 1px dashed var(--surface-3); margin: 8px 0 6px; }
       .w-wx .wxw-days { display: flex; gap: 6px; }
-      .w-wx .wxd { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: 999px; background: rgba(246, 247, 251, .07); font-size: 10.5px; color: #D4D4D4; }
-      .w-wx .wxd svg { width: 24px; height: 24px; }
-      .w-wx .wxd b { font-size: 12px; color: #F6F7FB; font-variant-numeric: tabular-nums; }
-      .w-wx .wxd.on { background: var(--corp); color: #fff; }
-      .w-wx .wxd.on b { color: #fff; }
+      .w-wx .wxd { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; border-radius: 999px; background: var(--surface-2); font-size: 10px; color: var(--ink-2); }
+      .w-wx .wxd svg { width: 18px; height: 18px; }
+      .w-wx .wxd b { font-size: 11px; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .w-wx .wxd.on { background: var(--corp); color: var(--on-accent); }
+      .w-wx .wxd.on b { color: var(--on-accent); }
 
       /* Widget Timer — modelo da referencia 1000002991_3_k5z0.jpg: chips 5/10/20,
-         cartao escuro, tempo gigante + Stop, anel ciano com pausa no centro. */
+         cartao em cinza da paleta (nunca preto #10131A), tempo compacto + Stop,
+         anel em cinza com progresso ciano (token --c-lblue) e pausa no centro.
+         Cor só em elementos pequenos: o anel de progresso e o chip selecionado. */
       .home .widget.w-timer { background: transparent; padding: 0; }
-      .w-timer .tm-chips { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
-      .w-timer .tm-chip { border: 0; border-radius: 10px; background: var(--surface-3); color: var(--ink-2); font: 600 13px "Inter", system-ui, sans-serif; padding: 8px 16px; cursor: pointer; min-height: 34px; transition: background .2s, color .2s; }
-      .w-timer .tm-chip.on { background: #143C4B; color: #21B4E0; }
-      .w-timer .tm-card { background: #10131A; color: #F6F7FB; border-radius: 28px; padding: 18px; display: flex; align-items: center; gap: 16px; }
+      .w-timer .tm-chips { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+      .w-timer .tm-chip { border: 0; border-radius: 10px; background: var(--surface-3); color: var(--ink-2); font: 600 12px "Inter", system-ui, sans-serif; padding: 6px 12px; cursor: pointer; min-height: 28px; transition: background .2s, color .2s; }
+      .w-timer .tm-chip.on { background: var(--blue-bg); color: var(--blue); }
+      .w-timer .tm-card { background: var(--surface); color: var(--ink); border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
       .w-timer .tm-left { flex: 1; min-width: 0; }
-      .w-timer .tm-label { margin: 0; font-size: 13px; color: #A3A3A3; }
-      .w-timer .tm-time { font: 700 44px/1.1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-      .w-timer .tm-stop { margin-top: 10px; border: 0; border-radius: 10px; background: #262626; color: #F6F7FB; font: 600 14px "Inter", system-ui, sans-serif; padding: 9px 22px; cursor: pointer; min-height: 36px; transition: transform .18s; }
+      .w-timer .tm-label { margin: 0; font-size: 11px; color: var(--ink-3); }
+      .w-timer .tm-time { font: 700 28px/1.1 "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+      .w-timer .tm-stop { margin-top: 8px; border: 0; border-radius: 10px; background: var(--surface-3); color: var(--ink); font: 600 12.5px "Inter", system-ui, sans-serif; padding: 7px 16px; cursor: pointer; min-height: 30px; transition: transform .18s; }
       .w-timer .tm-stop:active { transform: scale(.94); }
-      .w-timer .tm-ring { position: relative; width: 132px; height: 132px; flex: none; background: #1A4556; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
-      .w-timer .tm-ring > svg { width: 112px; height: 112px; transform: rotate(-90deg); }
-      .w-timer .tm-track { fill: none; stroke: rgba(246, 247, 251, .14); stroke-width: 9; }
-      .w-timer .tm-prog { fill: none; stroke: #21B4E0; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 0; transition: stroke-dashoffset .9s linear; }
-      .w-timer .tm-center { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #000; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .18s; }
+      .w-timer .tm-ring { position: relative; width: 72px; height: 72px; flex: none; background: var(--surface-2); border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+      .w-timer .tm-ring > svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+      .w-timer .tm-track { fill: none; stroke: var(--surface-3); stroke-width: 9; }
+      .w-timer .tm-prog { fill: none; stroke: var(--c-lblue); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 0; transition: stroke-dashoffset .9s linear; }
+      .w-timer .tm-center { position: absolute; inset: 0; margin: auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--tile-dark); color: var(--tile-dark-ink); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .18s; }
       .w-timer .tm-center:active { transform: scale(.92); }
       .w-timer .tm-center .morph-pp { margin: 0; }
-      .stack-agenda { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
-      .sa-row { display: flex; gap: 9px; align-items: baseline; }
-      .sa-time { font: 700 12px "Space Grotesk", "Inter", system-ui, sans-serif; color: var(--ink-2); min-width: 38px; }
-      .sa-tx { flex: 1; min-width: 0; } .sa-tx b { display: block; font-size: 12.5px; line-height: 1.3; } .sa-tx span { display: block; font-size: 11.5px; color: var(--ink-2); }
-      .sa-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; align-self: center; } .sa-dot.blue { background: var(--blue); } .sa-dot.green { background: var(--green); } .sa-dot.red { background: var(--red); }
+      .w-timer .tm-center svg { width: 18px; height: 18px; }
+      .stack-agenda { margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+      .sa-row { display: flex; gap: 8px; align-items: baseline; }
+      .sa-time { font: 700 11px "Space Grotesk", "Inter", system-ui, sans-serif; color: var(--ink-2); min-width: 38px; }
+      .sa-tx { flex: 1; min-width: 0; } .sa-tx b { display: block; font-size: 12px; line-height: 1.3; } .sa-tx span { display: block; font-size: 11px; color: var(--ink-2); }
+      .sa-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; align-self: center; } .sa-dot.blue { background: var(--blue); } .sa-dot.green { background: var(--green); } .sa-dot.amber { background: var(--att-sys); }
       .stack-dots { position: absolute; right: 14px; bottom: 10px; display: flex; gap: 5px; z-index: 3; }
       .stack-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); opacity: .35; }
       .stack-dots i.on { opacity: 1; background: var(--ink); }
-      .btn.danger { background: var(--red); color: #fff; }
+      .btn.danger { background: var(--red); color: var(--on-accent); }
       .cal-nav { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
       .cal-nav .w-label { flex: 1; text-align: center; margin: 0; text-transform: capitalize; }
       .cal-grid span { position: relative; }
-      .cal-grid span .ev-dot { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--red); }
+      .cal-grid span .ev-dot { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--corp); }
       .ag-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; }
       .ag-row + .ag-row { border-top: 1px solid var(--surface-2); }
-      .ag-day { font: 700 38px "Space Grotesk", "Inter", system-ui, sans-serif; line-height: 1; min-width: 54px; letter-spacing: -.02em; }
+      .ag-day { font: 700 28px "Space Grotesk", "Inter", system-ui, sans-serif; line-height: 1; min-width: 54px; letter-spacing: -.02em; }
       .ag-tx { flex: 1; min-width: 0; } .ag-next { display: block; font-size: 11px; color: var(--ink-3); } .ag-tx b { display: block; font-size: 14px; line-height: 1.3; } .ag-tx span { display: block; font-size: 12.5px; color: var(--ink-2); }
-      .ag-chev { flex: none; color: var(--red); font-size: 22px; font-weight: 700; line-height: 1; }
+      .ag-chev { flex: none; color: var(--corp); font-size: 18px; font-weight: 700; line-height: 1; }
       .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 11px; margin-top: 4px; }
       .cal-grid b { color: var(--ink-3); font-weight: 600; font-size: 9.5px; padding: 2px 0; }
       .cal-grid span { padding: 2.5px 0; border-radius: 50%; color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -437,22 +448,22 @@
       .sys-row span:first-child { color: var(--ink-3); }
       .sys-row span:last-child { font-weight: 600; text-align: right; }
 
-      /* Widget foco / privacidade / notas / pacotes */
-      .w-focus .time { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: clamp(24px, 7.5cqw, 38px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
-      .w-focus .row, .w-priv .row { display: flex; gap: 8px; margin-top: 9px; }
+      /* Widget foco / privacidade / notas / pacotes — compactos */
+      .w-focus .time { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: clamp(20px, 6cqw, 28px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.05; }
+      .w-focus .row, .w-priv .row { display: flex; gap: 8px; margin-top: 6px; }
       .mini-btn { border: 0; cursor: pointer; border-radius: var(--r3); padding: 7px 13px; font: 600 12.5px "Inter", system-ui, sans-serif; color: var(--ink); min-height: 36px; }
       .mini-btn:active { box-shadow: none; }
-      .mini-btn.primary { background: var(--tile-dark); color: var(--tile-dark-ink); }
-      .w-priv .fact { font-size: 12.5px; color: var(--ink-2); padding: 5px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+      .mini-btn.primary { background: var(--corp); color: var(--on-accent); }
+      .w-priv .fact { font-size: 12px; color: var(--ink-2); padding: 4px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
       .w-priv .fact span { flex: 1 1 auto; }
       .w-priv .fact b { flex: none; text-align: right; }
       .w-priv .fact b { color: var(--ink); font-weight: 600; }
       .w-notes textarea {
         width: 100%; border: 0; resize: none; background: transparent; color: var(--ink);
-        font: 400 14px/1.5 "Inter", system-ui, sans-serif; outline: none; height: 62px; padding: 2px;
+        font: 400 13px/1.5 "Inter", system-ui, sans-serif; outline: none; height: 44px; padding: 2px;
       }
       .w-notes textarea::placeholder { color: var(--ink-3); }
-      .pkg-row { display: flex; align-items: center; gap: 9px; padding: 6.5px 0; border-top: none; font-size: 13px; }
+      .pkg-row { display: flex; align-items: center; gap: 9px; padding: 5px 0; border-top: none; font-size: 12.5px; }
       .pkg-row:first-of-type { border-top: 0; }
       .pkg-row .nm { flex: 1; min-width: 0; }
       .pkg-row .nm b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -533,7 +544,7 @@
       .sc-tile.on { background: var(--tile-dark); color: var(--tile-dark-ink); box-shadow: none; }
       .sc-tile.on small { color: inherit; opacity: .65; }
       .sc-tile.off-dim { opacity: .38; }
-      .sc-tile .sc-x { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; min-height: 22px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; }
+      .sc-tile .sc-x { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; min-height: 22px; border-radius: 50%; border: 0; background: var(--red); color: var(--on-accent); font-size: 13px; line-height: 1; cursor: pointer; display: none; align-items: center; justify-content: center; }
       .overlay.mode-edit .sc-tile .sc-x { display: flex; }
       .sc-viewport { display: none; position: relative; overflow: hidden; height: auto; flex: none; }
       .overlay.mode-expanded .sc-viewport { display: block; }
@@ -560,7 +571,7 @@
       .notif .n-body { flex: 1; min-width: 0; }
       .notif .n-top { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); }
       .notif .n-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
-      .notif .n-dot.green { background: var(--green); } .notif .n-dot.blue { background: var(--blue); } .notif .n-dot.red { background: var(--red); } .notif .n-dot.gray { background: var(--ink-3); }
+      .notif .n-dot.green { background: var(--green); } .notif .n-dot.blue { background: var(--blue); } .notif .n-dot.red { background: var(--red); } .notif .n-dot.amber { background: var(--att-sys); } .notif .n-dot.gray { background: var(--ink-3); } .notif .n-dot.gray { background: var(--ink-3); }
       .notif .n-time { margin-left: auto; font-size: 11px; }
       .notif b { display: block; font-size: 13.5px; margin-top: 1px; }
       .notif p { margin: 1px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
@@ -634,7 +645,7 @@
       .switch { position: relative; width: 52px; height: 32px; flex: none; border: 0; border-radius: 18px; cursor: pointer; background: var(--surface-2); box-shadow: none; padding: 0; min-height: 32px; }
       .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); box-shadow: none; transition: left .22s; }
       .switch[aria-checked="true"] { background: var(--corp); box-shadow: none; }
-      .switch[aria-checked="true"]::after { left: 23px; background: #fff; }
+      .switch[aria-checked="true"]::after { left: 23px; background: var(--on-accent); }
       .switch:focus-visible { outline: 2px solid var(--corp-40); outline-offset: 2px; }
       .switch[disabled], .switch[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
       /* Icones que morpham entre estados (sol<->lua, play<->pause) */
@@ -649,8 +660,6 @@
       .morph-pp.is-playing .mpp-play { opacity: 0; transform: scale(.4); }
       .morph-pp:not(.is-playing) .mpp-pause { opacity: 0; transform: scale(.4); }
       @keyframes icon-morph { 0% { transform: scale(.5) rotate(-60deg); opacity: .2; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-      .switch.red[aria-checked="true"] { background: var(--red); }
-      .switch.red[aria-checked="true"]::after { background: #fff; }
 
       /* ============ Componentes do sistema (prancha 1000002994_1_weqt.jpg) ============
          Checkbox, radio, indicador, avatar, link, erro e selo "Hello" — nos dois
@@ -661,7 +670,7 @@
       .mz-check .mz-box, .mz-radio .mz-box { flex: none; width: 22px; height: 22px; border: 2px solid var(--g-400); background: var(--surface); transition: background .2s, border-color .2s, box-shadow .2s; position: relative; }
       .mz-check .mz-box { border-radius: 6px; }
       .mz-check input:checked + .mz-box { background: var(--corp); border-color: var(--corp); }
-      .mz-check input:checked + .mz-box::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 5px; height: 10px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); }
+      .mz-check input:checked + .mz-box::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 5px; height: 10px; border-right: 2.5px solid var(--on-accent); border-bottom: 2.5px solid var(--on-accent); transform: rotate(45deg); }
       .mz-radio .mz-box { border-radius: 50%; }
       .mz-radio input:checked + .mz-box { border-color: var(--corp); }
       .mz-radio input:checked + .mz-box::after { content: ""; position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; border-radius: 50%; background: var(--corp); }
@@ -671,7 +680,7 @@
       .mz-check:has(input:disabled), .mz-radio:has(input:disabled) { opacity: .55; cursor: not-allowed; }
       .mz-ind { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink-2); }
       .mz-ind .mz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ind, var(--corp)); flex: none; }
-      .mz-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--av, var(--corp)); color: #fff; font: 700 13px "Space Grotesk", "Inter", system-ui, sans-serif; flex: none; }
+      .mz-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--av, var(--corp)); color: var(--on-accent); font: 700 13px "Space Grotesk", "Inter", system-ui, sans-serif; flex: none; }
       .mz-link { color: var(--corp); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--corp-40); }
       .mz-link:hover { border-bottom-color: var(--corp); }
       .mz-link:focus-visible { outline: 2px solid var(--corp-40); outline-offset: 2px; border-radius: 4px; }
@@ -694,7 +703,7 @@
       .clock-ring { width: 168px; height: 168px; margin: 0 auto; position: relative; }
       .clock-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
       .clock-ring .ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 3; }
-      .clock-ring .ring-fg { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1); }
+      .clock-ring .ring-fg { fill: none; stroke: var(--corp); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.34,1.56,.64,1); }
       .clock-ring .ring-time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
       .clock-ring .ring-time b { font: 700 44px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -.02em; line-height: 1; }
       .clock-ring .ring-time span { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
@@ -707,7 +716,7 @@
 
       .btn { border: 0; cursor: pointer; border-radius: var(--r4); padding: 12px 18px; font: 600 14px "Inter", system-ui, sans-serif; color: var(--ink); min-height: 46px; }
       .btn:active { box-shadow: none; }
-      .btn.primary { background: var(--tile-dark); color: var(--tile-dark-ink); }
+      .btn.primary { background: var(--corp); color: var(--on-accent); }
       .btn.block { width: 100%; }
       .btn[disabled] { opacity: .45; cursor: default; }
       .progress { height: 10px; border-radius: 6px; overflow: hidden; margin: 12px 0 4px; }
@@ -784,13 +793,13 @@
 
       /* Toasts */
       .toasts { position: absolute; top: auto; bottom: calc(96px + var(--sab)); left: 0; right: 0; z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 20px; }
-      .toast { width: min(340px, 100%); border-radius: 16px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; gap: 10px; align-items: center; background: var(--surface-2); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.14); animation: toast-in .3s cubic-bezier(.2,.9,.3,1.2); max-width: 100%; pointer-events: auto; }
-      .toast.neutral { background: #EDEFF0; } .toast.blue { background: #E4EBFB; } .toast.green { background: #DDF2E4; } .toast.yellow { background: #FEF3C7; } .toast.red { background: #FBE7E5; }
+      .toast { width: min(340px, 100%); border-radius: 16px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; gap: 10px; align-items: center; background: var(--surface-2); color: var(--ink); box-shadow: none; animation: toast-in .3s cubic-bezier(.2,.9,.3,1.2); max-width: 100%; pointer-events: auto; }
+      .toast.neutral { background: var(--surface-2); } .toast.blue { background: var(--blue-bg); } .toast.green { background: var(--green-bg); } .toast.yellow { background: var(--warn-bg); } .toast.red { background: var(--red-bg); }
       .toast .t-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.65); display: flex; align-items: center; justify-content: center; }
       .toast.neutral .t-ic { color: var(--ink-2); } .toast.blue .t-ic { color: var(--blue); } .toast.green .t-ic { color: var(--green); } .toast.yellow .t-ic { color: var(--warn); } .toast.red .t-ic { color: var(--red); }
       .toast .t-tx { flex: 1; min-width: 0; } .toast .t-tx b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.3; } .toast .t-tx span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-2); margin-top: 1px; line-height: 1.35; }
       .toast .t-x { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: var(--ink-2); font-size: 15px; line-height: 1; cursor: pointer; padding: 0; } .toast .t-x:hover { background: rgba(0,0,0,.07); }
-      :root[data-theme="dark"] .toast.neutral { background: #26292C; } :root[data-theme="dark"] .toast.blue { background: #1D2A45; } :root[data-theme="dark"] .toast.green { background: #16382A; } :root[data-theme="dark"] .toast.yellow { background: #3A2E10; } :root[data-theme="dark"] .toast.red { background: #3D1F1C; }
+      :root[data-theme="dark"] .toast.neutral { background: var(--surface-2); } :root[data-theme="dark"] .toast.blue { background: var(--blue-bg); } :root[data-theme="dark"] .toast.green { background: var(--green-bg); } :root[data-theme="dark"] .toast.yellow { background: var(--warn-bg); } :root[data-theme="dark"] .toast.red { background: var(--red-bg); }
       :root[data-theme="dark"] .toast .t-ic { background: rgba(255,255,255,.08); } :root[data-theme="dark"] .toast .t-x:hover { background: rgba(255,255,255,.1); }
       .toast.out { opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .3s; }
       @keyframes toast-in { from { opacity: 0; transform: translateY(-10px) scale(.95); } }
@@ -889,7 +898,7 @@
       .btn, .mini-btn, .tab, .seg button, .sc-tile, .dial-grid button, .calc-grid button { transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s; }
       .btn:active, .mini-btn:active, .dial-grid button:active, .calc-grid button:active { transform: scale(.94); }
       .btn:hover, .mini-btn:hover { background: var(--surface-3); }
-      .btn.primary:hover { background: var(--tile-dark); opacity: .88; }
+      .btn.primary:hover { background: var(--corp); opacity: .88; }
       .sc-tile { background: var(--surface-2); }
       .sc-tile:active { transform: scale(.92); }
       .tab { transition: background .2s, color .2s, transform .2s; }
@@ -1090,7 +1099,7 @@
       .notif .n-tile { width: 40px; height: 40px; }
       .notif .n-tile svg { width: 27px; height: 27px; }
       .set-icon svg { width: 24px; height: 24px; }
-      .app .badge { background: var(--red); color: #fff; }
+      .app .badge { background: var(--red); color: var(--on-accent); }
       :root[data-theme="dark"] .app .badge { color: #260b08; }
       .sc-tile, .sc-tile.on { background: transparent !important; color: var(--ink) !important; }
       .sc-tile svg { width: 27px; height: 27px; }
@@ -1155,7 +1164,7 @@
       .raised-sm, .inset { background: var(--surface-2); box-shadow: none; }
 
       /* Painéis suaves de volta (widgets), com respiro generoso */
-      .home .widget { background: var(--surface); box-shadow: var(--soft-sh); border-radius: 28px; padding: 18px; min-height: 0; }
+      .home .widget { background: var(--surface); box-shadow: var(--soft-sh); border-radius: 20px; padding: 12px 14px; min-height: 0; }
       .home .widget.w-stack { padding: 4px 18px; }
       .stack-card { padding: 14px 0 26px; }
       .w-clock .big { font-size: clamp(50px, 15cqw, 80px); }
@@ -1180,7 +1189,7 @@
       .recent-card .rc-tile { width: 50px; height: 50px; } .recent-card .rc-tile svg { width: 38px; height: 38px; }
       .notif .n-tile { width: 42px; height: 42px; background: transparent !important; } .notif .n-tile svg { width: 30px; height: 30px; }
       .set-icon { background: transparent !important; } .set-icon svg { width: 27px; height: 27px; }
-      .app .badge { background: var(--red); color: #fff; border-radius: 999px; }
+      .app .badge { background: var(--red); color: var(--on-accent); border-radius: 999px; }
       :root[data-theme="dark"] .app .badge { color: #2A0E08; }
 
       /* Dock em pílula preta; toque mostra pílula tonal */
@@ -1209,17 +1218,17 @@
 
       /* Controles em pílula e toggles calmos */
       .btn { border-radius: 999px; background: var(--surface-2); }
-      .btn.primary { background: var(--tile-dark); color: var(--tile-dark-ink); }
+      .btn.primary { background: var(--corp); color: var(--on-accent); }
       .mini-btn { border-radius: 999px; background: var(--surface-2); }
-      .mini-btn.primary { background: var(--tile-dark); color: var(--tile-dark-ink); }
+      .mini-btn.primary { background: var(--corp); color: var(--on-accent); }
       .tab { border-radius: 999px; } .tab.on { background: var(--tile-dark); color: var(--tile-dark-ink); }
       .seg button { border-radius: 999px; } .seg button.on { background: var(--tile-dark); color: var(--tile-dark-ink); }
       .wrow button { border-radius: 999px; }
       .switch { border-radius: 999px; background: var(--surface-3); }
       .switch::after { border-radius: 50%; background: var(--surface); }
       .switch[aria-checked="true"] { background: var(--corp); }
-      .switch[aria-checked="true"]::after { background: #fff; }
-      :root[data-theme="dark"] .switch[aria-checked="true"]::after { background: #fff; }
+      .switch[aria-checked="true"]::after { background: var(--on-accent); }
+      :root[data-theme="dark"] .switch[aria-checked="true"]::after { background: var(--on-accent); }
       input[type="range"] { border-radius: 999px; background: var(--surface-3); }
       .search-field { background: var(--surface); border-radius: 999px; box-shadow: var(--soft-sh); }
       .field { border-radius: 16px; }
@@ -1466,7 +1475,7 @@
       .sc-tile { background: var(--surface-2) !important; color: var(--ink) !important; border-radius: var(--r4); }
       .sc-tile.on { background: var(--tile-dark) !important; color: var(--tile-dark-ink) !important; }
       .switch[aria-checked="true"] { background: var(--corp); }
-      .switch[aria-checked="true"]::after { background: #fff; }
+      .switch[aria-checked="true"]::after { background: var(--on-accent); }
 
       /* Rótulos do launcher de volta */
       .home .app .lbl { display: block; font-size: 11.5px; font-weight: 500; line-height: 1.25; text-align: center; }
@@ -1620,7 +1629,7 @@
       .cam-wm .grow b { display: block; font-weight: 600; }
       .cam-wm .grow span { font-size: 12px; color: rgba(255,255,255,.55); }
       .cam-wm .switch { background: rgba(255,255,255,.22); }
-      .cam-wm .switch::after { background: #fff; }
+      .cam-wm .switch::after { background: var(--on-accent); }
       .cam-wm .switch[aria-checked="true"] { background: #F4F6F6; }
       .cam-wm .switch[aria-checked="true"]::after { background: #141414; }
       .cam-slider label { color: #fff; }
@@ -1690,15 +1699,15 @@
       /* Modo seguro do teclado: paleta 100% neutra (cinzas), sem cor
          semântica, sem sugestões — sensação de segurança para senhas
          e dados criptografados */
-      .keyboard.secure { background: #E9EBEB; }
-      :root[data-theme="dark"] .keyboard.secure { background: #1E2022; }
-      .keyboard.secure .kb-securebar { display: flex; background: #D8DBDB; color: #5A6064; }
-      :root[data-theme="dark"] .keyboard.secure .kb-securebar { background: #34373B; color: #9AA1A6; }
+      .keyboard.secure { background: var(--surface-2); }
+      :root[data-theme="dark"] .keyboard.secure { background: var(--surface); }
+      .keyboard.secure .kb-securebar { display: flex; background: var(--surface-3); color: var(--ink-2); }
+      :root[data-theme="dark"] .keyboard.secure .kb-securebar { background: var(--surface-2); color: var(--ink-2); }
       .keyboard.secure .kb-suggest { display: none; }
-      .keyboard.secure .kb-key { background: #F7F8F8 !important; color: #2A2D2F !important; }
-      .keyboard.secure .kb-key.fn, .keyboard.secure .kb-key.enter { background: #D8DBDB !important; color: #2A2D2F !important; }
-      :root[data-theme="dark"] .keyboard.secure .kb-key { background: #2A2C2E !important; color: #E8EBEB !important; }
-      :root[data-theme="dark"] .keyboard.secure .kb-key.fn, :root[data-theme="dark"] .keyboard.secure .kb-key.enter { background: #3A3D40 !important; color: #E8EBEB !important; }
+      .keyboard.secure .kb-key { background: var(--surface) !important; color: var(--ink) !important; }
+      .keyboard.secure .kb-key.fn, .keyboard.secure .kb-key.enter { background: var(--surface-3) !important; color: var(--ink) !important; }
+      :root[data-theme="dark"] .keyboard.secure .kb-key { background: var(--surface-2) !important; color: var(--ink) !important; }
+      :root[data-theme="dark"] .keyboard.secure .kb-key.fn, :root[data-theme="dark"] .keyboard.secure .kb-key.enter { background: var(--surface-3) !important; color: var(--ink) !important; }
 
       /* ================================================================
          MAZE OS v0.9 — BIOMETRIA NO FLUXO PRINCIPAL DA TELA DE BLOQUEIO
@@ -1848,13 +1857,9 @@
         .pagebar { padding: 8px 0 2px; }
       }
 
-      /* Teclas laterais simuladas na barra de status (v18): energia e
-         volume. Toque na energia bloqueia na hora; segurar abre o menu
-         de energia. Toque no volume abre a central de volume. */
-      .sb-keys { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
-      .sb-key-btn { background: none; border: 0; padding: 6px 3px; margin: -6px 0; cursor: pointer; color: inherit; display: flex; align-items: center; justify-content: center; min-height: 32px; min-width: 26px; border-radius: 8px; opacity: .85; }
-      .sb-key-btn:active { opacity: 1; transform: scale(.92); }
-      .sb-key-btn.pulse { animation: sbkey-pulse .3s ease; }
+      /* Tecla lateral simulada (v18): o botão de energia vive na tela de
+         bloqueio (.lt-power), na gaveta e nos Ajustes — nunca na statusbar.
+         Toque bloqueia na hora; segurar abre o menu de energia. */
       @keyframes sbkey-pulse { 50% { transform: scale(1.25); } }
       .lt-power { background: none; border: 0; padding: 4px; margin: -4px 0; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 28px; min-width: 24px; }
       .lt-power.pulse { animation: sbkey-pulse .3s ease; }
@@ -1908,7 +1913,7 @@
       .sos-screen { position: absolute; inset: 0; z-index: 195; display: none; align-items: center; justify-content: center; background: rgba(8,9,10,.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 24px; }
       .sos-screen.show { display: flex; }
       .sos-card { width: 100%; max-width: 340px; background: var(--surface); border-radius: 24px; padding: 22px 18px; text-align: center; }
-      .sos-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--red); color: #fff; font: 700 14px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: .08em; }
+      .sos-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--red); color: var(--on-accent); font: 700 14px "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: .08em; }
       .sos-card h3 { font: 700 21px "Space Grotesk", "Inter", system-ui, sans-serif; margin: 12px 0 2px; }
       .sos-display { font: 700 34px "Space Grotesk", "Inter", system-ui, sans-serif; margin: 8px 0 2px; font-variant-numeric: tabular-nums; min-height: 42px; }
       .sos-note { font-size: 12.5px; color: var(--ink-3); margin: 0 0 12px; }
@@ -1929,6 +1934,33 @@
       .vol-seg { margin: 14px 0 6px; }
       .vol-seg button { flex: 1; }
       .vol-note { font-size: 12px; color: var(--ink-3); line-height: 1.5; margin: 10px 0 14px; }
+
+      /* ---------- Ajustes › Sons do sistema (v27) ---------- */
+      .snd-prof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 2px; }
+      .snd-prof button { border: 0; cursor: pointer; background: var(--surface-2); border-radius: 16px; padding: 14px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; font: 600 13px "Inter", system-ui, sans-serif; color: var(--ink-2); min-height: 92px; }
+      .snd-prof button svg { color: var(--ink-2); }
+      .snd-prof button .snd-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--g-400); background: var(--surface); flex: none; position: relative; }
+      .snd-prof button.on { color: var(--ink); }
+      .snd-prof button.on svg { color: var(--corp); }
+      .snd-prof button.on .snd-dot { border-color: var(--corp); }
+      .snd-prof button.on .snd-dot::after { content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--corp); }
+      .snd-pick-row { cursor: pointer; }
+      .snd-pick-row .val { color: var(--corp); font-weight: 600; }
+      .snd-vol { margin: 6px 0 2px; }
+      .snd-vol .slider-row { margin-bottom: 12px; }
+      .snd-eq-band { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .snd-eq-band .eq-f { flex: none; width: 56px; font: 600 12.5px "Inter", system-ui, sans-serif; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .snd-eq-band input[type="range"] { flex: 1; min-width: 0; }
+      .snd-eq-band .eq-v { flex: none; width: 42px; text-align: right; font: 600 12.5px "Inter", system-ui, sans-serif; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+      .snd-time { display: flex; gap: 8px; align-items: center; }
+      .snd-time input[type="time"] { flex: 1; min-width: 0; }
+      .snd-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; margin: 4px 0 0; }
+      .snd-pick { cursor: pointer; }
+      .snd-pick .snd-play { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--ink-2); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+      .snd-pick.playing .snd-play { background: var(--corp); color: var(--on-accent); }
+      .snd-pick .snd-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--g-400); background: var(--surface); position: relative; }
+      .snd-pick.sel .snd-radio { border-color: var(--corp); }
+      .snd-pick.sel .snd-radio::after { content: ""; position: absolute; inset: 0; margin: auto; width: 9px; height: 9px; border-radius: 50%; background: var(--corp); }
     </style>
   </head>
   <body>
@@ -1963,7 +1995,7 @@
         <symbol id="i-box" viewBox="0 0 48 48"><rect x="15" y="7" width="26" height="26" rx="9" fill="currentColor" opacity=".38"/><rect x="7" y="15" width="26" height="26" rx="9" fill="currentColor"/><rect x="13.5" y="21.5" width="13" height="13" rx="4.5" fill="#fff" opacity=".92"/><circle cx="20" cy="28" r="2.7" fill="currentColor"/></symbol>
         <symbol id="i-term" viewBox="0 0 48 48"><rect x="13" y="9" width="28" height="25" rx="8" fill="currentColor" opacity=".38"/><rect x="7" y="14" width="29" height="25" rx="8" fill="currentColor"/><path d="M13.5 21.5l5.2 4.7-5.2 4.7" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="21.5" y="29.6" width="8.5" height="3" rx="1.5" fill="#fff" opacity=".9"/></symbol>
         <symbol id="i-wifi" viewBox="0 0 48 48"><path d="M7 18.5a19 19 0 0 1 34 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" opacity=".38"/><path d="M12.5 25.5a13.5 13.5 0 0 1 23 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M18 32a8 8 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><circle cx="24" cy="38.5" r="3.1" fill="currentColor"/></symbol>
-        <symbol id="i-bt" viewBox="0 0 48 48"><path d="M19 9l15 13-8.5 7.5v-13L34 22 19 35" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" opacity=".35" transform="translate(2.5 -2)"/><path d="M19 9l15 13-8.5 7.5v-13L34 22 19 35" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></symbol>
+        <symbol id="i-bt" viewBox="0 0 48 48"><path d="M17 8v32M17 8l16 16-16 16M33 24H17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".35" transform="translate(2.5 -2)"/><path d="M17 8v32M17 8l16 16-16 16M33 24H17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
         <symbol id="i-plane" viewBox="0 0 48 48"><path d="M15 20L41 7l-3.5 8L20 24z" fill="currentColor" opacity=".38"/><path d="M5 26.5L43 9l-8.6 33L27 29.5z" fill="currentColor"/><path d="M27 29.5L43 9" fill="none" stroke="#fff" stroke-width="2.4" opacity=".6"/><path d="M27 29.5l-3.8 9.6" fill="none" stroke="#fff" stroke-width="2.4" opacity=".45"/></symbol>
         <symbol id="i-bolt" viewBox="0 0 48 48"><path d="M29 4L15.5 26.5h7.5L20.5 42 35 19.5h-7.5z" fill="currentColor" opacity=".38"/><path d="M25 9L12.5 29.5h6.8L17.5 43 29.5 24h-6.8z" fill="currentColor"/></symbol>
         <symbol id="i-theme" viewBox="0 0 48 48"><circle cx="27" cy="21" r="13" fill="currentColor" opacity=".38"/><circle cx="21" cy="27" r="13" fill="currentColor"/><path d="M21 14a13 13 0 0 1 0 26z" fill="#fff" opacity=".85"/></symbol>
@@ -1979,6 +2011,12 @@
         <symbol id="i-maze" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="7" y="7" width="34" height="34" rx="3"/><path d="M7 19.5h11.5V7M29.5 41V29.5H41M7 30h9.5v11M41 18.5H29.5V7M18.5 30v-6h11v6"/></g></symbol>
         <symbol id="i-power" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M24 9v11" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M15.5 14.5a12.5 12.5 0 1 0 17 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></g><path d="M24 9v11" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M15.5 14.5a12.5 12.5 0 1 0 17 0" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M16.5 15.5a11.5 11.5 0 0 0 4.5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></symbol>
         <symbol id="i-volume" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M8 19h6l8-7v24l-8-7H8z" fill="currentColor"/><path d="M28 17a8 8 0 0 1 0 14M32.5 13a14 14 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></g><path d="M8 19h6l8-7v24l-8-7H8z" fill="currentColor"/><path d="M28 17a8 8 0 0 1 0 14M32.5 13a14 14 0 0 1 0 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><rect x="11" y="22" width="5" height="3" rx="1.5" fill="#fff" opacity=".55"/></symbol>
+        <symbol id="i-alarm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.5 1.5"/><path d="M5.5 3.5 8 6M18.5 3.5 16 6"/><path d="M9.5 20.5 8 22.5M14.5 20.5 16 22.5"/></g></symbol>
+        <symbol id="i-nfc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 18.5a11 11 0 0 1 11-11"/><path d="M4.5 14.5a7 7 0 0 1 7-7"/></g><circle cx="4.5" cy="18.5" r="1.4" fill="currentColor"/></symbol>
+        <symbol id="i-vpn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h8.5"/><path d="M17.5 12v3M20.5 12v2"/></g></symbol>
+        <symbol id="i-vibrate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="18" rx="2"/><path d="M5 8.5v7M19 8.5v7"/></g></symbol>
+        <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></symbol>
+        <symbol id="i-eq" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-7M5 9V4M12 20v-11M12 5V4M19 20v-4M19 12V4"/><circle cx="5" cy="11" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="19" cy="14" r="1.6"/></g></symbol>
         <symbol id="i-video" viewBox="0 0 48 48"><rect x="13" y="12" width="24" height="22" rx="7" fill="currentColor" opacity=".38"/><rect x="6" y="15" width="25" height="22" rx="7" fill="currentColor"/><path d="M31 21.5l11-5.8v20.6l-11-5.8z" fill="currentColor" opacity=".38"/><circle cx="18.5" cy="26" r="3.4" fill="#fff" opacity=".9"/></symbol>
         <symbol id="i-aperture" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="4" opacity=".4"/><circle cx="24" cy="24" r="9" fill="currentColor"/><circle cx="20.8" cy="20.8" r="2.6" fill="#fff" opacity=".65"/></symbol>
         <symbol id="i-archive" viewBox="0 0 48 48"><rect x="10" y="7" width="34" height="10" rx="5" fill="currentColor" opacity=".38"/><rect x="6" y="9" width="34" height="10" rx="5" fill="currentColor"/><path d="M10 19h26v15.5A5.5 5.5 0 0 1 30.5 40h-15A5.5 5.5 0 0 1 10 34.5z" fill="currentColor" opacity=".38"/><rect x="18" y="26" width="10" height="3.4" rx="1.7" fill="currentColor"/></symbol>
@@ -2002,8 +2040,8 @@
       <div class="card raised">
         <h2>Gestos</h2>
         <div class="gesture-row"><span class="arr">↑</span><p><b>Na tela de bloqueio, deslize para cima</b> — revela a autenticação: PIN com desbloqueio automático (demo: 1234) ou senha (demo: maze), com o leitor de digitais logo abaixo do teclado. O rosto fica sempre ativo (ícone discreto no topo): ao reconhecer, mostra o check e fica na tela de bloqueio — o próximo deslize ↑ entra direto na tela inicial. Ajustes › Tela de bloqueio troca o método e o papel de parede</p></div>
-        <div class="gesture-row"><span class="arr">⏻</span><p><b>Tecla lateral (energia)</b> — ícone de energia na barra de status e na tela de bloqueio: toque bloqueia na hora; segure para abrir o menu de energia. No menu há um só botão: segure 1 s e solte para desligar, 5 s para reiniciar, 5 toques rápidos para a emergência (simulação, sem ligação real). Sem gesto, o aparelho trava sozinho em alguns segundos. Também em: gaveta de atalhos e Ajustes › Desligar (último item). Ao abrir, só o labirinto animado aparece (boot, sem texto)</p></div>
-        <div class="gesture-row"><span class="arr">♪</span><p><b>Central de volume</b> — ícone de volume na barra de status ou atalho "Volume" na gaveta: barra 0–100, Toque / Vibrar / Silencioso e Não perturbe. As teclas físicas não são interceptáveis por um PWA</p></div>
+        <div class="gesture-row"><span class="arr">⏻</span><p><b>Tecla lateral (energia)</b> — botão de energia na tela de bloqueio: toque bloqueia na hora; segure para abrir o menu de energia. No menu há um só botão: segure 1 s e solte para desligar, 5 s para reiniciar, 5 toques rápidos para a emergência (simulação, sem ligação real). Sem gesto, o aparelho trava sozinho em alguns segundos. Também em: gaveta de atalhos e Ajustes › Desligar (último item). Ao abrir, só o labirinto animado aparece (boot, sem texto)</p></div>
+        <div class="gesture-row"><span class="arr">♪</span><p><b>Central de volume</b> — atalho "Volume" na gaveta: barra 0–100, Toque / Vibrar / Silencioso e Não perturbe. As teclas físicas não são interceptáveis por um PWA</p></div>
         <div class="gesture-row"><span class="arr">↓</span><p><b>Toque e deslize do topo</b> — gaveta rápida: 1 linha com 5 atalhos (editáveis)</p></div>
         <div class="gesture-row"><span class="arr">↓</span><p><b>Segurar e arrastar do topo</b> — gaveta expandida: 2 linhas de 5 atalhos em cima, notificações embaixo</p></div>
         <div class="gesture-row"><span class="arr">↔</span><p><b>Na metade superior da gaveta</b> — arrastar rola por todos os atalhos</p></div>
@@ -2042,22 +2080,28 @@
       <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
 
       <div class="statusbar">
-        <!-- Esquerda: relogio + icones de notificacoes de apps (nao lidas,
-             ate 4). Direita: todos os icones de sistema (rede, bluetooth,
-             bateria) + teclas laterais. Grupos proximos, margem segura
-             de 16px nas laterais — sem espalhar. -->
+        <!-- Esquerda: relógio + ícones de notificações de apps (no máx. 3,
+             30% menores, sem caixinha; "..." quando houver mais de 3).
+             Direita: grade única de ícones de sistema, alinhada à direita,
+             mesma medida (16px, mesma linha de base, espaçamento uniforme),
+             bateria à extrema direita. Ordem (esq→dir): outros, VPN, NFC,
+             alarme, som/vibrar, bluetooth, wi-fi, rede móvel, bateria.
+             Fora da statusbar: a seta ">" (era o Bluetooth a 12px) e o
+             botão de energia (fica na gaveta e nos Ajustes). -->
         <span class="sb-left" id="sbIcons" aria-label="Abrir gaveta de atalhos e notificações">
           <span class="sb-time"><span class="live-dot sm" aria-hidden="true"></span><span id="sbTime">--:--</span></span>
           <span class="sb-appicons" id="sbAppIcons" aria-label="Notificações de aplicativos"></span>
         </span>
-        <span class="sb-right">
-            <button class="sb-mini" id="sbNetBtn" aria-label="Detalhes da rede"><svg id="sbSignal" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4" opacity=".32"/></g></svg><span id="sbNet" style="font:700 11px 'Space Grotesk'">5G</span><svg id="sbWifi" width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>
-            <span id="sbBt" title="Bluetooth ligado" style="display:flex"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bt"/></svg></span>
-            <button class="sb-mini" id="sbBattBtn" aria-label="Detalhes da bateria"><span id="sbBattPct" style="font-size:12.5px;font-variant-numeric:tabular-nums"></span><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="sbBatt" x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg></button>
-          <span class="sb-keys">
-          <button class="sb-key-btn" id="sbVolBtn" aria-label="Volume: abrir central de volume"><svg width="17" height="17"><use href="#i-volume"/></svg></button>
-          <button class="sb-key-btn" id="sbPowerBtn" aria-label="Tecla lateral: toque para bloquear, segure para abrir o menu de energia"><svg width="16" height="16"><use href="#i-power"/></svg></button>
-          </span>
+        <span class="sb-right" id="sbGrid" role="group" aria-label="Ícones de sistema">
+          <span class="sb-ic" id="sbOthers" hidden title="Não perturbe"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></span>
+          <span class="sb-ic" id="sbVpn" hidden title="VPN Maze conectada"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vpn"/></svg></span>
+          <span class="sb-ic" id="sbNfc" hidden title="NFC ativo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nfc"/></svg></span>
+          <span class="sb-ic" id="sbAlarm" hidden title="Alarme ativo"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alarm"/></svg></span>
+          <span class="sb-ic" id="sbSound" hidden title="Vibrar"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vibrate"/></svg></span>
+          <button class="sb-ic sb-btn" id="sbBt" title="Bluetooth ligado" style="display:flex" aria-label="Bluetooth: abrir gaveta de atalhos"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bt"/></svg></button>
+          <button class="sb-ic sb-btn" id="sbWifiBtn" aria-label="Wi-Fi: detalhes da rede"><svg id="sbWifi" width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5a13 13 0 0 1 18 0M6.5 10.5a8.5 8.5 0 0 1 11 0"/><circle cx="12" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+          <button class="sb-ic sb-btn" id="sbNetBtn" aria-label="Detalhes da rede"><svg id="sbSignal" width="18" height="12" viewBox="0 0 24 16" aria-hidden="true"><g fill="currentColor"><rect x="1" y="11" width="4" height="4" rx="1.4"/><rect x="7" y="8" width="4" height="7" rx="1.4"/><rect x="13" y="5" width="4" height="10" rx="1.4"/><rect x="19" y="2" width="4" height="13" rx="1.4" opacity=".32"/></g></svg><span id="sbNet" style="font:700 11px 'Space Grotesk'">5G</span></button>
+          <button class="sb-ic sb-btn" id="sbBattBtn" aria-label="Detalhes da bateria"><span id="sbBattPct" style="font-size:12.5px;font-variant-numeric:tabular-nums"></span><svg width="25" height="12" viewBox="0 0 25 12" aria-hidden="true"><rect x=".7" y=".7" width="20" height="10.6" rx="3.2" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="sbBatt" x="2.2" y="2.2" width="14" height="7.6" rx="1.8" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4Z" fill="currentColor" opacity=".45"/></svg></button>
         </span>
       </div>
       <div class="sb-popover" id="sbPopover" role="dialog" aria-label="Detalhes do sistema"></div>
@@ -2086,19 +2130,19 @@
                   <div class="live-row"><span class="live-dot" aria-hidden="true"></span><span class="live-txt">Sistema ativo</span><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="live-up" id="liveUptime">sessão 00:00</span></div>
                 </div>
 
-                <div class="widget span4 raised w-wx" data-widget="clima" id="wxWidget" role="button" tabindex="0" aria-label="Abrir Clima">
+                <div class="widget span4 raised w-wx gone" data-widget="clima" id="wxWidget" role="button" tabindex="0" aria-label="Abrir Clima">
                   <button class="minus" data-remove="clima" aria-label="Remover widget Clima">−</button>
                   <div class="wxw-top">
                     <span class="wxw-ic" id="wxWidgetIcon"></span>
                     <span class="wxw-city"><b id="wxWidgetCity">Taubaté</b><span id="wxWidgetCond">Ensolarado</span></span>
                     <span class="wxw-temp"><span id="wxWidgetTemp">27</span>°</span>
-                    <span class="wxw-mm"><span class="wxw-max"><span id="wxWidgetMax">31°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FC4D64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span><span class="wxw-min"><span id="wxWidgetMin">21°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#21B4E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></span>
+                    <span class="wxw-mm"><span class="wxw-max"><span id="wxWidgetMax">31°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" style="stroke:var(--att-sys)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span><span class="wxw-min"><span id="wxWidgetMin">21°</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" style="stroke:var(--c-lblue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></span>
                   </div>
                   <div class="wxw-sep"></div>
                   <div class="wxw-days" id="wxWidgetDays"></div>
                 </div>
 
-                <div class="widget span4 raised w-timer" data-widget="timer" id="tmWidget">
+                <div class="widget span4 raised w-timer gone" data-widget="timer" id="tmWidget">
                   <button class="minus" data-remove="timer" aria-label="Remover widget Timer">−</button>
                   <div class="tm-chips" role="group" aria-label="Duração do timer">
                     <button class="tm-chip" data-tm-min="5" data-nodrag>5 mins</button>
@@ -2118,7 +2162,7 @@
                   </div>
                 </div>
 
-                <div class="widget span4 raised w-stack" data-widget="stack" id="stackWidget">
+                <div class="widget span4 raised w-stack gone" data-widget="stack" id="stackWidget">
                   <button class="minus" data-remove="stack" aria-label="Remover pilha de widgets">−</button>
                   <div class="stack-card active" data-card="0">
                     <p class="w-label" id="calTitle">Calendário</p>
@@ -2126,7 +2170,7 @@
                     <div class="stack-agenda" id="stackAgenda">
                       <div class="sa-row"><span class="sa-time">10:00</span><div class="sa-tx"><b>Boot do Maze OS no QEMU</b><span>Emulador ARM64 virt</span></div><span class="sa-dot blue"></span></div>
                       <div class="sa-row"><span class="sa-time">13:00</span><div class="sa-tx"><b>Turno MOBI PHONE</b><span>13:00 – 18:00</span></div><span class="sa-dot green"></span></div>
-                      <div class="sa-row"><span class="sa-time">19:00</span><div class="sa-tx"><b>Aula — Engenharia de Software</b><span>Estácio</span></div><span class="sa-dot red"></span></div>
+                      <div class="sa-row"><span class="sa-time">19:00</span><div class="sa-tx"><b>Aula — Engenharia de Software</b><span>Estácio</span></div><span class="sa-dot amber"></span></div>
                     </div>
                   </div>
                   <div class="stack-card" data-card="1">
@@ -2146,7 +2190,7 @@
                   <div class="stack-dots" id="stackDots"><i class="on"></i><i></i><i></i></div>
                 </div>
 
-                <div class="widget span4 raised w-pkg" data-widget="packages" id="pkgWidget" role="button" tabindex="0" aria-label="Abrir gerenciador de pacotes">
+                <div class="widget span4 raised w-pkg gone" data-widget="packages" id="pkgWidget" role="button" tabindex="0" aria-label="Abrir gerenciador de pacotes">
                   <button class="minus" data-remove="packages" aria-label="Remover widget Pacotes">−</button>
                   <p class="w-label"><svg width="13" height="13"><use href="#i-box"/></svg> Pacotes .mzp</p>
                   <div class="pkg-row"><div class="nm"><b>launcher.mzp</b><span>studio.nsc.maze.launcher · 0.1.0</span></div><span class="chip green"><svg width="11" height="11"><use href="#i-check"/></svg>Verificado</span></div>
@@ -3101,7 +3145,7 @@
       var byId = {}; APPS.forEach(function (a) { byId[a.id] = a; });
       /* ---------- Launcher Maze: grade, pastas, selos, aparência ---------- */
       var launcher = {
-        homeGrid: { c: 4, r: 5 }, libGrid: { c: 4, r: 6 }, folderGrid: { c: 3, r: 4 },
+        homeGrid: { c: 4, r: 2 }, libGrid: { c: 4, r: 6 }, folderGrid: { c: 3, r: 4 },
         lockLayout: false, badges: "dot",
         swipeDownDrawer: true, landscape: false, addNewApps: false,
         hideApps: [], mediaPage: false, showAppsIcon: false,
@@ -3110,8 +3154,8 @@
       };
       var removedWidgets = {};
       var currentFolder = null;
-      var PAGE1 = ["calendario", "arquivos", "loja", "ajustes", "galeria", "clima", "mapas", "email", "gravador"];
-      var PAGE2 = ["relogio", "notas", "calc", "contatos", "musica", "pacotes", "privacidade", "terminal"];
+      var PAGE1 = ["calendario", "arquivos", "loja", "ajustes", "galeria", "clima", "mapas", "email"];
+      var PAGE2 = ["gravador", "relogio", "notas", "calc", "contatos", "musica", "pacotes", "privacidade", "terminal"];
       var DOCK = ["telefone", "mensagens", "web", "camera"];
 
       function appButton(a, inDock) {
@@ -3132,7 +3176,13 @@
       APPS.filter(function (a) { return a.cat === "sistema"; }).forEach(function (a) { $("#libSystem").appendChild(appButton(a)); });
 
       /* ---------- Launcher: grade, biblioteca, dock, pastas, painel ---------- */
-      function homeAppIds() { return PAGE1.concat(PAGE2).filter(function (id) { return launcher.hideApps.indexOf(id) === -1 && !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); }
+      /* Layout padrão do launcher (2026-12-04): página 1 = os 8 atalhos de
+         PAGE1 (grade 4×2); página 2 = PAGE2. A grade é por página, não por
+         fatiamento da lista plana — trocar a grade nunca some com um app.
+         Remover um ícone reflui a grade da página (sem vão morto, sem
+         posição guardada); o vão que guarda posição vale SÓ para widget
+         removido (regra anterior, inalterada). */
+      function pageAppIds(list) { return list.filter(function (id) { return launcher.hideApps.indexOf(id) === -1 && !launcher.folders.some(function (f) { return f.apps.indexOf(id) !== -1; }); }); }
       function folderButton(f) {
         var b = document.createElement("button");
         b.className = "app"; b.dataset.folder = f.id;
@@ -3158,16 +3208,12 @@
         dots = $$(".pagebar .dot");
       }
       function renderHomeGrids() {
-        var cap = launcher.homeGrid.c * launcher.homeGrid.r;
-        var items = homeAppIds().map(function (id) { return { kind: "app", id: id }; });
-        launcher.folders.forEach(function (f) { items.push({ kind: "folder", folder: f }); });
         var cols = "repeat(" + launcher.homeGrid.c + ", 1fr)";
-        [["#appsP1", 0], ["#appsP2", 1]].forEach(function (pair) {
-          var box = $(pair[0]); box.innerHTML = ""; box.style.gridTemplateColumns = cols;
-          items.slice(pair[1] * cap, pair[1] * cap + cap).forEach(function (it) {
-            box.appendChild(it.kind === "app" ? appButton(byId[it.id]) : folderButton(it.folder));
-          });
-        });
+        var box1 = $("#appsP1"); box1.innerHTML = ""; box1.style.gridTemplateColumns = cols;
+        pageAppIds(PAGE1).forEach(function (id) { box1.appendChild(appButton(byId[id])); });
+        var box2 = $("#appsP2"); box2.innerHTML = ""; box2.style.gridTemplateColumns = cols;
+        pageAppIds(PAGE2).forEach(function (id) { box2.appendChild(appButton(byId[id])); });
+        launcher.folders.forEach(function (f) { box2.appendChild(folderButton(f)); });
         var dk = $("#dock"); dk.innerHTML = "";
         DOCK.filter(function (id) { return launcher.hideApps.indexOf(id) === -1; }).forEach(function (id) { dk.appendChild(appButton(byId[id], true)); });
         renderDots();
@@ -3253,6 +3299,7 @@
         openFolder(f.id);
       });
       function openLauncherSettings() { closeAll(true); openApp("ajustes"); setTimeout(function () { var b = $("#setOpenLauncher"); if (b) b.click(); }, 350); }
+      function openSoundSettings() { closeAll(true); openApp("ajustes"); setTimeout(function () { var b = $("#setOpenSound"); if (b) b.click(); }, 350); }
       $("#lpGrid").addEventListener("click", openLauncherSettings);
       $("#lpSettings").addEventListener("click", openLauncherSettings);
       $("#folderAddBtn").addEventListener("click", function () {
@@ -3437,9 +3484,11 @@
       }
       $("#sbBattBtn").addEventListener("click", function (e) { e.stopPropagation(); showSbPopover("batt"); });
       $("#sbNetBtn").addEventListener("click", function (e) { e.stopPropagation(); showSbPopover("net"); });
+      $("#sbWifiBtn").addEventListener("click", function (e) { e.stopPropagation(); showSbPopover("net"); });
+      $("#sbBt").addEventListener("click", function (e) { e.stopPropagation(); openDrawer("quick"); });
       document.addEventListener("click", function (e) {
         var pop = $("#sbPopover");
-        if (pop && pop.classList.contains("show") && e.target.closest && !e.target.closest("#sbPopover") && !e.target.closest("#sbBattBtn") && !e.target.closest("#sbNetBtn")) hideSbPopover();
+        if (pop && pop.classList.contains("show") && e.target.closest && !e.target.closest("#sbPopover") && !e.target.closest("#sbBattBtn") && !e.target.closest("#sbNetBtn") && !e.target.closest("#sbWifiBtn")) hideSbPopover();
       });
       $("#homeHit").addEventListener("click", goHome);
 
@@ -3545,6 +3594,7 @@
       var SHORTCUTS = [
         { id: "wifi", name: "Wi-Fi", icon: "i-wifi", type: "toggle" },
         { id: "bt", name: "Bluetooth", icon: "i-bt", type: "toggle" },
+        { id: "soundmode", name: "Som", icon: "i-volume", type: "soundmode" },
         { id: "airplane", name: "Modo avião", icon: "i-plane", type: "toggle" },
         { id: "flash", name: "Lanterna", icon: "i-bolt", type: "toggle" },
         { id: "theme", name: "Tema escuro", icon: "i-theme", type: "toggle" },
@@ -3565,7 +3615,7 @@
       ];
       var scById = {}; SHORTCUTS.forEach(function (s) { scById[s.id] = s; });
       var scState = { wifi: true, bt: true, airplane: false, flash: false, dnd: false, lock: true };
-      var mainShortcuts = ["wifi", "bt", "airplane", "flash", "theme"];
+      var mainShortcuts = ["wifi", "bt", "soundmode", "dnd", "theme"];
       var scReady = false, scSuppressClick = false;
 
       function scTile(def) {
@@ -3579,18 +3629,60 @@
           if (scSuppressClick) { scSuppressClick = false; return; }
           if (drawerMode() === "edit") return;
           if (def.type === "toggle") applyToggle(def.id);
+          else if (def.type === "soundmode") cycleSoundMode();
           else if (def.type === "power") { closeAll(true); openPower(); }
           else if (def.type === "volume") { closeAll(true); openVolume(); }
           else { closeAll(true); openApp(def.app); }
         });
         $(".sc-x", b).addEventListener("click", function (e) { e.stopPropagation(); removeFromMain(def.id); });
+        /* Tocar e segurar nos atalhos de som e Não perturbe abre
+           Ajustes › Sons do sistema (v27). O temporizador é cancelado
+           ao soltar, ao cancelar ou ao arrastar mais de 10 px — o
+           arrastar da gaveta expandida continua funcionando. */
+        if (def.id === "soundmode" || def.id === "dnd") {
+          var lpTimer = null, lpX = 0, lpY = 0;
+          b.addEventListener("pointerdown", function (e) {
+            lpX = e.clientX; lpY = e.clientY;
+            clearTimeout(lpTimer);
+            lpTimer = setTimeout(function () {
+              lpTimer = null;
+              if (drawerMode() === "edit") return;
+              scSuppressClick = true;
+              openSoundSettings();
+            }, 550);
+          });
+          var lpClear = function (e) {
+            if (lpTimer && e && e.type === "pointermove" && Math.max(Math.abs(e.clientX - lpX), Math.abs(e.clientY - lpY)) <= 10) return;
+            clearTimeout(lpTimer); lpTimer = null;
+          };
+          b.addEventListener("pointermove", lpClear);
+          b.addEventListener("pointerup", lpClear);
+          b.addEventListener("pointercancel", lpClear);
+          b.addEventListener("pointerleave", lpClear);
+        }
         return b;
+      }
+      /* Ciclo do perfil de som: Som → Vibrar → Silenciar → Som. O
+         estado é o mesmo de Ajustes › Sons do sistema (volState.mode);
+         a statusbar e o atalho refletem na hora via syncVolumeUI +
+         syncTiles. */
+      function cycleSoundMode() {
+        var order = ["ring", "vibrate", "silent"];
+        var cur = (typeof volState !== "undefined" && volState) ? volState.mode : "ring";
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        setVolumeMode(next);
+        toast(next === "ring" ? "Perfil: Som" : next === "vibrate" ? "Perfil: Vibrar" : "Perfil: Silenciar", "gray");
       }
       function syncTiles() {
         if (!scReady) return;
         SHORTCUTS.forEach(function (def) {
-          var on, label;
+          var on, label, mode;
           if (def.id === "theme") { on = root.getAttribute("data-theme") === "dark"; label = on ? "Ligado" : "Desligado"; }
+          else if (def.id === "soundmode") {
+            mode = (typeof volState !== "undefined" && volState) ? volState.mode : "ring";
+            on = mode !== "silent";
+            label = mode === "ring" ? "Som" : mode === "vibrate" ? "Vibrar" : "Silencioso";
+          }
           else if (def.type === "toggle") {
             on = !!scState[def.id];
             label = on ? (def.id === "flash" || def.id === "lock" ? "Ligada" : "Ligado") : (def.id === "flash" || def.id === "lock" ? "Desligada" : "Desligado");
@@ -3599,9 +3691,42 @@
             t.classList.toggle("on", on);
             if (def.type === "toggle") t.setAttribute("aria-pressed", on);
             $("small", t).textContent = label;
+            if (def.id === "soundmode") {
+              var use = t.querySelector("use");
+              if (use) use.setAttribute("href", mode === "ring" ? "#i-volume" : mode === "vibrate" ? "#i-vibrate" : "#i-mute");
+              t.setAttribute("aria-label", "Som: " + label);
+              t.setAttribute("aria-pressed", on);
+            }
             if ((def.id === "wifi" || def.id === "bt")) t.classList.toggle("off-dim", scState.airplane);
           });
         });
+      }
+      /* Extras da grade da statusbar (2026-12-04): ícones condicionais, só
+         aparecem quando ativos — a grade se mantém alinhada à direita e a
+         bateria continua na extrema direita. Ordem (esq→dir): outros (Não
+         perturbe), VPN, NFC, alarme, som/vibrar, bluetooth, wi-fi, rede
+         móvel, bateria. NFC não tem interruptor na UI ainda: o slot fica
+         ligado a sbExtras.nfc para quando o recurso existir. */
+      var sbExtras = { nfc: false, vpn: false, alarm: true /* alarmes 06:30 e 18:45 ligados por padrão */ };
+      function syncSbAlarmFromDom() {
+        var list = $("#alarmList");
+        if (list) sbExtras.alarm = list.querySelectorAll('.switch[aria-checked="true"]').length > 0;
+        syncSbExtras();
+      }
+      function syncSbExtras() {
+        var vpnEl = $("#sbVpn"); if (vpnEl) vpnEl.hidden = !sbExtras.vpn;
+        var nfcEl = $("#sbNfc"); if (nfcEl) nfcEl.hidden = !sbExtras.nfc;
+        var alEl = $("#sbAlarm"); if (alEl) alEl.hidden = !sbExtras.alarm;
+        var snd = $("#sbSound");
+        if (snd) {
+          var mode = (typeof volState !== "undefined" && volState) ? volState.mode : "ring";
+          snd.hidden = mode === "ring";
+          var use = snd.querySelector("use");
+          if (use) use.setAttribute("href", mode === "silent" ? "#i-mute" : "#i-vibrate");
+          snd.title = mode === "silent" ? "Silencioso" : "Vibrar";
+        }
+        var ot = $("#sbOthers");
+        if (ot) ot.hidden = !(scState && scState.dnd);
       }
       function syncStatusIcons() {
         var btOn = scState.bt && !scState.airplane;
@@ -3612,12 +3737,13 @@
         $("#sbSignal").style.opacity = dim;
         $("#sbNet").style.opacity = dim;
         $("#sbWifi").style.opacity = (scState.wifi && !scState.airplane) ? "1" : ".3";
+        syncSbExtras();
       }
       function applyToggle(id) {
         if (id === "theme") { setTheme(root.getAttribute("data-theme") !== "dark"); return; }
         if ((id === "wifi" || id === "bt") && scState.airplane) { toast("Desative o modo avião primeiro", "red"); return; }
         scState[id] = !scState[id];
-        if (id === "dnd" && typeof volState !== "undefined" && volState) { volState.dnd = scState.dnd; if (typeof syncVolumeUI === "function") syncVolumeUI(); }
+        if (id === "dnd") setVolumeDnd(scState.dnd);
         if (id === "flash") $("#flashVeil").style.opacity = scState.flash ? ".16" : "0";
         if (id === "airplane") toast(scState.airplane ? "Modo avião ativado" : "Modo avião desativado", "gray");
         syncTiles(); syncStatusIcons();
@@ -3693,7 +3819,7 @@
           var inMain = mainShortcuts.indexOf(def.id) !== -1;
           var row = document.createElement("div");
           row.className = "wrow";
-          row.innerHTML = '<div class="info"><b>' + def.name + "</b><span>" + (def.type === "toggle" ? "Atalho do sistema" : "Abre o app") + (inMain ? " · na linha principal" : "") + "</span></div>";
+          row.innerHTML = '<div class="info"><b>' + def.name + "</b><span>" + (def.type === "toggle" || def.type === "soundmode" ? "Atalho do sistema" : "Abre o app") + (inMain ? " · na linha principal" : "") + "</span></div>";
           var btn = document.createElement("button");
           btn.className = "raised-sm"; btn.textContent = inMain ? "Remover" : "Adicionar";
           btn.addEventListener("click", function () { if (inMain) removeFromMain(def.id); else addToMain(def.id); });
@@ -3713,7 +3839,7 @@
 
       /* Notificações */
       var NOTIFS = [
-        { app: "Telefone", icon: "i-phone", title: "Chamada perdida", body: "(12) 90000-4417 · ontem, 11:03", time: "ontem, 11:03", dot: "red", appId: "telefone" },
+        { app: "Telefone", icon: "i-phone", title: "Chamada perdida", body: "(12) 90000-4417 · ontem, 11:03", time: "ontem, 11:03", dot: "amber", appId: "telefone" },
         { app: "Mensagens", icon: "i-chat", title: "Tainara", body: "Oi! Viu a tela inicial nova do Maze OS?", time: "09:41", dot: "gray", appId: "mensagens" },
         { app: "Mensagens", icon: "i-chat", title: "Sara", body: "Pai, o labirinto de fundo ficou legal", time: "ontem", dot: "gray", appId: "mensagens" },
         { app: "Segurança", icon: "i-shield", dark: true, title: "Pacote recusado", body: "origem-desconhecida.mzp: erro de assinatura — instalação bloqueada", time: "08:12", dot: "red", appId: "pacotes" },
@@ -3960,12 +4086,15 @@
          ou dispensada, entao o icone some junto). Maximo 4. */
       function renderSbAppIcons() {
         var box = $("#sbAppIcons"); if (!box) return;
-        var seen = {}, html = "", n = 0;
+        var seen = {}, html = "", n = 0, more = false;
         NOTIFS.forEach(function (nt) {
-          if (seen[nt.appId] || n >= 4) return;
-          seen[nt.appId] = true; n++;
+          if (seen[nt.appId]) return;
+          seen[nt.appId] = true;
+          if (n >= 3) { more = true; return; }   /* no máx. 3 ícones; "..." indica o resto */
+          n++;
           html += '<span class="sb-ai" title="' + nt.app + '"><svg><use href="#' + nt.icon + '"/></svg></span>';
         });
+        if (more) html += '<span class="sb-more" aria-hidden="true">...</span>';
         box.innerHTML = html;
       }
       function notifPrio(n) {
@@ -5000,6 +5129,10 @@
               audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
               var master = audioCtx.createGain(); master.gain.value = state.volume / 100 * .16;
               master.connect(audioCtx.destination);
+              /* Equalizador de Ajustes › Sons do sistema: as notas passam
+                 pela cadeia de EQ antes do ganho mestre. */
+              var eqChain = null;
+              try { eqChain = createEqChain(audioCtx, master); applyEqToChain(eqChain); } catch (e) { eqChain = null; }
               var scale = [220, 261.63, 329.63, 392, 440], step = 0;
               var iv = setInterval(function () {
                 if (!playing) return;
@@ -5008,11 +5141,12 @@
                 g.gain.setValueAtTime(0, audioCtx.currentTime);
                 g.gain.linearRampToValueAtTime(.5, audioCtx.currentTime + .06);
                 g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + 1.4);
-                o.connect(g); g.connect(master); o.start(); o.stop(audioCtx.currentTime + 1.5);
+                o.connect(g); g.connect(eqChain ? eqChain.input : master); o.start(); o.stop(audioCtx.currentTime + 1.5);
                 step++;
               }, 620);
-              nodes = { master: master, iv: iv };
+              nodes = { master: master, iv: iv, eq: eqChain };
               window.__mazeSetVolume = function (v) { if (nodes) nodes.master.gain.value = v * .16; };
+              window.__mazeSetEq = function () { if (nodes && nodes.eq) { try { applyEqToChain(nodes.eq); } catch (e) {} } };
             } catch (e) { nodes = null; }
           }
           function stopAudio() { if (nodes) { clearInterval(nodes.iv); try { nodes.master.disconnect(); } catch (e) {} nodes = null; } }
@@ -5199,7 +5333,7 @@
           '</nav></div>';
       };
       APP_VIEWS.calendario = function () {
-        return '<div class="card raised"><div class="cal-nav"><button class="mini-btn" id="calPrev" aria-label="Mês anterior">‹</button><p class="w-label" id="calFullTitle">Mês</p><button class="mini-btn" id="calNext" aria-label="Próximo mês">›</button><button class="btn danger" id="calAddBtn" style="margin-left:6px">+ Evento</button></div><div class="cal-grid" id="calFullGrid" style="font-size:12.5px"></div></div>' +
+        return '<div class="card raised"><div class="cal-nav"><button class="mini-btn" id="calPrev" aria-label="Mês anterior">‹</button><p class="w-label" id="calFullTitle">Mês</p><button class="mini-btn" id="calNext" aria-label="Próximo mês">›</button><button class="btn primary" id="calAddBtn" style="margin-left:6px">+ Evento</button></div><div class="cal-grid" id="calFullGrid" style="font-size:12.5px"></div></div>' +
           '<div class="card raised"><h4>Agenda</h4><div id="calAgenda"></div></div>' +
           '<div class="card raised"><h4>Novo evento</h4><input class="field" id="evTitle" data-nodrag placeholder="Título do evento"/><input class="field" id="evWhen" data-nodrag placeholder="Quando? Ex.: sexta · 15:00"/><button class="btn primary" id="evAdd">Adicionar evento</button><p class="kbd-hint2" style="margin-top:8px">Lembretes disparam na gaveta de notificações do Maze OS.</p></div>'
       };
@@ -5276,15 +5410,15 @@
         return '<div class="tabs"><button class="tab on" data-tab="alarme">Alarme</button><button class="tab" data-tab="crono">Cronômetro</button><button class="tab" data-tab="timer">Temporizador</button><button class="tab" data-tab="sono">Sono</button><button class="tab" data-tab="mundial">Mundial</button></div>' +
           '<div data-pane="alarme"><div class="card raised clock-hero"><div class="clock-ring"><svg viewBox="0 0 168 168"><circle class="ring-bg" cx="84" cy="84" r="78"/><circle class="ring-fg" id="clockRingFg" cx="84" cy="84" r="78" stroke-dasharray="490" stroke-dashoffset="490"/></svg><div class="ring-time"><b id="clockHeroTime">--:--</b><span id="clockHeroSub">—</span></div></div><p class="status-line gray" style="justify-content:center" id="clockNextAlarm">Próximo alarme 06:30</p></div>' +
           '<div class="card raised"><h4>Alarmes</h4><div id="alarmList">' +
-          '<div class="list-row"><div class="grow"><b>06:30</b><span>seg – sex · Trabalho MOBI PHONE</span></div><button class="switch red" role="switch" aria-checked="true" data-sw="al1" aria-label="Alarme 06:30"></button></div>' +
-          '<div class="list-row"><div class="grow"><b>18:45</b><span>seg – qui · Aula Estácio</span></div><button class="switch red" role="switch" aria-checked="true" data-sw="al2" aria-label="Alarme 18:45"></button></div>' +
-          '<div class="list-row"><div class="grow"><b>08:00</b><span>sábado · F1 RC</span></div><button class="switch red" role="switch" aria-checked="false" data-sw="al3" aria-label="Alarme 08:00"></button></div></div>' +
+          '<div class="list-row"><div class="grow"><b>06:30</b><span>seg – sex · Trabalho MOBI PHONE</span></div><button class="switch" role="switch" aria-checked="true" data-sw="al1" aria-label="Alarme 06:30"></button></div>' +
+          '<div class="list-row"><div class="grow"><b>18:45</b><span>seg – qui · Aula Estácio</span></div><button class="switch" role="switch" aria-checked="true" data-sw="al2" aria-label="Alarme 18:45"></button></div>' +
+          '<div class="list-row"><div class="grow"><b>08:00</b><span>sábado · F1 RC</span></div><button class="switch" role="switch" aria-checked="false" data-sw="al3" aria-label="Alarme 08:00"></button></div></div>' +
           '<button class="btn primary" id="alarmAdd" style="margin-top:8px">+ Novo alarme</button></div>' +
           '<div class="card raised" id="alarmWheelCard" hidden><h4>Novo alarme</h4><div class="wheel-row"><div class="wheel" id="wheelH"></div><span class="wheel-colon">:</span><div class="wheel" id="wheelM"></div></div><p class="status-line gray" style="justify-content:center" id="wheelIn">Alarme em —</p>' +
           '<div class="list-row"><div class="grow"><b>Melodia</b><span>som local</span></div><span class="val">Melodia 5</span></div>' +
           '<div class="list-row"><div class="grow"><b>Volume</b><span>do alarme</span></div><input type="range" min="0" max="100" value="80" id="wheelVol" style="width:110px" data-nodrag></div>' +
-          '<div class="list-row"><div class="grow"><b>Fade in</b><span>aumenta o volume aos poucos</span></div><button class="switch red" role="switch" aria-checked="true" id="wheelFade" aria-label="Fade in"></button></div>' +
-          '<div class="list-row"><div class="grow"><b>Vibração</b><span>vibra ao tocar</span></div><button class="switch red" role="switch" aria-checked="true" id="wheelVib" aria-label="Vibração"></button></div>' +
+          '<div class="list-row"><div class="grow"><b>Fade in</b><span>aumenta o volume aos poucos</span></div><button class="switch" role="switch" aria-checked="true" id="wheelFade" aria-label="Fade in"></button></div>' +
+          '<div class="list-row"><div class="grow"><b>Vibração</b><span>vibra ao tocar</span></div><button class="switch" role="switch" aria-checked="true" id="wheelVib" aria-label="Vibração"></button></div>' +
           '<div class="btn-row"><button class="btn raised" id="wheelCancel">Cancelar</button><button class="btn primary" id="wheelSave">Salvar alarme</button></div></div></div>' +
           '<div data-pane="crono" style="display:none"><div class="card raised"><p class="w-label" style="text-align:center">Cronômetro</p><div class="big-timer" id="swDisplay">00:00.0</div><div class="btn-row"><button class="btn primary" id="swToggle">Iniciar</button><button class="btn raised" id="swReset">Zerar</button></div></div></div>' +
           '<div data-pane="timer" style="display:none"><div class="card raised"><p class="w-label" style="text-align:center">Temporizador</p><div class="big-timer" id="tmDisplay">05:00</div><div class="seg" style="justify-content:center" id="tmPresets"><button data-seg="1">1 min</button><button data-seg="5" class="on">5 min</button><button data-seg="10">10 min</button><button data-seg="25">25 min</button></div><div class="btn-row"><button class="btn primary" id="tmToggle">Iniciar</button><button class="btn raised" id="tmReset">Zerar</button></div></div><div class="card raised"><h4>Contagens</h4><div class="list-row"><div class="grow"><b>Ano Novo</b><span>1º de janeiro de 2027</span></div><span class="val" id="cdNewYear">—</span></div></div></div>' +
@@ -5330,6 +5464,7 @@
           row("i-shield", "Margens seguras de gesto", "voltar: 10–48px dentro da borda esquerda · recentes: faixa central, 8–56px acima da borda inferior (fora dos gestos do Android)", '<span class="val">Ativas</span>') +
           '<div class="list-row" id="setOpenLauncher" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-sliders"/></svg></span><div class="grow"><b>Launcher</b><span>grade, selos, pastas e aparência da tela inicial</span></div><span class="chev">›</span></div>' + "</div>" +
           '<div class="card raised"><h4>Som e vibração</h4>' +
+          '<div class="list-row snd-pick-row" id="setOpenSound" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-volume"/></svg></span><div class="grow"><b>Sons do sistema</b><span>toque, notificações, alarme, volumes, vibração, Não perturbe e equalizador</span></div><span class="chev">›</span></div>' +
           '<div class="list-row" id="setVolumeRow" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-music"/></svg></span><div class="grow"><b>Volume de mídia</b><span>usado por Música e Gravador · toque para abrir a central de volume</span></div><span class="val" id="setVolVal">70%</span></div>' +
           row("i-moon", "Não perturbe", "silencia fora dos favoritos", sw("dnd2", false, "Não perturbe")) + "</div>" +
           '<div class="card raised"><h4>Bateria</h4>' +
@@ -5437,7 +5572,7 @@
           '</div></div>' +
           '<div id="setLauncherView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
           '<div class="card raised"><h4>Grade da tela inicial</h4>' +
-          '<div class="seg" id="launcherHomeSeg">' + [["3x4", "3 × 4"], ["4x4", "4 × 4"], ["4x5", "4 × 5"], ["4x6", "4 × 6"], ["5x5", "5 × 5"], ["5x6", "5 × 6"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.homeGrid.c + "x" + launcher.homeGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<div class="seg" id="launcherHomeSeg">' + [["4x2", "4 × 2"], ["3x4", "3 × 4"], ["4x4", "4 × 4"], ["4x5", "4 × 5"], ["4x6", "4 × 6"], ["5x5", "5 × 5"], ["5x6", "5 × 6"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.homeGrid.c + "x" + launcher.homeGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
           '<p class="kbd-hint2">Colunas × linhas de ícones por página.</p></div>' +
           '<div class="card raised"><h4>Grade da tela de aplicativos</h4>' +
           '<div class="seg" id="launcherLibSeg">' + [["3x4", "3 × 4"], ["4x5", "4 × 5"], ["4x6", "4 × 6"], ["5x6", "5 × 6"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.libGrid.c + "x" + launcher.libGrid.r === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
@@ -5459,7 +5594,59 @@
           '<div class="seg" id="launcherAppearanceSeg">' + [["home+apps", "Tela inicial e de aplicativos"], ["home-only", "Apenas a tela inicial"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (launcher.appearance === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
           '<p class="kbd-hint2">“Apenas a tela inicial”: sem tela de aplicativos separada — todos os apps ficam nas páginas.</p></div>' +
           '<div class="card raised"><h4>Ocultar aplicativos</h4><div id="launcherHideList"></div>' +
-          '<p class="kbd-hint2">Apps ocultos somem da tela inicial e da biblioteca. Ajustes nunca pode ser oculto.</p></div></div>';
+          '<p class="kbd-hint2">Apps ocultos somem da tela inicial e da biblioteca. Ajustes nunca pode ser oculto.</p></div></div>' +
+          '<div id="setSoundView" hidden><button class="set-back" data-setback>‹ Ajustes</button>' +
+          '<div class="card raised"><h4>Perfil de som</h4>' +
+          '<div class="snd-prof" id="sndProf">' +
+          '<button data-prof="ring"' + (volState.mode === "ring" ? ' class="on"' : "") + '><svg width="22" height="22"><use href="#i-volume"/></svg>Som<span class="snd-dot"></span></button>' +
+          '<button data-prof="vibrate"' + (volState.mode === "vibrate" ? ' class="on"' : "") + '><svg width="22" height="22"><use href="#i-vibrate"/></svg>Vibrar<span class="snd-dot"></span></button>' +
+          '<button data-prof="silent"' + (volState.mode === "silent" ? ' class="on"' : "") + '><svg width="22" height="22"><use href="#i-mute"/></svg>Silenciar<span class="snd-dot"></span></button></div>' +
+          row("i-vibrate", "Vibrar enquanto toca", "o aparelho vibra junto com o toque", sw("sndVibRing", soundState.vibrateWhileRinging, "Vibrar enquanto toca")) +
+          '<p class="snd-note">Em Vibrar, só vibração. Em Silenciar, nem som nem vibração — só os alarmes tocam.</p></div>' +
+          '<div class="card raised"><h4>Sons</h4>' +
+          '<div class="list-row snd-pick-row" id="sndPickRing" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-phone"/></svg></span><div class="grow"><b>Toque</b><span id="sndRingName">—</span></div><span class="val">Alterar</span></div>' +
+          '<div class="list-row snd-pick-row" id="sndPickNotif" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-bell"/></svg></span><div class="grow"><b>Som de notificação</b><span id="sndNotifName">—</span></div><span class="val">Alterar</span></div>' +
+          '<div class="list-row snd-pick-row" id="sndPickAlarm" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-alarm"/></svg></span><div class="grow"><b>Som de alarme</b><span id="sndAlarmName">—</span></div><span class="val">Alterar</span></div>' +
+          '<div class="list-row snd-pick-row" id="sndPickSystem" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-gear"/></svg></span><div class="grow"><b>Som do sistema</b><span id="sndSystemName">—</span></div><span class="val">Alterar</span></div></div>' +
+          '<div class="card raised"><h4>Volume</h4><div class="snd-vol">' +
+          '<div class="slider-row"><label for="sndVolSystem">Sons do sistema <span id="sndVolSystemVal">' + soundState.volumes.system + '%</span></label><input type="range" id="sndVolSystem" min="0" max="100" value="' + soundState.volumes.system + '" data-nodrag/></div>' +
+          '<div class="slider-row"><label for="sndVolMedia">Mídia <span id="sndVolMediaVal">' + volState.level + '%</span></label><input type="range" id="sndVolMedia" min="0" max="100" value="' + volState.level + '" data-nodrag/></div>' +
+          '<div class="slider-row"><label for="sndVolAlarm">Alarme <span id="sndVolAlarmVal">' + soundState.volumes.alarm + '%</span></label><input type="range" id="sndVolAlarm" min="0" max="100" value="' + soundState.volumes.alarm + '" data-nodrag/></div>' +
+          '<div class="slider-row"><label for="sndVolNotif">Notificação <span id="sndVolNotifVal">' + soundState.volumes.notif + '%</span></label><input type="range" id="sndVolNotif" min="0" max="100" value="' + soundState.volumes.notif + '" data-nodrag/></div>' +
+          '<div class="slider-row"><label for="sndVolRing">Toque <span id="sndVolRingVal">' + soundState.volumes.ring + '%</span></label><input type="range" id="sndVolRing" min="0" max="100" value="' + soundState.volumes.ring + '" data-nodrag/></div>' +
+          '</div></div>' +
+          '<div class="card raised"><h4>Vibração</h4>' +
+          '<div class="list-row snd-pick-row" id="sndPickVibCall" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-phone"/></svg></span><div class="grow"><b>Vibração da chamada</b><span id="sndVibCallName">—</span></div><span class="val">Alterar</span></div>' +
+          '<div class="list-row snd-pick-row" id="sndPickVibNotif" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-bell"/></svg></span><div class="grow"><b>Vibração da notificação</b><span id="sndVibNotifName">—</span></div><span class="val">Alterar</span></div>' +
+          row("i-vibrate", "Vibração do sistema", "resposta tátil da interface", sw("sndVibSys", soundState.vibSystem, "Vibração do sistema")) +
+          '<div class="slider-row" style="margin-top:10px"><label for="sndVibInt">Intensidade da vibração <span id="sndVibIntVal">' + soundState.vibIntensity + '%</span></label><input type="range" id="sndVibInt" min="0" max="100" value="' + soundState.vibIntensity + '" data-nodrag/></div></div>' +
+          '<div class="card raised" id="sndDndCard"><h4>Não perturbar</h4>' +
+          row("i-moon", "Não perturbe", "silencia chamadas, mensagens e notificações fora das exceções", sw("sndDnd", !!scState.dnd, "Não perturbe")) +
+          row("i-clock", "Agendamento", "liga sozinho no horário abaixo", sw("sndDndSched", soundState.dndSchedule, "Agendamento do Não perturbe")) +
+          '<div class="snd-time"><input class="field" type="time" id="sndDndStart" value="' + soundState.dndStart + '" data-nodrag/><span style="color:var(--ink-3);font-size:13px">até</span><input class="field" type="time" id="sndDndEnd" value="' + soundState.dndEnd + '" data-nodrag/></div>' +
+          '<div class="seg" id="sndDndDaysSeg">' + [["todos", "Todos os dias"], ["uteis", "Dias úteis"], ["fds", "Fins de semana"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (soundState.dndDays === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<h4 style="margin-top:12px">Quem pode interromper</h4>' +
+          row("i-phone", "Chamadas de contatos permitidos", "favoritos sempre tocam", sw("sndDndCalls", soundState.dndCalls, "Chamadas de contatos permitidos")) +
+          row("i-chat", "Mensagens de contatos permitidos", "favoritos sempre vibram", sw("sndDndMsgs", soundState.dndMsgs, "Mensagens de contatos permitidos")) +
+          row("i-alarm", "Alarmes sempre tocam", "o alarme ignora o Não perturbe", sw("sndDndAlarms", soundState.dndAlarms, "Alarmes sempre tocam")) +
+          '<p class="snd-note">Silenciado: chamadas e mensagens de outros contatos e notificações de apps — ficam na gaveta, sem som e sem vibração.</p></div>' +
+          '<div class="card raised"><h4>Qualidade sonora e efeitos</h4>' +
+          '<div class="seg" id="sndEqPresetSeg">' + [["normal", "Normal"], ["graves", "Graves"], ["agudos", "Agudos"], ["voz", "Voz"], ["vivo", "Ao vivo"]].map(function (p) { return '<button data-eqpreset="' + p[0] + '"' + (soundState.eq.preset === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          [60, 230, 910, 3600, 14000].map(function (f, i) { var lbl = f >= 1000 ? (f / 1000).toFixed(1).replace(".", ",") + " kHz" : f + " Hz"; var v = soundState.eq.bands[i]; return '<div class="snd-eq-band"><span class="eq-f">' + lbl + '</span><input type="range" id="sndEq' + i + '" min="-12" max="12" value="' + v + '" data-nodrag/><span class="eq-v" id="sndEq' + i + 'Val">' + (v > 0 ? "+" : "") + v + ' dB</span></div>'; }).join("") +
+          row("i-sliders", "Reforço de graves", "+6 dB abaixo de 120 Hz", sw("sndBass", soundState.eq.bass, "Reforço de graves")) +
+          row("i-sliders", "Som 3D", "alargamento estéreo (Haas, 12 ms)", sw("sndSpatial", soundState.eq.spatial, "Som 3D")) +
+          row("i-sliders", "Normalização de volume", "nivela o volume entre as faixas", sw("sndNorm", soundState.eq.norm, "Normalização de volume")) +
+          '<p class="snd-note">O equalizador vale para o app Música e para as prévias de som desta tela.</p></div>' +
+          '<div class="card raised"><h4>Som do aplicativo separado</h4>' +
+          row("i-music", "Som do aplicativo separado", "reproduz o som de mídia de um app num aparelho de áudio diferente", sw("sndSepApp", soundState.sepApp, "Som do aplicativo separado")) +
+          '<div class="list-row"><div class="grow"><b>Aplicativo</b><span id="sndSepAppName">Música</span></div></div>' +
+          '<div class="seg" id="sndSepOutSeg">' + [["falante", "Alto-falante"], ["fone", "Fones Bluetooth"]].map(function (p) { return '<button data-seg="' + p[0] + '"' + (soundState.sepOutput === p[0] ? ' class="on"' : "") + ">" + p[1] + "</button>"; }).join("") + '</div>' +
+          '<p class="snd-note">A saída é aplicada quando o aparelho está disponível; sem fones conectados, o som sai pelo alto-falante.</p></div>' +
+          '<div class="card raised" id="sndLiftCard"><h4>Procurando outra coisa?</h4>' +
+          row("i-phone", "Alertar ao pegar o telefone", "vibra ao pegar o aparelho com notificações não lidas", sw("sndLiftAlert", soundState.liftAlert, "Alertar ao pegar o telefone")) +
+          '<div class="list-row snd-pick-row" id="sndGoDnd" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-moon"/></svg></span><div class="grow"><b>Não perturbar</b><span>horários, exceções e o que fica silenciado</span></div><span class="chev">›</span></div></div></div>' +
+          '<div id="setSoundPickView" hidden><button class="set-back" id="setPickBack">‹ Sons do sistema</button>' +
+          '<div class="card raised"><h4 id="sndPickTitle">Toque</h4><p class="kbd-hint2" id="sndPickHint">Toque num som para ouvir a prévia. A escolha vale na hora.</p><div id="sndPickList"></div></div></div>';
       };
 
       /* ---------- Inicializadores da suíte completa ---------- */
@@ -5892,9 +6079,9 @@
             var hh = String(wheelVal(wheelH)).padStart(2, "0"), mm2 = String(wheelVal(wheelM)).padStart(2, "0");
             var list = $("#alarmList", r);
             var row = document.createElement("div"); row.className = "list-row";
-            row.innerHTML = '<div class="grow"><b>' + hh + ":" + mm2 + '</b><span>todos os dias · Melodia 5</span></div><button class="switch red" role="switch" aria-checked="true" aria-label="Alarme ' + hh + ":" + mm2 + '"></button>';
+            row.innerHTML = '<div class="grow"><b>' + hh + ":" + mm2 + '</b><span>todos os dias · Melodia 5</span></div><button class="switch" role="switch" aria-checked="true" aria-label="Alarme ' + hh + ":" + mm2 + '"></button>';
             list.appendChild(row);
-            row.querySelector(".switch").addEventListener("click", function () { var b = row.querySelector(".switch"); b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true"); updateNextAlarm(); });
+            row.querySelector(".switch").addEventListener("click", function () { var b = row.querySelector(".switch"); b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true"); updateNextAlarm(); syncSbAlarmFromDom(); });
             $("#alarmWheelCard", r).hidden = true;
             toast("Alarme salvo para " + hh + ":" + mm2, "green");
             updateNextAlarm();
@@ -5951,9 +6138,9 @@
              portao de senha alfanumerica. O PIN nao abre; digital e rosto
              tambem nao. */
           var gateTarget = null, gateAttempts = 0, gateBlockEnd = 0, faceEnrollTimer = null;
-          function setViews(main, gate, lock, bio, launch) {
-            var m = $("#setMainView", r), g = $("#setGateView", r), l = $("#setLockView", r), b = $("#setBioView", r), lv = $("#setLauncherView", r);
-            if (m) m.hidden = !main; if (g) g.hidden = !gate; if (l) l.hidden = !lock; if (b) b.hidden = !bio; if (lv) lv.hidden = !launch;
+          function setViews(main, gate, lock, bio, launch, sound, pick) {
+            var m = $("#setMainView", r), g = $("#setGateView", r), l = $("#setLockView", r), b = $("#setBioView", r), lv = $("#setLauncherView", r), s = $("#setSoundView", r), p = $("#setSoundPickView", r);
+            if (m) m.hidden = !main; if (g) g.hidden = !gate; if (l) l.hidden = !lock; if (b) b.hidden = !bio; if (lv) lv.hidden = !launch; if (s) s.hidden = !sound; if (p) p.hidden = !pick;
           }
           function openGate(target) {
             gateTarget = target; gateAttempts = 0;
@@ -5990,6 +6177,164 @@
           var ol = $("#setOpenLock", r); if (ol) ol.addEventListener("click", function () { openGate("lock"); });
           var ob = $("#setOpenBio", r); if (ob) ob.addEventListener("click", function () { openGate("bio"); });
           var ola = $("#setOpenLauncher", r); if (ola) ola.addEventListener("click", function () { setViews(false, false, false, false, true); syncLauncherSegs(); renderHideList(); });
+          /* ---------- Ajustes › Sons do sistema (v27) ---------- */
+          function soundName(kind, id) {
+            var list = SOUND_LISTS[kind] || [];
+            for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+            return "—";
+          }
+          function syncSoundView() {
+            $$("#sndProf [data-prof]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.prof === volState.mode); });
+            var map = [["#sndRingName", soundName("ring", soundState.ringtone)], ["#sndNotifName", soundName("notif", soundState.notifSound)], ["#sndAlarmName", soundName("alarm", soundState.alarmSound)], ["#sndSystemName", soundName("system", soundState.systemSound)], ["#sndVibCallName", (VIB_PATTERNS[soundState.vibCall] || {}).name || "—"], ["#sndVibNotifName", (VIB_PATTERNS[soundState.vibNotif] || {}).name || "—"]];
+            map.forEach(function (p) { var el = $(p[0], r); if (el) el.textContent = p[1]; });
+            var swmap = { sndDnd: !!scState.dnd, sndVibRing: soundState.vibrateWhileRinging, sndVibSys: soundState.vibSystem, sndDndSched: soundState.dndSchedule, sndDndCalls: soundState.dndCalls, sndDndMsgs: soundState.dndMsgs, sndDndAlarms: soundState.dndAlarms, sndBass: soundState.eq.bass, sndSpatial: soundState.eq.spatial, sndNorm: soundState.eq.norm, sndSepApp: soundState.sepApp, sndLiftAlert: soundState.liftAlert };
+            Object.keys(swmap).forEach(function (k) { var s = $('[data-sw="' + k + '"]', r); if (s) s.setAttribute("aria-checked", String(swmap[k])); });
+            var vols = [["#sndVolSystem", "system", "#sndVolSystemVal"], ["#sndVolMedia", "media", "#sndVolMediaVal"], ["#sndVolAlarm", "alarm", "#sndVolAlarmVal"], ["#sndVolNotif", "notif", "#sndVolNotifVal"], ["#sndVolRing", "ring", "#sndVolRingVal"]];
+            vols.forEach(function (v) { var sl = $(v[0], r); var val = v[1] === "media" ? volState.level : soundState.volumes[v[1]]; if (sl) sl.value = val; var lb = $(v[2], r); if (lb) lb.textContent = val + "%"; });
+            var vi = $("#sndVibInt", r); if (vi) vi.value = soundState.vibIntensity;
+            var viv = $("#sndVibIntVal", r); if (viv) viv.textContent = soundState.vibIntensity + "%";
+            var ds = $("#sndDndStart", r); if (ds) ds.value = soundState.dndStart;
+            var de = $("#sndDndEnd", r); if (de) de.value = soundState.dndEnd;
+            $$("#sndDndDaysSeg [data-seg]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.seg === soundState.dndDays); });
+            $$("#sndEqPresetSeg [data-eqpreset]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.eqpreset === soundState.eq.preset); });
+            for (var i = 0; i < 5; i++) { var e = $("#sndEq" + i, r); if (e) e.value = soundState.eq.bands[i]; var ev = $("#sndEq" + i + "Val", r); if (ev) ev.textContent = (soundState.eq.bands[i] > 0 ? "+" : "") + soundState.eq.bands[i] + " dB"; }
+            $$("#sndSepOutSeg [data-seg]", r).forEach(function (b) { b.classList.toggle("on", b.dataset.seg === soundState.sepOutput); });
+          }
+          var osnd = $("#setOpenSound", r); if (osnd) osnd.addEventListener("click", function () { stopPreview(); setViews(false, false, false, false, false, true); syncSoundView(); });
+          var pbk = $("#setPickBack", r); if (pbk) pbk.addEventListener("click", function () { stopPreview(); setViews(false, false, false, false, false, true); syncSoundView(); });
+          $$("#sndProf [data-prof]", r).forEach(function (b) {
+            b.addEventListener("click", function () {
+              setVolumeMode(b.dataset.prof);
+              $$("#sndProf [data-prof]", r).forEach(function (x) { x.classList.toggle("on", x === b); });
+              toast(b.dataset.prof === "ring" ? "Perfil: Som" : b.dataset.prof === "vibrate" ? "Perfil: Vibrar" : "Perfil: Silenciar", "gray");
+            });
+          });
+          var pickKind = null, pickVolCat = "system";
+          function openSoundPicker(kind) {
+            pickKind = kind;
+            var titles = { ring: ["Toque", "Toque num som para ouvir a prévia. A escolha vale na hora."], notif: ["Som de notificação", "Toque num som para ouvir a prévia. A escolha vale na hora."], alarm: ["Som de alarme", "Toque num som para ouvir a prévia. A escolha vale na hora."], system: ["Som do sistema", "Toque num som para ouvir a prévia. A escolha vale na hora."], vibCall: ["Vibração da chamada", "Toque num padrão para sentir a vibração. A escolha vale na hora."], vibNotif: ["Vibração da notificação", "Toque num padrão para sentir a vibração. A escolha vale na hora."] };
+            var t = titles[kind] || titles.ring;
+            var te = $("#sndPickTitle", r); if (te) te.textContent = t[0];
+            var th = $("#sndPickHint", r); if (th) th.textContent = t[1];
+            pickVolCat = { ring: "ring", notif: "notif", alarm: "alarm", system: "system" }[kind] || "system";
+            renderSoundPicker();
+            setViews(false, false, false, false, false, false, true);
+          }
+          function renderSoundPicker() {
+            var box = $("#sndPickList", r); if (!box) return;
+            var isVib = pickKind === "vibCall" || pickKind === "vibNotif";
+            var current = isVib ? (pickKind === "vibCall" ? soundState.vibCall : soundState.vibNotif) : ({ ring: soundState.ringtone, notif: soundState.notifSound, alarm: soundState.alarmSound, system: soundState.systemSound })[pickKind];
+            var rows = "";
+            if (isVib) {
+              rows = Object.keys(VIB_PATTERNS).map(function (id) {
+                var p = VIB_PATTERNS[id];
+                return '<div class="list-row snd-pick' + (id === current ? " sel" : "") + '" data-pick="' + id + '"><span class="set-icon"><svg width="19" height="19"><use href="#i-vibrate"/></svg></span><div class="grow"><b>' + p.name + '</b><span>' + p.sub + '</span></div><span class="snd-radio"></span></div>';
+              }).join("");
+            } else {
+              rows = (SOUND_LISTS[pickKind] || []).map(function (it) {
+                var icon = it.sys ? "i-gear" : (pickKind === "notif" ? "i-bell" : pickKind === "alarm" ? "i-alarm" : "i-phone");
+                var play = it.silent ? "" : '<button class="snd-play" data-play="' + it.id + '" aria-label="Ouvir prévia"><svg width="15" height="15"><use href="#i-play"/></svg></button>';
+                return '<div class="list-row snd-pick' + (it.id === current ? " sel" : "") + '" data-pick="' + it.id + '"><span class="set-icon"><svg width="19" height="19"><use href="#' + icon + '"/></svg></span><div class="grow"><b>' + it.name + '</b><span>' + it.sub + '</span></div>' + play + '<span class="snd-radio"></span></div>';
+              }).join("");
+            }
+            box.innerHTML = rows;
+            $$("[data-pick]", box).forEach(function (el) {
+              el.addEventListener("click", function () {
+                var id = el.dataset.pick;
+                if (isVib) {
+                  if (pickKind === "vibCall") soundState.vibCall = id; else soundState.vibNotif = id;
+                  previewVibration(id);
+                } else {
+                  var item = null;
+                  (SOUND_LISTS[pickKind] || []).forEach(function (it) { if (it.id === id) item = it; });
+                  if (pickKind === "ring") soundState.ringtone = id;
+                  else if (pickKind === "notif") soundState.notifSound = id;
+                  else if (pickKind === "alarm") soundState.alarmSound = id;
+                  else if (pickKind === "system") soundState.systemSound = id;
+                  if (item) {
+                    previewSound(item, pickVolCat);
+                    el.classList.add("playing");
+                    if (item.sys) { var dur = (SYS_TONES[item.sys] || {}).dur || 0.5; setTimeout(function () { el.classList.remove("playing"); }, dur * 1000 + 150); }
+                    toast(item.name + " selecionado", "gray");
+                  }
+                }
+                $$("[data-pick]", box).forEach(function (x) { x.classList.toggle("sel", x.dataset.pick === id); });
+                syncSoundView();
+              });
+            });
+            $$("[data-play]", box).forEach(function (btn) {
+              btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                var item = null;
+                (SOUND_LISTS[pickKind] || []).forEach(function (it) { if (it.id === btn.dataset.play) item = it; });
+                if (item) {
+                  previewSound(item, pickVolCat);
+                  var rowEl = btn.closest(".snd-pick"); if (rowEl) rowEl.classList.add("playing");
+                  if (item.sys) { var dur = (SYS_TONES[item.sys] || {}).dur || 0.5; setTimeout(function () { if (rowEl) rowEl.classList.remove("playing"); }, dur * 1000 + 150); }
+                }
+              });
+            });
+          }
+          [["sndPickRing", "ring"], ["sndPickNotif", "notif"], ["sndPickAlarm", "alarm"], ["sndPickSystem", "system"], ["sndPickVibCall", "vibCall"], ["sndPickVibNotif", "vibNotif"]].forEach(function (p) {
+            var el = $("#" + p[0], r); if (el) el.addEventListener("click", function () { stopPreview(); openSoundPicker(p[1]); });
+          });
+          var gd = $("#sndGoDnd", r); if (gd) gd.addEventListener("click", function () { var c = $("#sndDndCard", r); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); });
+          function bindSndVol(id, key, labelId) {
+            var sl = $(id, r); if (!sl) return;
+            sl.addEventListener("input", function () {
+              var v = +sl.value;
+              if (key === "media") { setVolumeLevel(v); return; }
+              soundState.volumes[key] = v;
+              var lb = $(labelId, r); if (lb) lb.textContent = v + "%";
+            });
+          }
+          bindSndVol("#sndVolSystem", "system", "#sndVolSystemVal");
+          bindSndVol("#sndVolMedia", "media", "#sndVolMediaVal");
+          bindSndVol("#sndVolAlarm", "alarm", "#sndVolAlarmVal");
+          bindSndVol("#sndVolNotif", "notif", "#sndVolNotifVal");
+          bindSndVol("#sndVolRing", "ring", "#sndVolRingVal");
+          var vibInt = $("#sndVibInt", r);
+          if (vibInt) vibInt.addEventListener("input", function () {
+            soundState.vibIntensity = +vibInt.value;
+            var lb = $("#sndVibIntVal", r); if (lb) lb.textContent = vibInt.value + "%";
+          });
+          var dndS = $("#sndDndStart", r); if (dndS) dndS.addEventListener("change", function () { soundState.dndStart = dndS.value; });
+          var dndE = $("#sndDndEnd", r); if (dndE) dndE.addEventListener("change", function () { soundState.dndEnd = dndE.value; });
+          $$("#sndDndDaysSeg [data-seg]", r).forEach(function (b) {
+            b.addEventListener("click", function () {
+              $$("#sndDndDaysSeg [data-seg]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+              soundState.dndDays = b.dataset.seg;
+            });
+          });
+          $$("#sndEqPresetSeg [data-eqpreset]", r).forEach(function (b) {
+            b.addEventListener("click", function () {
+              $$("#sndEqPresetSeg [data-eqpreset]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+              soundState.eq.preset = b.dataset.eqpreset;
+              soundState.eq.bands = EQ_PRESETS[b.dataset.eqpreset].slice();
+              for (var i = 0; i < 5; i++) { var e = $("#sndEq" + i, r); if (e) e.value = soundState.eq.bands[i]; var ev = $("#sndEq" + i + "Val", r); if (ev) ev.textContent = (soundState.eq.bands[i] > 0 ? "+" : "") + soundState.eq.bands[i] + " dB"; }
+              applyEqLive();
+              toast("Equalizador: " + b.textContent, "gray");
+            });
+          });
+          for (var eqi = 0; eqi < 5; eqi++) {
+            (function (idx) {
+              var e = $("#sndEq" + idx, r); if (!e) return;
+              e.addEventListener("input", function () {
+                soundState.eq.bands[idx] = +e.value;
+                soundState.eq.preset = "custom";
+                $$("#sndEqPresetSeg [data-eqpreset]", r).forEach(function (x) { x.classList.remove("on"); });
+                var ev = $("#sndEq" + idx + "Val", r); if (ev) ev.textContent = (+e.value > 0 ? "+" : "") + e.value + " dB";
+                applyEqLive();
+              });
+            })(eqi);
+          }
+          $$("#sndSepOutSeg [data-seg]", r).forEach(function (b) {
+            b.addEventListener("click", function () {
+              $$("#sndSepOutSeg [data-seg]", r).forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on");
+              soundState.sepOutput = b.dataset.seg;
+            });
+          });
+          syncSoundView();
           $$("[data-setback]", r).forEach(function (b) { b.addEventListener("click", function () {
             if (faceEnrollTimer) { clearInterval(faceEnrollTimer); faceEnrollTimer = null; var fe = $("#bioFaceEnroll", r); if (fe) fe.hidden = true; }
             setViews(true, false, false, false);
@@ -6014,7 +6359,19 @@
               if (!on && lockState.method === key) { var first = ["pin", "senha", "swipe"].filter(function (m) { return lockState.methods[m]; })[0]; if (first) setLockMethod(first); }
               syncAuthUI(); syncLockSegs();
             }
-            else if (id === "dnd2") { scState.dnd = on; if (typeof volState !== "undefined" && volState) { volState.dnd = on; if (typeof syncVolumeUI === "function") syncVolumeUI(); } syncTiles(); }
+            else if (id === "dnd2") { setVolumeDnd(on); }
+            else if (id === "sndDnd") { setVolumeDnd(on); }
+            else if (id === "sndVibRing") soundState.vibrateWhileRinging = on;
+            else if (id === "sndVibSys") soundState.vibSystem = on;
+            else if (id === "sndDndSched") soundState.dndSchedule = on;
+            else if (id === "sndDndCalls") soundState.dndCalls = on;
+            else if (id === "sndDndMsgs") soundState.dndMsgs = on;
+            else if (id === "sndDndAlarms") soundState.dndAlarms = on;
+            else if (id === "sndBass") { soundState.eq.bass = on; applyEqLive(); }
+            else if (id === "sndSpatial") { soundState.eq.spatial = on; applyEqLive(); }
+            else if (id === "sndNorm") { soundState.eq.norm = on; applyEqLive(); }
+            else if (id === "sndSepApp") soundState.sepApp = on;
+            else if (id === "sndLiftAlert") soundState.liftAlert = on;
             else if (id === "lockLayout") { launcher.lockLayout = on; applyLauncher(); if (on && state.editing) exitEdit(); }
             else if (id === "swipeDownDrawer") launcher.swipeDownDrawer = on;
             else if (id === "landscape") { launcher.landscape = on; applyLauncher(); }
@@ -6337,14 +6694,14 @@
         var t = e.target;
         if (!t || !phone.contains(t)) return;
         if (!t.matches || !t.matches("input, textarea")) return;
-        if (/^(range|file|checkbox|radio|button|submit|hidden)$/.test(t.type || "")) return;
+        if (/^(range|file|checkbox|radio|button|submit|hidden|time|date|datetime-local|month|week|color|number)$/.test(t.type || "")) return;
         if (t.readOnly) return;
         kbOpen(t);
       });
       document.addEventListener("focusout", function () {
         setTimeout(function () {
           var a = document.activeElement;
-          if (a && phone.contains(a) && a.matches && a.matches("input, textarea") && !/^(range|file|checkbox|radio|button|submit|hidden)$/.test(a.type || "")) return;
+          if (a && phone.contains(a) && a.matches && a.matches("input, textarea") && !/^(range|file|checkbox|radio|button|submit|hidden|time|date|datetime-local|month|week|color|number)$/.test(a.type || "")) return;
           kbHide();
         }, 140);
       });
@@ -6409,13 +6766,198 @@
          · SOS: discador de emergência SIMULADO — nenhuma ligação real.
          · Volume: barra 0–100 + Toque/Vibrar/Silencioso + Não perturbe,
            sincronizado com a gaveta, os Ajustes e o app Música.
-         · Tecla lateral simulada: ícone de energia na statusbar e na
-           tela de bloqueio (toque = bloquear; segurar 600 ms = menu).
+         · Tecla lateral simulada: botão de energia na tela de
+           bloqueio (toque = bloquear; segurar 600 ms = menu).
          ================================================================ */
       var bootEl = $("#bootScreen"), shutdownEl = $("#shutdownScreen"), poweroffEl = $("#poweroffScreen"),
           powerEl = $("#powerScreen"), sosEl = $("#sosScreen"), volEl = $("#volumeScreen");
       var volState = { level: 70, mode: "ring", dnd: false };
       if (window.__mazeVolLevel != null) volState.level = window.__mazeVolLevel;
+
+      /* ---------- Ajustes › Sons do sistema (v27) ---------- */
+      var SOUND_FILES = {
+        tile: "ui/sounds/tile.ogg",
+        duotone: "ui/sounds/duotone.ogg",
+        incoming: "ui/sounds/incoming.ogg",
+        upscalling: "ui/sounds/upscalling.ogg",
+        alarm: "ui/sounds/alarm.ogg"
+      };
+      /* Tons do sistema (/system/media/audio, gerados no build por
+         tools/gen-system-sounds.py — senoides deterministicas com
+         envelope; no PWA sao sintetizados com WebAudio na mesma
+         especificacao, pois os WAVs nao existem como arquivos). */
+      var SYS_TONES = {
+        maze: { name: "Maze", freq: 880, dur: 1.0 },
+        sinal: { name: "Sinal", freq: 1320, dur: 0.3 },
+        alarmMaze: { name: "Alarme Maze", freq: 660, dur: 0.8 },
+        tap: { name: "Toque de interface", freq: 1760, dur: 0.1 }
+      };
+      var SOUND_LISTS = {
+        ring: [
+          { id: "tile", name: "Tile", sub: "toque padrão · OGG · 30 s", file: "tile" },
+          { id: "maze", name: "Maze", sub: "toque do sistema · 880 Hz · 1,0 s", sys: "maze" },
+          { id: "duotone", name: "Duotone", sub: "OGG · 2,4 s", file: "duotone" },
+          { id: "incoming", name: "Incoming", sub: "OGG · 1 s", file: "incoming" },
+          { id: "upscalling", name: "Upscalling", sub: "OGG · 2 s", file: "upscalling" },
+          { id: "alarm", name: "Alarm", sub: "OGG · 9,5 s", file: "alarm" },
+          { id: "silent", name: "Silencioso", sub: "nenhum som", silent: true }
+        ],
+        notif: [
+          { id: "duotone", name: "Duotone", sub: "som de notificação padrão · OGG · 2,4 s", file: "duotone" },
+          { id: "sinal", name: "Sinal", sub: "notificação do sistema · 1320 Hz · 0,3 s", sys: "sinal" },
+          { id: "incoming", name: "Incoming", sub: "OGG · 1 s", file: "incoming" },
+          { id: "upscalling", name: "Upscalling", sub: "OGG · 2 s", file: "upscalling" },
+          { id: "tile", name: "Tile", sub: "OGG · 30 s", file: "tile" },
+          { id: "alarm", name: "Alarm", sub: "OGG · 9,5 s", file: "alarm" },
+          { id: "silent", name: "Silencioso", sub: "nenhum som", silent: true }
+        ],
+        alarm: [
+          { id: "alarm", name: "Alarm", sub: "som de alarme padrão · OGG · 9,5 s", file: "alarm" },
+          { id: "alarmMaze", name: "Alarme Maze", sub: "alarme do sistema · 660 Hz · 0,8 s", sys: "alarmMaze" },
+          { id: "tile", name: "Tile", sub: "OGG · 30 s", file: "tile" },
+          { id: "duotone", name: "Duotone", sub: "OGG · 2,4 s", file: "duotone" },
+          { id: "incoming", name: "Incoming", sub: "OGG · 1 s", file: "incoming" },
+          { id: "upscalling", name: "Upscalling", sub: "OGG · 2 s", file: "upscalling" },
+          { id: "silent", name: "Silencioso", sub: "nenhum som", silent: true }
+        ],
+        system: [
+          { id: "tap", name: "Toque de interface", sub: "sistema · 1760 Hz · 0,1 s", sys: "tap" },
+          { id: "maze", name: "Maze", sub: "toque do sistema · 880 Hz · 1,0 s", sys: "maze" },
+          { id: "sinal", name: "Sinal", sub: "notificação do sistema · 1320 Hz · 0,3 s", sys: "sinal" },
+          { id: "alarmMaze", name: "Alarme Maze", sub: "alarme do sistema · 660 Hz · 0,8 s", sys: "alarmMaze" },
+          { id: "silent", name: "Silencioso", sub: "nenhum som", silent: true }
+        ]
+      };
+      var VIB_PATTERNS = {
+        basica: { name: "Chamada básica", sub: "toque longo repetido", pat: [400, 200, 400, 200, 400] },
+        batimento: { name: "Batimento", sub: "dois pulsos como um coração", pat: [120, 120, 120, 300] },
+        duplo: { name: "Pulso duplo", sub: "dois pulsos curtos", pat: [150, 100, 150] },
+        onda: { name: "Onda", sub: "pulsos crescentes", pat: [100, 80, 160, 80, 240, 80, 320] },
+        curto: { name: "Pulso curto", sub: "um pulso só", pat: [120] },
+        silent: { name: "Silencioso", sub: "nenhuma vibração", pat: [] }
+      };
+      var EQ_BANDS = [60, 230, 910, 3600, 14000];
+      var EQ_PRESETS = {
+        normal: [0, 0, 0, 0, 0],
+        graves: [6, 4, 0, -2, -3],
+        agudos: [-3, -2, 0, 3, 6],
+        voz: [-2, 0, 4, 4, 0],
+        vivo: [3, 1, 0, 2, 4]
+      };
+      var soundState = {
+        vibrateWhileRinging: true,
+        ringtone: "tile", notifSound: "duotone", alarmSound: "alarm", systemSound: "tap",
+        volumes: { system: 80, media: volState.level, alarm: 90, notif: 70, ring: 80 },
+        vibCall: "basica", vibNotif: "batimento", vibSystem: true, vibIntensity: 70,
+        dndSchedule: false, dndStart: "22:00", dndEnd: "07:00", dndDays: "todos",
+        dndCalls: true, dndMsgs: false, dndAlarms: true,
+        eq: { preset: "normal", bands: [0, 0, 0, 0, 0], bass: false, spatial: false, norm: false },
+        sepApp: false, sepAppName: "Música", sepOutput: "fone",
+        liftAlert: false
+      };
+      /* Motor de equalização (WebAudio): 5 bandas peaking + reforço de
+         graves (low shelf) + normalização (compressor) + som 3D (Haas:
+         atraso de 12 ms no canal direito). Um construtor só, usado pela
+         prévia de sons e pelo app Música. */
+      function createEqChain(ctx, output) {
+        var filters = EQ_BANDS.map(function (f) {
+          var b = ctx.createBiquadFilter(); b.type = "peaking"; b.frequency.value = f; b.Q.value = 1; b.gain.value = 0; return b;
+        });
+        var bass = ctx.createBiquadFilter(); bass.type = "lowshelf"; bass.frequency.value = 120; bass.gain.value = 0;
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.18;
+        filters.forEach(function (f, i) { if (i) filters[i - 1].connect(f); });
+        filters[filters.length - 1].connect(bass);
+        return { ctx: ctx, input: filters[0], filters: filters, bass: bass, comp: comp, output: output, splitter: null, delay: null, merger: null };
+      }
+      function applyEqToChain(chain) {
+        if (!chain) return;
+        var eq = soundState.eq;
+        chain.filters.forEach(function (f, i) { f.gain.value = eq.bands[i]; });
+        chain.bass.gain.value = eq.bass ? 6 : 0;
+        try {
+          chain.bass.disconnect();
+          chain.comp.disconnect();
+          if (chain.splitter) chain.splitter.disconnect();
+          if (chain.delay) chain.delay.disconnect();
+          if (chain.merger) chain.merger.disconnect();
+        } catch (e) {}
+        var tail = chain.bass;
+        if (eq.norm) { chain.bass.connect(chain.comp); tail = chain.comp; }
+        if (eq.spatial) {
+          if (!chain.splitter) {
+            chain.splitter = chain.ctx.createChannelSplitter(2);
+            chain.delay = chain.ctx.createDelay(0.05); chain.delay.delayTime.value = 0.012;
+            chain.merger = chain.ctx.createChannelMerger(2);
+          }
+          tail.connect(chain.splitter);
+          chain.splitter.connect(chain.merger, 0, 0);
+          chain.splitter.connect(chain.delay, 1, 0);
+          chain.delay.connect(chain.merger, 0, 1);
+          chain.merger.connect(chain.output);
+        } else {
+          tail.connect(chain.output);
+        }
+      }
+      function applyEqLive() {
+        if (typeof previewEq !== "undefined" && previewEq) { try { applyEqToChain(previewEq); } catch (e) {} }
+        if (window.__mazeSetEq) { try { window.__mazeSetEq(); } catch (e) {} }
+      }
+      var previewAudio = null, previewEq = null, previewGain = null;
+      function stopPreview() {
+        if (previewAudio) { try { previewAudio.pause(); } catch (e) {} }
+        $$(".snd-pick.playing").forEach(function (el) { el.classList.remove("playing"); });
+      }
+      function playSysTone(id) {
+        var t = SYS_TONES[id]; if (!t) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = "sine"; o.frequency.value = t.freq;
+          var now = audioCtx.currentTime, v = 0.22;
+          g.gain.setValueAtTime(0, now);
+          g.gain.linearRampToValueAtTime(v, now + 0.02);
+          g.gain.setValueAtTime(v, now + Math.max(0.02, t.dur - 0.08));
+          g.gain.exponentialRampToValueAtTime(0.001, now + t.dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + t.dur + 0.05);
+        } catch (e) {}
+      }
+      function previewSound(item, volCat) {
+        stopPreview();
+        if (!item || item.silent) return;
+        var vol = (soundState.volumes[volCat || "system"] || 80) / 100;
+        if (item.sys) { playSysTone(item.sys); return; }
+        try {
+          if (!previewAudio) {
+            previewAudio = new Audio();
+            previewAudio.preload = "auto";
+            previewAudio.addEventListener("ended", function () { stopPreview(); });
+            previewAudio.addEventListener("error", function () { stopPreview(); });
+          }
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          if (!previewEq) {
+            var src = audioCtx.createMediaElementSource(previewAudio);
+            previewGain = audioCtx.createGain();
+            previewEq = createEqChain(audioCtx, previewGain);
+            previewGain.connect(audioCtx.destination);
+            src.connect(previewEq.input);
+          }
+          applyEqToChain(previewEq);
+          previewGain.gain.value = vol;
+          previewAudio.src = SOUND_FILES[item.file];
+          var p = previewAudio.play();
+          if (p && p.catch) p.catch(function () { stopPreview(); });
+        } catch (e) { stopPreview(); }
+      }
+      function previewVibration(id) {
+        var p = VIB_PATTERNS[id]; if (!p || !p.pat.length) return;
+        var k = (soundState.vibIntensity || 70) / 70;
+        var scaled = p.pat.map(function (v) { return Math.max(10, Math.round(v * k)); });
+        try { if (navigator.vibrate) navigator.vibrate(scaled); } catch (e) {}
+      }
 
       /* ---------- Boot ---------- */
       var bootTimer = null, bootDone = false;
@@ -6573,6 +7115,7 @@
         var ml = $("#volModeLabel"); if (ml) ml.textContent = volState.mode === "ring" ? "Toque" : volState.mode === "vibrate" ? "Vibrar" : "Silencioso";
         $$("#volModeSeg [data-volmode]").forEach(function (b) { b.classList.toggle("on", b.dataset.volmode === volState.mode); });
         var d = $("#volDndSw"); if (d) d.setAttribute("aria-checked", String(volState.dnd));
+        if (typeof syncSbExtras === "function") syncSbExtras();
       }
       function setVolumeLevel(v) {
         volState.level = Math.max(0, Math.min(100, Math.round(v)));
@@ -6582,14 +7125,18 @@
         if (mv) mv.value = volState.level;
         if (mvv) mvv.textContent = volState.level + "%";
         var sv = $("#setVolVal"); if (sv) sv.textContent = volState.level + "%";
+        soundState.volumes.media = volState.level;
+        var sm = $("#sndVolMedia"); if (sm) sm.value = volState.level;
+        var smv = $("#sndVolMediaVal"); if (smv) smv.textContent = volState.level + "%";
         syncVolumeUI();
       }
-      function setVolumeMode(m) { volState.mode = m; syncVolumeUI(); }
+      function setVolumeMode(m) { volState.mode = m; syncVolumeUI(); syncTiles(); }
       function setVolumeDnd(on) {
         volState.dnd = !!on;
         scState.dnd = volState.dnd;
         syncTiles();
         var d2 = document.querySelector('[data-sw="dnd2"]'); if (d2) d2.setAttribute("aria-checked", String(volState.dnd));
+        var sd = document.querySelector('[data-sw="sndDnd"]'); if (sd) sd.setAttribute("aria-checked", String(volState.dnd));
         syncVolumeUI();
       }
       function openVolume() {
@@ -6657,12 +7204,7 @@
         btn.addEventListener("pointercancel", release);
         btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       }
-      wireSideKey($("#sbPowerBtn"));
       wireSideKey($("#lockPowerBtn"));
-      (function () {
-        var vb = $("#sbVolBtn");
-        if (vb) vb.addEventListener("click", function () { openVolume(); });
-      })();
 
       /* Isola as telas v18 do motor de gestos da tela inicial: os
          eventos de ponteiro param nelas e não disparam voltar, Recentes
@@ -6684,6 +7226,10 @@
           sw.addEventListener("click", function () {
             var on = sw.getAttribute("aria-checked") !== "true";
             sw.setAttribute("aria-checked", on);
+            var k = sw.dataset.sw || "";
+            if (k === "vpn" || k === "vpn2") { sbExtras.vpn = on; syncSbExtras(); }
+            else if (k.indexOf("al") === 0) { syncSbAlarmFromDom(); }
+            else if (k === "dnd2") { syncSbExtras(); }
           });
         });
       }

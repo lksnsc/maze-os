@@ -295,21 +295,52 @@ cinza (web/mobile/dashboard/reunião).
   máximo, o verde semântico de aprovação (ex.: check do rosto
   reconhecido).
 
-## 13. Statusbar — cluster + popovers (v22, 2026-12-04)
-- Relógio e ícones de sistema vivem **agrupados num só bloco**
-  no topo esquerdo (`gap` de 10 px entre relógio, rede, bluetooth
-  e bateria; a ilha de sensores não aparece na statusbar
-  principal). O botão de energia fica na borda direita.
-- **Bateria:** tocar no ícone abre um popover no topo com a carga
-  atual, o estado (carregando / na bateria) e o tempo estimado de
-  duração (no v18, usa `dischargingTime` da Battery API quando
-  disponível; senão, uma estimativa por nível de carga).
-- **Rede:** tocar no ícone abre o mesmo popover com a rede
-  conectada (Wi-Fi), o tipo, o sinal e a **velocidade média**
-  (no v18, via `navigator.connection` quando disponível; senão
-  "não disponível neste ambiente").
-- O popover fecha pelo "×", por toque fora dele, ou sozinho após
-  6 s. Os botões não abrem a gaveta (o toque não propaga).
+## 13. Statusbar — grade única à direita + grupo da esquerda (v27, 2026-12-04)
+
+Especificação final (substitui o §13 original e a atualização do §15).
+A statusbar é `position: absolute; top: 0` e não comprime nem desloca
+o conteúdo em nenhuma tela.
+
+- **Esquerda — relógio + notificações de app, num só grupo compacto:**
+  ponto vivo + relógio + ícones de notificações de app, sem caixinha
+  separada em volta de cada ícone, espaçamento uniforme (3 px).
+  - Ícones de notificação **30% menores** (glifo 12 px → 8 px).
+  - **Máximo 3 ícones visíveis** (apps distintos). Havendo mais de 3,
+    aparece **"..."** (três pontos discretos, mesmo estilo) depois do
+    terceiro — é só um indicador, não um quarto ícone. Tocar na área
+    abre a gaveta/central de notificações com todas elas.
+- **Direita — grade única de ícones de sistema, alinhamento perfeito
+  à direita:** mesma medida (grade 24×24, traço 2 px), mesma linha de
+  base, espaçamento uniforme (5 px), **bateria na extrema direita**.
+  Ordem da esquerda para a direita na tela: outros, VPN, NFC, alarme,
+  som/vibrar, bluetooth, wi-fi, rede móvel, bateria.
+  (Da direita para a esquerda: bateria, rede móvel, wi-fi, bluetooth,
+  som/vibrar, alarme, NFC, VPN, outros.)
+  - Ícones condicionais só aparecem quando ativos/relevantes
+    (bluetooth só quando ligado, NFC/VPN/alarme/som só quando ativos);
+    a grade se mantém alinhada à direita e a bateria continua na
+    extrema direita.
+  - **Fora da statusbar:** a seta ">" solta e o botão de energia.
+    Energia continua na tela de bloqueio, na gaveta e em Ajustes;
+    volume continua no atalho "Volume" da gaveta.
+  - O ícone de som/vibrar FICA, na posição indicada (some quando o
+    modo é toque; vibrar = ícone de vibração, silencioso = mudo).
+- **Símbolos novos** (traço 2 px, 24×24, sem preenchimento): `i-alarm`
+  (relógio com sinos), `i-nfc`, `i-vpn`, `i-vibrate`, `i-mute`.
+  **Bluetooth redesenhado** (v27): a runa antiga lia como ">" a 16 px;
+  a nova tem espinha vertical + dois lobos + barra horizontal
+  (`M17 8v32M17 8l16 16-16 16M33 24H17`, camada fantasma deslocada),
+  conferida por screenshot ampliado — lê como Bluetooth.
+- **Comportamentos preservados:** tocar na bateria abre o popover
+  (carga, estado, tempo estimado — Battery API quando disponível);
+  tocar na rede abre o mesmo popover (rede, banda, sinal, velocidade
+  média — simulada no protótipo); tocar no relógio ou no Bluetooth
+  abre a gaveta; bateria mostra o nível real; o popover fecha pelo
+  "×", por toque fora dele ou sozinho após 6 s.
+- **Estado:** `sbExtras = { nfc, vpn, alarme }` (alarme lê os alarmes
+  ligados do app Relógio; NFC ainda não tem toggle de UI — o slot
+  está ligado para quando o recurso existir). VPN/alarme refletem o
+  último toggle, não são persistidos.
 
 ## 14. Atualização manual (v22, 2026-12-04)
 - Ajustes tem uma opção **"Verificar atualização"** (em App
@@ -341,12 +372,9 @@ cinza (web/mobile/dashboard/reunião).
   (`#F5C518`) trocado por `#F4F6F6`, sombras quentes removidas
   (dock, gaveta, folhas, selo de rosto). Zero ocorrências restantes
   de `#F4EFE8`, `#6B7F6E` e `#F5C518` no arquivo principal.
-- **Statusbar (atualização do §13):** layout esquerda/direita —
-  relógio + ícones de notificações de app À ESQUERDA; todos os
-  outros ícones de sistema (rede, Bluetooth, bateria, energia) À
-  DIREITA; grupos aproximados (gap 8 px, laterais 16 px), sem
-  espalhar. A statusbar é `position: absolute; top: 0` e não
-  comprime nem desloca o conteúdo em nenhuma tela.
+- **Statusbar (atualização do §13):** ver §13 (v27) — a especificação
+  final substitui esta: grade única à direita com a ordem exata e a
+  bateria na extrema direita; sem a seta ">" e sem o botão de energia.
 - **Alvos de toque:** botões "−" de remover widget de 24–26 px para
   **28 px**; demais alvos mínimos mantidos em ≥ 28 px onde seguro.
 
@@ -378,8 +406,9 @@ cinza (web/mobile/dashboard/reunião).
   verde, **alerta amarelo**. Os hexes das semânticas mudaram na v25 —
   a paleta padrão completa está em **§17** (abaixo).
 - **Acento vermelho** das referências de agenda/relógio: botão
-  "+ Evento", chevrons da agenda, pontos de evento no calendário,
-  toggles de alarme e contagens.
+  "+ Evento", chevrons da agenda, pontos de evento no calendário e
+  toggles de alarme **viraram o primário Corporate na v27** (ver §20)
+  — vermelho fica só para erro/recusado, como manda o mapeamento.
 
 ### Widgets (referência `1000002982_14_5o97.jpg`)
 - Cartões brancos (claro) com texto preto/cinza: widget de **Relógio**
@@ -470,8 +499,10 @@ redefine (`--accent`, `--dock-bg`, `--tile-dark`).
 
 - Dark: basement `#10131A`, background `#141B20`, first `#1A212D`,
   second `#1D2736`, third `#212D3F` (`--ly-basement`, `--ly-bg`,
-  `--ly-1`, `--ly-2`, `--ly-3`). O cartão escuro dos widgets de Clima
-  e Timer usa `--ly-basement` (`#10131A`).
+  `--ly-1`, `--ly-2`, `--ly-3`). **Os widgets de Clima e Timer NÃO
+  usam mais `--ly-basement` desde a v27** — usam a superfície cinza
+  padrão (`var(--surface)`, ver §20); as camadas escuras seguem
+  válidas para outros fundos escuros deliberados.
 - Light: basement `#B8B8CC`, background `#E6E8EF`, first `#F6F7FB`,
   second `#F8F8FB`, third `#FFFFFF`.
 
@@ -511,8 +542,10 @@ foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
 - **Toggle / switch** (`.switch`): trilha `--surface-3` desligado;
   **ligado = Corporate `#008FEC`** com knob branco (era pílula
   escura — mudou pela prancha); foco = anel `--corp-40`;
-  desabilitado = opacidade .45. Variante `.switch.red` continua
-  vermelha (alarmes); o switch da marca d'água da Câmera não mudou.
+  desabilitado = opacidade .45. **A variante `.switch.red` foi
+  removida na v27** (ver §20): os toggles de alarme do Relógio
+  usam o toggle padrão Corporate; o switch da marca d'água da
+  Câmera já era o padrão.
 - **Rádio** (`.mz-radio`): círculo 22 px; marcado = borda Corporate +
   ponto central Corporate; mesmo foco/desabilitado do checkbox.
 - **Indicadores** (`.mz-ind`): ponto 8 px + rótulo; cor via
@@ -530,20 +563,28 @@ foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
   `.b-xp`, `.b-warn`, `.b-ok`, `.b-att`, `.b-pink`, `.b-orange`,
   `.b-redish` (fundo `--*-24` da cor).
 
-## §19 — Modelos de widget (v25, 2026-12-04)
+## §19 — Modelos de widget (v25, revisado na v27, 2026-12-04)
+
+**A v27 substitui o cartão escuro `#10131A` pela superfície cinza
+padrão em TODOS os widgets (ver §20).** Os modelos abaixo valem com
+as superfícies e medidas compactas da v27; o que a v25 descrevia
+como "cartão escuro" agora é `var(--surface)` (claro `#FAFAFA` /
+escuro `#262626`), com texto `var(--ink)`.
 
 ### Timer (referência `workspace/user/files/1000002991_3_k5z0.jpg`)
 
 - Novo widget `timer` (folha de widgets no arquivo principal;
   removível/restaurável pelo slot, como os demais).
 - **Chips acima do cartão:** 5 / 10 / 20 mins; selecionado = fundo
-  teal escuro `#143C4B` + texto ciano `#21B4E0`.
-- **Cartão escuro** (`#10131A`, raio 28 px): à esquerda, rótulo
-  "Timer", tempo gigante em Space Grotesk e botão **Stop** (pílula
-  `#262626`); à direita, quadrado teal `#1A4556` com **anel de
-  progresso ciano** (`#21B4E0`, trilha `rgba(246,247,251,.14)`) e
-  botão circular preto no centro com **pausa/play que morpha**
-  (`.morph-pp`, mesmo padrão do player de Música).
+  `--blue-bg` + texto `--blue` (era teal escuro `#143C4B` + ciano
+  `#21B4E0` — convergiu para o token do sistema).
+- **Cartão em superfície cinza** (raio 20 px, v27): à esquerda, rótulo
+  "Timer", tempo em Space Grotesk 28 px e botão **Stop** (pílula
+  `var(--surface-3)`); à direita, quadrado `var(--surface-2)` com
+  **anel de progresso azul-claro** (`--c-lblue`, trilha
+  `var(--surface-3)`, 72 px) e botão circular no centro com
+  **pausa/play que morpha** (`.morph-pp`, mesmo padrão do player
+  de Música).
 - Funcional: chip define a duração e zera; centro inicia/pausa;
   Stop zera; ao concluir, toast azul "Timer concluído" (+ beep no
   arquivo principal). O widget de Foco (25 min) continua existindo —
@@ -553,10 +594,11 @@ foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
 
 - Widget reestilizado para o modelo, nos dois arquivos (o app de
   Clima e a faixa da tela de bloqueio não mudaram).
-- **Cartão escuro** (`#10131A`, raio 28 px, texto `#F6F7FB`):
-  esfera translúcida da condição + cidade (negrito) + condição em
-  caixa alta; **temperatura gigante**; máx/mín empilhados com setas
-  (máx = seta vermelha `#FC4D64`, mín = seta azul `#21B4E0`).
+- **Cartão em superfície cinza** (raio 20 px, v27): esfera translúcida
+  da condição + cidade (negrito) + condição em caixa alta;
+  **temperatura** em Space Grotesk 28 px; máx/mín empilhados com
+  setas (máx = seta **âmbar** `--att-sys` — quente, NÃO vermelho;
+  mín = seta **azul-claro** `--c-lblue`).
 - **Separador tracejado** e **faixa de 6 dias** (esferas
   translúcidas, como na referência de ícones de clima): cada dia é
   uma pílula com nome, esfera e máx; **o dia de hoje fica com fundo
@@ -564,3 +606,271 @@ foco, desabilitado**. Showcase vivo em **Ajustes › Componentes**
 - A faixa horária antiga (5 entradas) saiu do widget — os dados
   horários continuam no app de Clima. A verificação v24 foi
   atualizada para o novo modelo (faixa de 6 dias).
+
+## §20 — Escala dos widgets, layout padrão e padronização total (v27, 2026-12-04)
+
+Origem: print do S20 do usuário (`workspace/user/files/image_0_7_svtf.jpg`,
+15:26) — três widgets pretos enormes empilhados tomando a tela inteira,
+sem nenhum atalho na grade (só o dock), e a statusbar com os ícones
+espalhados. A v27 corrige a escala, o layout padrão, a statusbar e
+converge todo o design para os tokens únicos. Vale nos dois arquivos
+(`index.html` e `ui/homescreen/index.html`).
+
+### 20.1 Escala dos widgets — cartões compactos em cinza
+
+**Regra:** cada widget é um cartão compacto que cabe junto com a grade
+de atalhos, sem empurrar nada para fora da tela. Superfície cinza da
+paleta padrão — claro `#F5F5F5`/`#FAFAFA`, escuro `#171717`/`#262626`
+(`var(--surface)` / `var(--surface-2)`) — **nunca mais cartão preto
+`#10131A` tomando a tela**. Cor só como destaque em elementos pequenos:
+o ícone do sol, o dia selecionado, o anel de progresso, o chip
+selecionado — nunca em blocos grandes.
+
+Medidas compactas (arquivo principal):
+- `.widgets`: gap 14 → 10 px, margin-bottom 18 → 12 px.
+- `.widget`: padding 14×16 → 10×14 px, min-height 96 → 64 px.
+- **Data (relógio):** hora `clamp(26px, 7.5cqw, 34px)` (era até 62 px),
+  segundos 19 → 13 px; dia `44 → 26 px`, rótulo `13 → 11 px`;
+  faixa da semana com gap 3 px e o dia atual em **Corporate** (era
+  tile escuro). A linha `.date` ("Sexta-Feira, 4 De Dezembro") foi
+  ocultada — redundante, a data já está no datenum.
+- **Clima:** ícone 46 → 28 px, temperatura 46 → 28 px, cidade 16 →
+  14 px, máx/mín 12 → 11 px; faixa de 6 dias com pílulas de 5 px de
+  padding e esferas de 18 px; altura final ~126 px (era a tela toda).
+- **Timer:** chips 13 → 12 px (padding 6×12 px, altura 28 px); tempo
+  44 → 28 px; anel 132 → 72 px; botão Stop 14 → 12,5 px; altura final
+  ~143 px.
+- **Pilha inteligente, Agenda, Foco, Privacidade, Notas, Pacotes:**
+  mesma redução proporcional (paddings 10×14 px, fontes 11–13 px,
+  textarea de notas 62 → 44 px de altura, dia da agenda 38 → 28 px).
+
+### 20.2 Layout padrão do launcher
+
+- **No máximo UM widget por padrão: o de Data** (relógio + data).
+  Clima e Timer continuam no catálogo do Espaço Maze para adicionar.
+- **Oito atalhos de apps como de costume, grade 4×2** (nova opção
+  "4 × 2", agora o padrão) + o dock com 4 ícones.
+- **Remover um ícone de app deixa o espaço TOTALMENTE livre:** a
+  grade reflui e outros atalhos ocupam o lugar — sem vão morto, sem
+  posição guardada. (Detalhes e semântica por página em
+  `docs/LAUNCHER.md` §8.)
+- **O vão que guarda posição continua valendo SÓ para widget
+  removido** (regra anterior, inalterada): o slot tem a altura exata
+  do widget removido; tocar nele reabre o catálogo.
+- Ressalva: na página 1 vale "no máximo um widget". Os widgets da
+  página 2 (Foco, Privacidade, Notas) foram deixados como estavam —
+  a regra do usuário e a queixa do print eram sobre a página 1;
+  confirmar com o Lucas se a página 2 também deve ter no máximo um.
+
+### 20.3 Statusbar final
+
+Ver §13 (especificação completa): esquerda = relógio + até 3 ícones
+de notificação a 8 px + "..." quando houver mais; direita = grade
+única com a ordem exata e a bateria na extrema direita; fora da
+statusbar a seta ">" e o botão de energia.
+
+### 20.4 Padronização total — convergências da v27
+
+- **Token novo `--on-accent: #fff`** (texto/ícone sobre Corporate,
+  XP e semânticas). Todos os `color: #fff` sobre superfícies de
+  acento/semântica viraram `var(--on-accent)` (20 usos).
+- **Botões primários:** `.btn.primary` e `.mini-btn.primary` agora
+  são **Corporate** (`var(--corp)`) com texto `var(--on-accent)`
+  (antes usavam `var(--tile-dark)`).
+- **Relógio:** os 6 toggles `class="switch red"` viraram o toggle
+  padrão Corporate; a variante CSS `.switch.red` foi **removida**.
+  O anel do relógio (`.clock-ring.ring-fg`) passou de vermelho para
+  Corporate.
+- **Calendário:** chevrons de agenda (`var(--red)` → `var(--corp)`,
+  22 → 18 px), pontos de evento (`.ev-dot`, vermelho → Corporate),
+  botão "Adicionar evento" (`btn danger` → `btn primary`).
+- **Agenda:** o ponto vermelho da aula das 19:00 virou âmbar
+  (`.sa-dot.amber` = `--att-sys`, atenção, não erro).
+- **Notificações:** pontos ganharam `.n-dot.amber` e `.n-dot.gray`
+  (o cinza era invisível antes); chamada perdida passou de `dot:
+  "red"` para `"amber"`; pacote recusado continua vermelho
+  (recusado = erro, pelo mapeamento).
+- **Toasts:** as tintas claras/escuras ad hoc viraram os tokens
+  `--surface-2` / `--blue-bg` / `--green-bg` / `--warn-bg` /
+  `--red-bg`; sombra `0 8px 24px rgba(0,0,0,.14)` removida
+  (regra flat; `--soft-sh` já era `none`).
+- **Teclado seguro:** cinzas ad hoc viraram tokens de cinza
+  (container, faixa, teclas, teclas de função).
+- **Hexes:** 504 → 447 ocorrências, 142 → 123 distintos no arquivo
+  principal. Os restantes são definições de token ou exceções
+  justificadas (ver §20.6).
+
+### 20.5 Lista de conformidade por app/área (v27)
+
+| Área / app | O que estava divergente | O que convergiu |
+|---|---|---|
+| Widgets (Data, Clima, Timer, Pilha, Agenda, Foco, Notas, Pacotes, Privacidade) | Cartões pretos `#10131A` gigantes, tipografia gigante, anel 132 px | Cartões compactos em `var(--surface)`, medidas da §20.1, cor só em acentos pequenos |
+| Launcher (grade, biblioteca, Espaço Maze) | 9 apps na página 1 + 3 widgets enormes, sem atalhos visíveis | Padrão 4×2: 1 widget + 8 atalhos + dock; remoção de ícone reflui; remoção de widget guarda o vão |
+| Statusbar | Ícones em caixinhas separadas, ">" solta, alto-falante e energia espalhados, BT lendo como ">" | Grade única à direita (§13), notificações a 8 px máx. 3 + "...", BT redesenhado |
+| Relógio | Toggles rosa (`.switch.red`), anel vermelho | Toggle padrão Corporate; anel Corporate |
+| Calendário | Botão "Adicionar evento" vermelho, chevrons vermelhos, pontos de evento vermelhos | Todos Corporate; vermelho só para erro |
+| Agenda | Ponto vermelho em compromisso | Âmbar (`--att-sys`) |
+| Telefone, Mensagens, Navegador, Câmera, Notas, Gravador, Arquivos, Maze Store, Música, Email, Calculadora, Ajustes | Usavam os tokens padrão; sem divergência de cor encontrada | Mantidos; componentes `.mz-*` nos dois temas |
+| Câmera (viewfinder) | — | Exceção justificada (§20.6): viewfinder escuro fixo |
+| Clima (app e heróis) | — | Exceção justificada (§20.6): heróis de condição |
+| Galeria | — | Exceção justificada (§20.6): tratamentos de foto |
+| Tela de bloqueio | — | Mantida exatamente como estava; só os elementos flat já aplicados |
+| Gaveta, Recentes, biblioteca | — | Sem divergência de tema encontrada; ícones 2 px / 24×24 |
+| Toasts, popovers, teclado, energia, volume | Tintas ad hoc, sombra no toast, cinzas ad hoc no teclado seguro | Tokens de superfície/semântica; sombra removida |
+| Componentes `.mz-*` | `.switch.red` era variação local | Removida; todos os toggles são o padrão Corporate |
+
+### 20.6 Exceções deliberadas justificadas (o padrão é zero exceções)
+
+- **Papel de parede da tela de bloqueio** — gradiente
+  (`#EBE0CB`, `#DCC9A8`, `#B79E78`, `#7E6B52`, `#241F16`): arte do
+  papel de parede, não superfície de tema.
+- **Viewfinder da Câmera** — gradiente e superfícies escuras fixas
+  (`#C9CDD0`, `#767C80`, `#232628`, `#43484C`, `#565D61`, `#17181A`,
+  `#141414`, `#000`, `#fff` do obturador/bandeja/rótulos, véu do
+  flash): o visor é sempre escuro, nos dois temas.
+- **Heróis de condição do Clima** (`#F5B84C`, `#E8843C`, `#8A7AB8`,
+  `#B8A8D8`, `#7A5A8A`, `#C97A8A`, `#F2A88A`, `#F5D6B8`, `#C96A3C`,
+  `#5B6B7A`, herói de neve `#E8EBEB`, herói noturno
+  `#111214`/`#23262B`/`#0A0B0C`) e o cartão de detalhes noturno
+  (`#111214`, `#EEF1F2`, `#9AA0A3`, `#C4C8C8` — variante escura
+  fixa): cada condição tem sua arte; o noturno é escuro fixo.
+- **Gradientes da Galeria** (`#E7EAEA`, `#C4C8C8`, `#282A2D`,
+  `#17181A`, `#0A0B0C`, `#FFFFFF`): tratamentos de foto.
+- **Seletor de papel de parede** — array `grads` (`#3a3f42`,
+  `#121315`, `#e8eaea`, `#9aa0a3`, `#767c80`, `#565d61`): opções
+  fixas de papel de parede escolhidas pelo usuário.
+- **Efeitos do Clima** — chuva `#7FA8E8`, neve `#F4F6F6`: partículas
+  climáticas, não superfícies de tema.
+- **Cartão de notificação da tela de bloqueio** — superfície clara
+  fixa (`rgba(247,248,248,.92)`, texto `#1D1F21`): legibilidade sobre
+  o papel de parede, nos dois temas.
+- **Opções de cor do relógio da tela de bloqueio** (`#F7F8F8` claro /
+  `#767C80` cinza / `#241F16` escuro): opções fixas escolhidas pelo
+  usuário.
+- **Vermelho mantido (justificado):** RAM crítica, remover de pasta,
+  `.btn.danger` (destrutivo), `.chip.red`, `.mz-error`, estados de
+  erro do PIN/bloqueio, selos de contagem dos apps (convenção de
+  contagem, não estado de erro), indicador "● Gravando…" (convenção
+  universal de REC), selo SOS, ponto de pacote recusado e a legenda
+  de Pacotes ("Vermelho — erro / assinatura inválida").
+- **Sombras restantes:** só o quadro `.phone` do desktop (fora da UI
+  do telefone) e o quadro da tela de bloqueio — ambos justificados;
+  `--soft-sh` é `none` nas três definições.
+- **Demais hexes restantes:** definições dos próprios tokens,
+  preenchimentos `#fff` dentro de glifos SVG, `meta theme-color`
+  (`#FFFFFF`/`#000000`), comentários/documentação e o fundo do body
+  do desktop (`#DDE0E0`/`#060707`, fora do telefone).
+
+### 20.7 Divergências do protótipo (`ui/homescreen/index.html`, v27)
+
+Verificação do protótipo: 33/33 checks Playwright, zero pageerrors.
+Diferenças em relação ao arquivo principal, com justificativa:
+
+- **Bug de inicialização corrigido no protótipo:** a chamada
+  `renderShortcuts(); renderNotifs();` vivia dentro de
+  `openDrawer()` — `syncSbExtras()` nunca rodava no load, então os
+  slots condicionais da statusbar só existiam depois de abrir a
+  gaveta. Correção: `syncSbExtras()` chamado na inicialização.
+  (Bug só do protótipo; o principal já sincronizava no load.)
+- **Sem catálogo de widgets:** o protótipo não tem catálogo;
+  `#lp-widgets` só mostra um toast de dica. Widgets ocultos por
+  padrão (`wx`, `timer`, `batt`, `music`, `cal`) só voltam
+  removendo a classe `gone` no HTML — não há caminho de UI para
+  readicionar. Limitação documentada, não inventado catálogo.
+- **`--on-accent` do protótipo inverte por tema,** diferente do
+  principal (que usa `#fff` fixo). Texto sobre Corporate usa `#fff`
+  direto no protótipo.
+- **`hideApps` oculta o app também da biblioteca** (semântica
+  pré-existente de "ocultar app", não de "remover da home"); o
+  refluxo da home em si foi verificado.
+- **N/A no protótipo:** widgets Foco/Privacidade/Notas/Pacotes,
+  `.stack-card`, `.ev-dot`, `.btn.primary`, `.mini-btn.primary`,
+  elemento `.date` no relógio; VPN/NFC sem estado (slots ocultos
+  via `sbExtras`, prontos para uso futuro).
+- **Observação pré-existente (não alterada):** o ícone do Navegador
+  no dock renderiza como um círculo branco (detalhe do glifo usa
+  `var(--bg)` branco sobre branco no dock).
+- **Suíte de sons — divergências do protótipo (v27, 2026-12-04):**
+  o principal usa `volState.mode` / `scState.dnd` /
+  `setVolumeMode` / `setVolumeDnd`; o protótipo usa seu estado
+  real (`volMode`, `SHORTCUTS dnd.on`, `setSoundProfile` /
+  `setDndProto`) — mesmo comportamento, sem importar estruturas
+  que não existem aqui. O atalho de som usa o ícone `i-vol`
+  (o `i-volume` do principal não existe no protótipo). Linha
+  principal da gaveta: `['wifi','bluetooth','soundmode','dnd',
+  'data']` — o protótipo não tem atalho de tema; Lanterna saiu
+  para a expandida e Dados ficou. Teclado: nenhuma mudança
+  necessária — o `focusin` do protótipo já só casa
+  `text/password/search/textarea`, então `type="time"` nunca
+  abre o teclado. EQ → Música: o player do protótipo é
+  simulado, então a integração é sincronização de estado
+  (os sliders do Música refletem e escrevem em `soundState`),
+  sem processamento de áudio real — o EQ tem efeito audível de
+  fato só nas prévias da suíte. Verificação do protótipo:
+  56/56 checks Playwright, zero pageerrors de JS (só 404
+  `/favicon.ico`, pré-existente).
+
+## §21 — Sons do sistema, gaveta e OGG (v27, 2026-12-04)
+
+### 21.1 Suíte de sons (Ajustes › Sons do sistema)
+
+Ver `docs/NATIVE_APPS.md` §14 (especificação funcional completa).
+Pontos de design system:
+
+- **Componentes novos:** `.snd-prof` (3 cartões de perfil com
+  ícone + rótulo + ponto de rádio `.snd-dot`; selecionado =
+  ícone e ponto em Corporate), `.snd-pick` (linha do seletor com
+  botão de prévia `.snd-play` e rádio `.snd-radio`; selecionado =
+  rádio em Corporate; tocando = botão de prévia em Corporate com
+  texto `var(--on-accent)`), `.snd-eq-band` (banda do equalizador:
+  rótulo + slider + valor em dB), `.snd-time` (dois campos
+  `type="time"`), `.snd-note` (texto de apoio 12,5 px,
+  `var(--ink-3)`).
+- **Símbolo novo:** `i-eq` (equalizador: 3 linhas verticais com
+  bolas, traço 2 px, 24×24, sem preenchimento).
+- **Tokens:** só tokens padrão — superfícies `var(--surface)` /
+  `var(--surface-2)`, texto `var(--ink)` / `var(--ink-2)` /
+  `var(--ink-3)`, Corporate para seleção, `var(--on-accent)` sobre
+  Corporate. Zero hex ad hoc.
+- **Estado único:** `soundState` (sons, volumes, vibração, DND,
+  EQ, app separado, alerta ao pegar) + `volState.mode` para o
+  perfil. A suíte, a central de volume, a statusbar e a gaveta
+  leem e escrevem o mesmo estado — nunca cópias.
+- **Teclado:** campos `type="time"` não abrem o teclado Maze de
+  texto (exclusão `time|date|datetime-local|month|week|color|
+  number` no `focusin`/`focusout` do teclado).
+
+### 21.2 Sons em OGG Vorbis
+
+- Os 5 sons da suíte são **OGG Vorbis (q5)**, nomes simples em
+  `ui/sounds/`: `tile.ogg` (30 s), `duotone.ogg` (2,4 s),
+  `incoming.ogg` (1 s), `upscalling.ogg` (2 s), `alarm.ogg`
+  (9,5 s). Durações exibidas nos seletores, conferidas por
+  `ffprobe`.
+- **Zero referências a .mp3** no cliente (`index.html`, `sw.js`) e
+  nenhum .mp3 em `ui/sounds/`. Os MP3s originais continuam em
+  `~/workspace/user/files/` (fora do projeto).
+- O Service Worker precacheia os 5 OGGs (`CACHE = "maze-os-v27"`);
+  como são binários, **não passam no push por snapshot** — upload
+  manual pelo Lucas via web UI do GitHub (como os PNGs dos ícones).
+
+### 21.3 Atalhos de som e Não perturbe na gaveta
+
+- **Cicloador de perfil:** def `soundmode` (tipo próprio, não
+  `toggle`); `cycleSoundMode()` percorre Som → Vibrar → Silenciar
+  → Som via `setVolumeMode`; `syncTiles()` troca o ícone
+  (`#i-volume` / `#i-vibrate` / `#i-mute`), o rótulo do estado e o
+  `aria-label` ("Som: Vibrar") a cada mudança — inclusive quando o
+  perfil muda dentro da suíte (`setVolumeMode` chama `syncTiles`).
+- **DND:** o atalho usa `setVolumeDnd` (não atribuição direta),
+  então o toggle da gaveta sincroniza com a suíte, a central de
+  volume, o interruptor da tela principal de Ajustes e o slot da
+  lua na statusbar.
+- **Long-press (~550 ms)** nos dois atalhos abre Ajustes › Sons do
+  sistema (`openSoundSettings()`, mesmo padrão de
+  `openLauncherSettings()`); soltar ou arrastar cancela; o toque
+  simples é suprimido via `scSuppressClick` quando o long-press
+  dispara.
+- **Linha principal padrão:** Wi-Fi, Bluetooth, Som, Não perturbe,
+  Tema escuro (Modo avião e Lanterna saíram do padrão — continuam
+  na expandida e voltam por "Editar atalhos").

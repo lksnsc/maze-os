@@ -172,6 +172,68 @@ Ver `docs/DESIGN_SYSTEM.md` §9 e a seção “Ícones” no fim deste documento
 - Integração: todos os serviços de sistema. É o único app que altera
   configurações globais — e cada mudança é registrada no histórico do sistema.
 
+### Sons do sistema (Ajustes › Sons do sistema, v27, 2026-12-04)
+
+Referência de inspiração (não copiada): tela "Sons e vibração" da
+One UI (`workspace/user/files/1796411116325_13_dhq9.jpeg`). Desenho
+original Maze: tokens padrão, Space Grotesk + Inter, componentes
+`.mz-*`, flat, ícones 2px/24×24.
+
+- **Perfil de som** no topo (Som / Vibrar / Silenciar, 3 cartões com
+  ícone + rádio, selecionado em Corporate) + toggle "Vibrar enquanto
+  toca". O perfil é o mesmo `volState.mode` da central de volume:
+  muda na suíte, muda na central, na statusbar (slot de som/vibrar
+  da grade) e no atalho da gaveta — tudo sincronizado.
+- **Seletores de som** (Toque / Som de notificação / Som de alarme /
+  Som do sistema): cada um abre um seletor com os sons + o tom do
+  sistema + Silencioso; tocar num som toca a prévia de verdade e
+  marca a seleção. Padrões: Toque = Tile, Notificação = Duotone,
+  Alarme = Alarm, Sistema = Toque de interface.
+- **Sons reais do usuário (OGG Vorbis, q5):** `ui/sounds/` —
+  `tile.ogg` (Tile, toque padrão, 30 s), `duotone.ogg` (Duotone,
+  notificação padrão, 2,4 s), `incoming.ogg` (Incoming, 1 s),
+  `upscalling.ogg` (Upscalling, 2 s), `alarm.ogg` (Alarm, alarme
+  padrão, 9,5 s). **OGG é binário e NÃO passa no push por snapshot
+  para o GitHub Pages** — os 5 arquivos precisam de upload manual
+  pelo Lucas via web UI do GitHub (como os PNGs dos ícones) para
+  tocarem no PWA publicado; localmente já tocam. Os MP3s originais
+  continuam em `~/workspace/user/files/`.
+- **Tons do sistema** (`/system/media/audio`, gerados no build por
+  `tools/gen-system-sounds.py` — senoides determinísticas com
+  envelope): Maze 880 Hz/1,0 s, Sinal 1320 Hz/0,3 s, Alarme Maze
+  660 Hz/0,8 s, Toque de interface 1760 Hz/0,1 s. No PWA são
+  sintetizados com WebAudio na mesma especificação (os WAVs não
+  existem como arquivos no PWA).
+- **Volumes separados:** sons do sistema (80%), mídia (espelha o
+  volume real do sistema), alarme (90%), notificação (70%) e toque
+  (80%). A prévia de cada som respeita o volume da sua categoria.
+- **Vibração:** padrão da chamada (Chamada básica, Batimento, Pulso
+  duplo, Onda, Pulso curto, Silencioso) e da notificação, com prévia
+  por `navigator.vibrate`; vibração do sistema (resposta tátil) e
+  intensidade da vibração (escala os padrões).
+- **Não perturbar completo:** ligar/desligar (sincronizado com a
+  central de volume, com o atalho da gaveta e com o interruptor
+  "Não perturbe" da tela principal de Ajustes — todos usam
+  `setVolumeDnd`), agendamento (início/fim + Todos os dias / Dias
+  úteis / Fins de semana), exceções (chamadas e mensagens de
+  contatos permitidos, alarmes sempre tocam) e o que fica silenciado.
+- **Equalizador:** 5 bandas (60 Hz, 230 Hz, 910 Hz, 3,6 kHz, 14 kHz,
+  −12 a +12 dB) + presets (Normal, Graves, Agudos, Voz, Ao vivo) +
+  Reforço de graves (+6 dB abaixo de 120 Hz), Som 3D (Haas, 12 ms)
+  e Normalização de volume (compressor). Cadeia WebAudio real
+  (`createEqChain`/`applyEqToChain`): vale para as prévias de som
+  e para o app Música (a cadeia é inserida antes do ganho mestre;
+  `window.__mazeSetEq` aplica mudanças ao vivo).
+- **Som do aplicativo separado:** toggle + app (Música) + saída
+  (Alto-falante / Fones Bluetooth); sem fones conectados, o som sai
+  pelo alto-falante. **Alertar ao pegar o telefone:** toggle
+  (vibra ao pegar o aparelho com notificações não lidas). Seção
+  "Procurando outra coisa?" com atalho para o Não perturbar.
+- **Teclado:** os campos de horário do agendamento são
+  `type="time"` e NÃO abrem o teclado Maze de texto — o handler
+  `focusin`/`focusout` do teclado exclui `time|date|datetime-local|
+  month|week|color|number` (só texto abre o teclado).
+
 ## Ícones — um por app, feito sob medida
 
 Cada app tem o seu próprio ícone, em `ui/icons/apps/<app>.svg`,
@@ -275,3 +337,66 @@ demonstração local com a condição selecionável.
 
 Permissões: 0 (localização fixa em Taubaté, SP, na demonstração;
 rede só para o proxy, quando configurado).
+
+## Gaveta de notificações e atalhos (componente do sistema, 2026-12-04)
+
+- **Gaveta rápida:** deslize simples ↓ do topo — 1 linha com 5
+  atalhos alteráveis pelo usuário. **Gaveta expandida:** segurar e
+  arrastar ↓ — 2 linhas × 5 atalhos com rolagem horizontal por
+  todos os atalhos + notificações embaixo com rolagem vertical.
+  Arrastar da metade superior para cima abre a central completa;
+  arrastar do rodapé para cima fecha a gaveta.
+- **Atalhos sem nome:** só o ícone (2px, 24×24); o rótulo pequeno
+  sob o ícone mostra o ESTADO (Ligado/Desligado, Som/Vibrar/
+  Silencioso, Abrir) e o nome existe só como `aria-label`.
+- **Atalho som/vibrar/silêncio (v27):** toque alterna o perfil em
+  ciclo Som → Vibrar → Silenciar → Som; o ícone mostra o modo
+  atual (`i-volume` / `i-vibrate` / `i-mute`) e o estado "on" vale
+  para Som e Vibrar (Silencioso = desligado). Mesmo estado de
+  Ajustes › Sons do sistema (`volState.mode`): muda no atalho,
+  muda na suíte, na central de volume e no slot de som/vibrar da
+  statusbar — tudo via `setVolumeMode` + `syncTiles`.
+- **Atalho Não perturbe (v27):** `i-moon`, toque liga/desliga;
+  o toggle da gaveta usa `setVolumeDnd`, então sincroniza com a
+  suíte completa de Não perturbar (agendamento, exceções), com a
+  central de volume, com o interruptor da tela principal de
+  Ajustes e com o slot da lua na statusbar.
+- **Tocar e segurar** qualquer um dos dois abre Ajustes › Sons do
+  sistema (long-press ~550 ms; soltar ou arrastar cancela — o
+  arrastar da gaveta expandida continua funcionando; o toque
+  simples não dispara junto).
+- **Linha principal padrão (v27):** Wi-Fi, Bluetooth, Som, Não
+  perturbe, Tema escuro. Modo avião e Lanterna saíram da linha
+  principal padrão (continuam na gaveta expandida e voltam por
+  "Editar atalhos" — limite de 5 atalhos na linha, com aviso).
+  "Editar atalhos" lista todos os 20 atalhos com Adicionar/Remover.
+- **Notificações:** chegam na gaveta e na tela de bloqueio; ler
+  (tocar) remove das duas; "Limpar" esvazia a gaveta.
+
+## Componentização e extensões (Fase 3, adendo)
+
+Todos os apps são componentes `.mzp` (ver `docs/COMPONENTS.md`).
+Um app pode declarar **pontos de extensão** que outros pacotes
+preenchem — o Navegador declara o ponto `blocklist`, e a extensão
+`studio.nsc.maze.ext.adblock` adiciona 3 hosts à blocklist dele
+(`ads-tracker.example`, `fingerprint-tracker.example`,
+`beacon.example`). A extensão é só dados (não executa código) e é
+instalada por `maze-component`; remover a extensão libera o host
+na hora. Apps novos que declararem pontos de extensão seguem o
+mesmo padrão: o hospedeiro lê `/data/components/registry` e os
+arquivos da extensão em `/data/components/<id>/`.
+
+## Apps de sistema vs. apps de usuário
+
+- **Apps de sistema** (os 14 desta suíte + launcher): instalados
+  de `/system/apps/` pelo instalador invisível, vivem em
+  `/data/apps/<id>/`, uid 1101–1199.
+- **Apps de usuário** (Maze Store ou fonte externa): baixados para
+  `/user/downloads/` e instalados pelo mesmo instalador, vivem em
+  `/user/apps/<id>/`, uid 1201–1299. O sandbox acha o home nas
+  duas raízes.
+- O armazenamento compartilhado (`/user/documents`, `/user/media`,
+  `/user/downloads`) só é visível com a permissão `storage_shared`
+  (Navegador, Arquivos, Câmera, Música, Gravador); sem ela, o app
+  só vê o próprio diretório. `/user/updates` e `/user/backups`
+  nunca são visíveis a apps.
