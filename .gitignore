@@ -1,0 +1,11 @@
+# Kernel Linux — fonte externa, baixada conforme kernel/README.md
+kernel/linux/
+
+# Artefatos de build (binários) — os logs de boot são versionados
+out/Image
+out/Image-*
+out/*.mzp
+out/*.bin
+
+# Temporários
+*.tmp
