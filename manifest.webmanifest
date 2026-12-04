@@ -1,0 +1,55 @@
+{
+  "background_color": "#111214",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "description": "Maze OS — sistema operacional móvel do NSC Studios: tela inicial por gestos e suíte nativa completa.",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone",
+    "minimal-ui"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon-maskable.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/maze-os/",
+  "lang": "pt-BR",
+  "name": "Maze OS",
+  "orientation": "portrait",
+  "scope": "/maze-os/",
+  "short_name": "Maze OS",
+  "start_url": "/maze-os/",
+  "theme_color": "#111214"
+}
