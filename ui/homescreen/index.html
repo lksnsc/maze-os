@@ -30,17 +30,17 @@ html,body{margin:0;height:100%;background:#0c0d0e;font-family:Inter,system-ui,sa
 button{font-family:inherit}
 .ic8{width:8px;height:8px}.ic16{width:16px;height:16px}.ic18{width:18px;height:18px}.ic20{width:20px;height:20px}.ic24{width:24px;height:24px}.ic28{width:28px;height:28px}
 svg{display:block}
-.phone{position:relative;width:100vw;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.phone{position:relative;width:100vw;height:100dvh;margin:0 auto;overflow:hidden;overflow:clip;background:var(--bg);display:flex;flex-direction:column}
 @media(min-width:521px){.phone{width:min(100vw,430px);height:min(100dvh,932px)}}
 @media(max-width:520px){.phone{border-radius:0!important}}
 @media(min-width:500px){body{display:flex;align-items:center;justify-content:center}.phone{border-radius:48px;box-shadow:0 0 0 10px #222,0 0 0 12px #444,0 40px 80px rgba(0,0,0,.6)}}
-.statusbar{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top, 0px)) 22px 4px;font-size:13px;font-weight:600;flex:none}
+.statusbar{position:absolute;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top, 0px)) 22px 4px;font-size:13px;font-weight:600;pointer-events:none}
 .statusbar .icons{display:flex;gap:6px;align-items:center}
 .pages{flex:1;position:relative;overflow:hidden}
-.page{position:absolute;inset:0;padding:10px 20px 8px;overflow-y:auto;transition:transform .35s cubic-bezier(.32,.72,.35,1),opacity .35s}
+.page{position:absolute;inset:0;padding:calc(42px + env(safe-area-inset-top, 0px)) 20px 8px;overflow-y:auto;transition:transform .35s cubic-bezier(.32,.72,.35,1),opacity .35s}
 .page.hidden-left{transform:translateX(-40px);opacity:0;pointer-events:none}
 .page.hidden-right{transform:translateX(40px);opacity:0;pointer-events:none}
-.clock-big{font-family:"Space Grotesk",Inter,sans-serif;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:6px 0 0}
+.clock-big{font-family:"Space Grotesk",Inter,sans-serif;font-size:52px;font-weight:700;letter-spacing:-.02em;line-height:1;margin:0}
 .date-line{color:var(--ink2);font-size:13px;margin-top:4px}
 .widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .widget{background:transparent;border:0;border-radius:0;padding:14px 4px;box-shadow:none;min-height:96px}
@@ -301,14 +301,14 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .face-ind.ok{color:#4ADE80}
 .face-ind.ok .face-ring{animation:none;border-color:#4ADE80}
 @keyframes facepulse{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.45);opacity:0}}
-.face-check{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-align:center;pointer-events:none}
-.face-check svg{width:72px;height:72px}
-.face-check .fc-ring{fill:rgba(10,10,12,.45);stroke:#4ADE80;stroke-width:3}
+.face-check{position:absolute;left:50%;top:calc(196px + env(safe-area-inset-top, 0px));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-align:center;pointer-events:none}
+.face-check svg{width:44px;height:44px}
+.face-check .fc-ring{fill:rgba(10,10,12,.45);stroke:#4ADE80;stroke-width:3;stroke-dasharray:189;stroke-dashoffset:189;animation:tickdraw .5s ease forwards}
 .face-check .fc-tick{fill:none;stroke:#4ADE80;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:tickdraw .5s .25s ease forwards}
 .face-check.pop svg{animation:checkpop .45s cubic-bezier(.32,.72,.35,1)}
 @keyframes checkpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes tickdraw{to{stroke-dashoffset:0}}
-.face-check span{font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.face-check span{font-size:11px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .fp{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px;color:var(--ink2);font-size:12px;text-align:center}
 .fp-btn{position:relative;width:56px;height:56px;border-radius:50%;background:var(--surface2);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .9s,color .9s}
 .fp-btn.holding{background:var(--accent);color:var(--on-accent)}
@@ -350,6 +350,48 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 @media (max-height:740px){.clock-big{font-size:40px}.app .ic{width:52px;height:52px}.grid{gap:12px 8px}.widget{min-height:84px}}
 @media (min-height:1000px){.clock-big{font-size:64px}.widgets{gap:16px}.grid{gap:22px 8px}}
 @media (min-width:521px){.phone{border-radius:48px}}
+/* ---- Boot / energia / volume (Maze OS — docs/POWER.md) ---- */
+.sb-power{background:none;border:0;color:inherit;padding:4px;cursor:pointer;pointer-events:auto;display:flex;align-items:center}
+.boot{position:absolute;inset:0;z-index:120;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+.boot.done{opacity:0;pointer-events:none}
+.boot svg{width:150px;height:150px}
+.boot-maze path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
+.boot-maze.run path{animation:mazedraw 1.4s cubic-bezier(.4,0,.2,1) forwards}
+.boot-maze.run path:nth-child(2){animation-delay:.18s}
+.boot-maze.run path:nth-child(3){animation-delay:.36s}
+.boot-maze .boot-dia{fill:var(--ink);opacity:0;transform-box:fill-box;transform-origin:center}
+.boot-maze.run .boot-dia{animation:diain .5s .9s ease forwards,diapulse 1.2s 1.4s ease-in-out infinite}
+@keyframes mazedraw{to{stroke-dashoffset:0}}
+@keyframes diain{to{opacity:1}}
+@keyframes diapulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.5}}
+.shutdown{position:absolute;inset:0;z-index:115;background:var(--bg);display:none;align-items:center;justify-content:center}
+.shutdown.on{display:flex}
+.shutdown .sd-ring{width:72px;height:72px;animation:spin 1s linear infinite}
+.off-screen{position:absolute;inset:0;z-index:118;background:#000;display:none;cursor:pointer}
+.off-screen.on{display:block}
+.power{position:absolute;inset:0;z-index:110;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,14,15,.55);backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1)}
+.power.open{display:flex}
+.power-btn{position:relative;width:136px;height:136px;border-radius:50%;background:var(--surface);border:0;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;animation:powerpulse 2s ease-in-out infinite}
+@keyframes powerpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.power-btn svg.ring{position:absolute;inset:-8px;width:152px;height:152px;transform:rotate(-90deg)}
+.power-btn svg.ring circle{fill:none;stroke-width:4}
+.power-btn svg.ring .ring-bg{stroke:var(--surface2)}
+.power-btn svg.ring .ring-fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440}
+.power-label{margin-top:22px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4);text-align:center;min-height:20px}
+.power-hint{margin-top:6px;font-size:12px;color:rgba(255,255,255,.75);text-align:center}
+.power-cancel{margin-top:26px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
+.sos{position:absolute;inset:0;z-index:112;background:#160607;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.sos.open{display:flex}
+.sos h2{font-family:"Space Grotesk",sans-serif;font-size:64px;margin:0;color:#FF5A52;letter-spacing:.02em}
+.sos .sos-sub{font-size:15px;font-weight:600;margin-top:4px}
+.sos p{font-size:13px;line-height:1.6;color:rgba(255,255,255,.8);max-width:280px}
+.sos .sos-timer{font-family:"Space Grotesk",sans-serif;font-size:28px;margin:10px 0}
+.vol{position:absolute;left:0;right:0;bottom:0;z-index:105;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.32,.72,.35,1)}
+.vol.open{transform:none}
+.vol h3{font-family:"Space Grotesk",sans-serif;margin:4px 0 2px;font-size:18px}
+.vol .vol-pct{font-family:"Space Grotesk",sans-serif;font-size:40px;font-weight:700}
+.vol input[type=range]{width:100%;margin:14px 0 6px}
+@media (prefers-reduced-motion: reduce){.boot-maze path{stroke-dashoffset:0}.boot-maze .boot-dia{opacity:1}}
 </style>
 </head>
 <body>
@@ -393,6 +435,8 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" fill="currentColor" fill-opacity=".3" transform="translate(2 -1.5)"/><circle cx="12" cy="8" r="3.8" fill="currentColor"/><path d="M5 20a7 7 0 0 1 14 0" fill="currentColor"/><circle cx="10.5" cy="6.5" r="1.1" fill="#fff" fill-opacity=".55"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5" fill="currentColor"/><rect x="9" y="6.5" width="6" height="3" rx="1" style="fill:var(--bg)"/><circle cx="9.5" cy="13" r="1.1" style="fill:var(--bg)"/><circle cx="12.5" cy="13" r="1.1" style="fill:var(--bg)"/><circle cx="15.5" cy="13" r="1.1" style="fill:var(--bg)"/><circle cx="9.5" cy="16.5" r="1.1" style="fill:var(--bg)"/><circle cx="12.5" cy="16.5" r="1.1" style="fill:var(--bg)"/><circle cx="15.5" cy="16.5" r="1.1" style="fill:var(--bg)"/></symbol>
 <symbol id="i-maze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V4h16"/><path d="M8 20V8h8"/><path d="M12 20v-8"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
 </defs>
 </svg>
 
@@ -403,7 +447,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     <svg class="ic16" title="Wi-Fi"><use href="#i-wifi"/></svg>
     <svg class="ic16" id="sb-bt" title="Bluetooth" style="display:none"><use href="#i-bt"/></svg>
     <svg class="ic20" viewBox="0 0 28 14" title="Bateria" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="22" height="10" rx="3"/><rect id="sb-batt-fill" x="3" y="4" width="18" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M25 5v4" stroke-linecap="round"/></svg>
-    <span id="sb-batt">100%</span>
+    <span id="sb-batt">100%</span><button class="sb-power" id="sb-power" aria-label="Botão de energia" title="Botão de energia"><svg class="ic16"><use href="#i-power"/></svg></button>
   </span></div>
 
   <div class="pages" id="pages">
@@ -446,7 +490,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="lock-day"><span class="lock-day-letter" id="lock-day-letter">S</span><span class="lock-day-rest" id="lock-day-rest">EGUNDA</span><span class="lock-more">mais</span><button class="lock-plus" id="lock-plus" aria-label="Mais">+</button></div>
       <div class="lock-body">
         <div class="lock-msg" id="lock-msg">Olá, Lucas. Hoje é 4 de dezembro de 2026. Próximo compromisso: Revisão do Maze OS, às 15:00.</div>
-        <div class="lock-stats"><span>CHAMADAS PERDIDAS: <b id="lock-missed">0</b></span><br><span>MENSAGENS NÃO LIDAS: <b id="lock-unread">0</b></span><br><span>BATERIA: <b id="lock-batt">100%</b></span></div>
+        <div class="lock-stats"><span>CHAMADAS PERDIDAS: <b id="lock-missed">0</b></span><br><span>MENSAGENS NÃO LIDAS: <b id="lock-unread">0</b></span><br><span id="lock-batt-row">BATERIA: <b id="lock-batt">100%</b></span></div>
       </div>
       <div class="lock-extra" id="lock-extra" hidden>Alarme 07:00 · 24°C nublado · Armazenamento 62% livre · Nenhum app acessou câmera ou microfone hoje.</div>
       <div class="lock-quick" id="lock-quick"></div>
@@ -478,7 +522,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="drawer-controls">
         <label>Brilho</label>
         <input type="range" id="brightness" min="40" max="100" value="100">
-        <div class="drawer-btns"><button class="btn-primary" id="cc-theme" style="flex:1">Tema escuro</button><button class="btn-ghost" id="cc-lock" style="flex:1">Bloquear</button></div>
+        <div class="drawer-btns"><button class="btn-primary" id="cc-theme" style="flex:1">Tema escuro</button><button class="btn-ghost" id="cc-lock" style="flex:1">Bloquear</button><button class="btn-ghost" id="cc-power" style="flex:1">Desligar</button></div>
       </div>
     </div>
     <div class="drawer-notifs" id="drawer-notifs">
@@ -494,6 +538,36 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   </div>
 
   <div class="switcher" id="switcher"><div class="rambar" id="rambar"><span>RAM</span><div class="track"><div class="fill" id="ram-fill" style="width:14%"></div></div><span id="ram-text">1,1 GB / 8 GB</span></div></div>
+  <!-- Boot / energia / volume -->
+  <div class="boot" id="boot" aria-hidden="true"><svg class="boot-maze run" viewBox="0 0 200 200" fill="none"><path pathLength="100" d="M28 172V28h144"/><path pathLength="100" d="M52 172V52h96v68"/><path pathLength="100" d="M76 172V76h48v72h-24"/><g transform="rotate(45 100 132)"><rect class="boot-dia" x="88" y="120" width="24" height="24"/></g></svg></div>
+  <div class="shutdown" id="shutdown" aria-hidden="true"><svg class="sd-ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 8 4 8"/></svg></div>
+  <div class="off-screen" id="off-screen" aria-label="Aparelho desligado — toque para ligar"></div>
+  <div class="power" id="power">
+    <button class="power-btn" id="power-btn" aria-label="Botão de energia — segure para desligar ou reiniciar">
+      <svg class="ring" viewBox="0 0 152 152"><circle class="ring-bg" cx="76" cy="76" r="70"/><circle class="ring-fg" id="power-ring" cx="76" cy="76" r="70"/></svg>
+      <svg style="width:44px;height:44px"><use href="#i-power"/></svg>
+    </button>
+    <div class="power-label" id="power-label">Segure para desligar</div>
+    <div class="power-hint" id="power-hint">1 s desliga · 5 s reinicia · 5 toques abrem o SOS</div>
+    <button class="power-cancel" id="power-cancel">Cancelar</button>
+  </div>
+  <div class="sos" id="sos">
+    <h2>SOS</h2>
+    <div class="sos-sub">Emergência</div>
+    <p>Chamada de emergência <b>SIMULADA</b> — nenhuma ligação real é feita neste protótipo.</p>
+    <div class="sos-timer" id="sos-timer" hidden>00:00</div>
+    <button class="btn-primary" id="sos-call" style="background:var(--red);width:100%;max-width:280px">Ligar para 190 (simulação)</button>
+    <button class="power-cancel" id="sos-cancel" style="margin-top:12px">Cancelar</button>
+  </div>
+  <div class="vol" id="vol">
+    <div class="drawer-grip"></div>
+    <h3>Volume</h3>
+    <div class="vol-pct" id="vol-pct">70%</div>
+    <input type="range" id="vol-slider" min="0" max="100" value="70" aria-label="Volume">
+    <div class="seg" id="vol-mode"><button data-mode="ring" class="on">Toque</button><button data-mode="vibrate">Vibrar</button><button data-mode="silent">Silêncio</button></div>
+    <div class="switch-row"><span>Não perturbar</span><div class="switch" id="vol-dnd"></div></div>
+    <button class="btn-ghost" id="vol-close" style="width:100%;margin-top:10px">Fechar</button>
+  </div>
 </div>
 
 <script>
@@ -527,6 +601,8 @@ const SHORTCUTS=[
  {id:'rotation',name:'Rotação',icon:'i-rotate',on:false},
  {id:'saver',name:'Economia',icon:'i-bolt',on:false},
  {id:'location',name:'Localização',icon:'i-pin',on:false},
+ {id:'power',name:'Energia',icon:'i-power',on:false,action:'power'},
+ {id:'volume',name:'Volume',icon:'i-vol',on:false,action:'volume'},
 ];
 let mainShortcuts=['wifi','bluetooth','data','flashlight','dnd'];
 let NOTIFS=[
@@ -572,6 +648,7 @@ function startFaceScan(){
 }
 function showFaceCheck(){
   if(!locked)return;
+  if($('#pinpad').classList.contains('open'))return;
   faceUnlocked=true;
   const ind=$('#face-ind');if(ind)ind.classList.add('ok');
   const c=$('#face-check');if(c){c.hidden=false;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>{c.hidden=true;},1900);}
@@ -580,8 +657,8 @@ function showFaceCheck(){
 
 function unlock(){if(window.hideKbd)hideKbd();locked=false;pinAttempts=0;faceUnlocked=false;clearTimeout(faceScanTimer);const fc=$('#face-check');if(fc)fc.hidden=true;const fi=$('#face-ind');if(fi)fi.classList.remove('ok');$('#pinpad').classList.remove('open');$('#lockscreen').classList.add('off')}
 function renderLock(){const un=NOTIFS.filter(n=>!n.read);$('#lock-notifs').innerHTML=un.slice(0,4).map(n=>`<span class="ln"><svg class="ic8"><use href="#${n.icon}"/></svg></span>`).join('');$('#lock-unread').textContent=un.length;$('#lock-quick').innerHTML=['phone','messages','camera'].map(id=>{const a=APPS.find(x=>x.id===id);return `<button class="lq" onclick="openPinpad()"><svg class="ic24"><use href="#${a.icon}"/></svg></button>`}).join('')}
-function openPinpad(){if(Date.now()<lockBlockedUntil){toast('Bloqueado por segurança — tente em '+Math.ceil((lockBlockedUntil-Date.now())/1000)+' s');return}$('#pinpad').classList.add('open');setPinMethod(lockMethod)}
-function closePinpad(){$('#pinpad').classList.remove('open')}
+function openPinpad(){if(Date.now()<lockBlockedUntil){toast('Bloqueado por segurança — tente em '+Math.ceil((lockBlockedUntil-Date.now())/1000)+' s');return}$('#pinpad').classList.add('open');const _fc=$('#face-check');if(_fc)_fc.hidden=true;setPinMethod(lockMethod)}
+function closePinpad(){$('#pinpad').classList.remove('open');if(locked&&faceUnlocked)showFaceCheck()}
 function setPinMethod(m){lockMethod=m;clearTimeout(faceTimer);clearInterval(fingerTimer);document.querySelectorAll('[data-method]').forEach(x=>x.classList.toggle('on',x.dataset.method===m));document.querySelectorAll('[data-lockmethod]').forEach(x=>x.classList.toggle('on',x.dataset.lockmethod===m));const titles={pin:'Digite o PIN',pass:'Digite a senha'};$('#pin-title').textContent=titles[m];const P={
 pin:`<div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div><div class="pin-keys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`,
 pass:`<input class="pin-pass secure" id="pin-pass" type="password" placeholder="Senha alfanumérica" autocomplete="off"><button class="btn-primary" style="width:100%;margin-top:12px" id="pin-enter">Desbloquear</button>`,
@@ -600,7 +677,7 @@ function renderApps(){
 }
 function setPage(n){page=n;$('#page0').className='page'+(n===0?'':' hidden-left');$('#page1').className='page'+(n===1?'':' hidden-right');$('#dot0').className=n===0?'on':'';$('#dot1').className=n===1?'on':''}
 function setTheme(t){theme=t;$('#phone').dataset.theme=t;$('#cc-theme').textContent=t==='dark'?'Tema claro':'Tema escuro'}
-function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;$('#w-clock').textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#w-date').textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const wd=d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');$('#lock-day-letter').textContent=wd[0].toUpperCase();$('#lock-day-rest').textContent=wd.slice(1).toUpperCase();$('#lock-batt-top').textContent=$('#sb-batt').textContent;$('#lock-batt').textContent=$('#sb-batt').textContent;$('#lock-msg').textContent='Olá, Lucas. Hoje é '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' de '+d.getFullYear()+'. Próximo compromisso: Revisão do Maze OS, às 15:00.';if(playing){musicT=(musicT+1)%100;$('#music-prog').style.width=musicT+'%'}}
+function tick(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=hh+':'+mm;$('#sb-time').textContent=hh+':'+mm;$('#w-clock').textContent=hh+':'+mm;$('#dateline').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#w-date').textContent='Taubaté · '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' · 24°C';$('#lock-time').textContent=hh+':'+mm;$('#lock-date').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});const wd=d.toLocaleDateString('pt-BR',{weekday:'long'}).replace('-feira','');$('#lock-day-letter').textContent=wd[0].toUpperCase();$('#lock-day-rest').textContent=wd.slice(1).toUpperCase();$('#lock-batt-top').textContent=$('#sb-batt').textContent;$('#lock-batt').textContent=$('#sb-batt').textContent;const _lb=$('#lock-batt').textContent.trim();const _lr=$('#lock-batt-row');if(_lr)_lr.style.display=(_lb==='—'||!_lb)?'none':'';$('#lock-msg').textContent='Olá, Lucas. Hoje é '+d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+' de '+d.getFullYear()+'. Próximo compromisso: Revisão do Maze OS, às 15:00.';if(playing){musicT=(musicT+1)%100;$('#music-prog').style.width=musicT+'%'}}
 setInterval(tick,1000);tick();
 function setBatt(p,charging){$('#w-batt').textContent=p+'%';$('#sb-batt').textContent=p+'%';$('#w-batt-fill').style.width=p+'%';$('#sb-batt-fill').setAttribute('width',String(Math.round(18*p/100)));$('#w-batt-sub').textContent=charging?'Carregando':'Na bateria'}
 if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>setBatt(Math.round(b.level*100),b.charging);b.addEventListener('levelchange',u);b.addEventListener('chargingchange',u);u()});
@@ -611,6 +688,7 @@ $('#btn-next').onclick=()=>{musicT=0;toast('Próxima faixa')};
 $('#brightness').oninput=e=>{$('#phone').style.filter=`brightness(${e.target.value/100})`};
 $('#hint-ok').onclick=()=>$('#hint').remove();
 $('#cc-lock').onclick=()=>{closeDrawer();lockPhone()};
+$('#cc-power').onclick=()=>{closeDrawer();openPower()};
 (function(){const fp=$('#fp-btn');if(!fp)return;let t=null;const start=e=>{e.preventDefault();fp.classList.add('holding');$('#fp-label').textContent='Lendo digital…';t=setTimeout(()=>{fp.classList.remove('holding');$('#fp-label').textContent='Toque e segure para desbloquear com a digital';unlock();toast('Digital reconhecida');},900);};const stop=()=>{clearTimeout(t);fp.classList.remove('holding');$('#fp-label').textContent='Toque e segure para desbloquear com a digital';};fp.addEventListener('pointerdown',start);fp.addEventListener('pointerup',stop);fp.addEventListener('pointerleave',stop);})();
 $('#face-ind').onclick=()=>{if(locked)startFaceScan();};
 startFaceScan();
@@ -623,6 +701,8 @@ function renderShortcuts(){
   else{c.className='drawer-shortcuts pages';const ord=orderedShortcuts();let h='';for(let i=0;i<ord.length;i+=10){h+=`<div class="sc-page">${ord.slice(i,i+10).map(tileHtml).join('')}</div>`}c.innerHTML=h}
   $$('#drawer-shortcuts .tile').forEach(t=>t.onclick=()=>{
     const s=SHORTCUTS.find(x=>x.id===t.dataset.id);
+    if(s.action==='power'){closeDrawer();openPower();return}
+    if(s.action==='volume'){closeDrawer();openVolume();return}
     if(editingShortcuts){
       if(!mainShortcuts.includes(s.id)){toast('No modo edição, troque um dos 5 principais na gaveta rápida');return}
       const pool=SHORTCUTS.filter(x=>!mainShortcuts.includes(x.id));
@@ -917,11 +997,12 @@ function openApp(a){
   recents=[a,...recents.filter(x=>x.id!==a.id)].slice(0,5);
   $('#appview').classList.toggle('cam-full',a.id==='camera');
   $('#app-title').textContent=a.name;const b=$('#app-body');
-  if(a.id==='settings'){b.innerHTML=`<div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Rosto e Digital ficam sempre ativos como alternativa. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><input class="secure" id="new-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Novo PIN (4 dígitos)" style="flex:1;padding:10px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink)"><button class="mini-btn" onclick="changePin()">Salvar</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div>`;
+  if(a.id==='settings'){b.innerHTML=`<div class="card"><h3>Aparência</h3><div class="switch-row"><span>Tema escuro</span><div class="switch ${theme==='dark'?'on':''}" id="sw-theme"></div></div><div class="switch-row"><span>Modo privacidade</span><div class="switch ${privacy?'on':''}" id="sw-priv"></div></div></div><div class="card"><h3>Teclado</h3><div class="switch-row"><span>Teclado do sistema</span><div class="switch ${kbdOn?'on':''}" id="sw-kbd"></div></div><div class="switch-row"><span>Som das teclas</span><div class="switch ${kbdSound?'on':''}" id="sw-kbdsnd"></div></div><p style="color:var(--ink2);font-size:13px">QWERTY pt-BR, acentos por toque longo. Sugestões e correção na nuvem: sempre desligadas — nada do que você digita sai do aparelho.</p></div><div class="card secure"><h3>Privacidade</h3><p><span class="tag tag-ok">Aprovado</span> Permissões negadas por padrão. Nenhum app pediu acesso nesta sessão. Telemetria: desligada, sempre. Dados criptografados no aparelho (Crypto Vault).</p></div><div class="card"><h3>Sobre o Maze OS</h3><p>Versão 0.1.0-base · Kernel Linux ARM64 · Apps .mzp · NSC Studios</p></div><div class="card"><h3>Margens seguras</h3><p>Para testar no Android sem os gestos do sistema interferirem: voltar e Recentes passam a ativar dentro de uma margem interna, longe da borda do aparelho.</p><div class="seg"><button data-margin="android" class="on" onclick="setSafeMargins('android')">Android</button><button data-margin="ios" onclick="setSafeMargins('ios')">iOS</button><button data-margin="off" onclick="setSafeMargins('off')">Desligado</button></div><button class="mini-btn" style="margin-top:8px" onclick="toggleGuides(this)">Mostrar zonas: desligado</button></div><div class="card"><h3>Tela de bloqueio</h3><p>Método principal de desbloqueio e papel de parede. Rosto e Digital ficam sempre ativos como alternativa. Segurança em primeiro lugar: biometria sempre exige PIN de reserva; 3 tentativas erradas bloqueiam por 15 s.</p><div class="seg"><button data-lockmethod="pin" class="on" onclick="setLockMethod('pin')">PIN</button><button data-lockmethod="pass" onclick="setLockMethod('pass')">Senha</button></div><div style="display:flex;gap:8px;margin-top:8px"><input class="secure" id="new-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Novo PIN (4 dígitos)" style="flex:1;padding:10px;border-radius:12px;background:var(--surface2);border:0;color:var(--ink)"><button class="mini-btn" onclick="changePin()">Salvar</button></div><p style="color:var(--ink2);font-size:13px;margin-top:10px">Papel de parede — só na tela de bloqueio</p><div class="seg"><button data-wall="praca" class="on" onclick="setLockWall('praca')">Praça</button><button data-wall="mar" onclick="setLockWall('mar')">Mar</button><button data-wall="noite" onclick="setLockWall('noite')">Noite</button></div><div style="display:flex;gap:8px;margin-top:8px;align-items:center"><input type="color" id="wall-color" value="#8a7a63" style="width:44px;height:36px;border:0;background:none;padding:0"><button class="mini-btn" onclick="setCustomWall()">Usar esta cor</button></div></div><div class="card"><h3>Energia</h3><div class="switch-row"><span style="color:var(--red);font-weight:700">Desligar</span><button class="mini-btn" id="st-power">Abrir</button></div><p>Um só botão: segure 1 s para desligar, 5 s para reiniciar, 5 toques para o SOS.</p></div>`;
     $('#sw-theme').onclick=e=>{setTheme(theme==='dark'?'light':'dark');e.target.classList.toggle('on')};
     $('#sw-priv').onclick=e=>{privacy=!privacy;e.target.classList.toggle('on');toast(privacy?'Modo privacidade ligado':'Modo privacidade desligado')};
     $('#sw-kbd').onclick=e=>{kbdOn=!kbdOn;e.target.classList.toggle('on',kbdOn);if(!kbdOn)hideKbd();toast(kbdOn?'Teclado do sistema ligado':'Teclado do sistema desligado')};
     $('#sw-kbdsnd').onclick=e=>{kbdSound=!kbdSound;e.target.classList.toggle('on',kbdSound);toast(kbdSound?'Som das teclas ligado':'Som das teclas desligado')};
+    $('#st-power').onclick=()=>{closeApp();openPower()};
   }else if(a.id==='phone'){b.innerHTML=`<div class="card"><h3>Discar</h3><div style="font-family:'Space Grotesk';font-size:32px;text-align:center;min-height:40px">${dial||'&nbsp;'}</div><div class="dial">${[1,2,3,4,5,6,7,8,9,'*',0,'#'].map(n=>`<button data-d="${n}">${n}</button>`).join('')}</div><button class="btn-primary" id="call" style="width:100%;margin-top:14px">Ligar</button><button class="btn-ghost" id="to-contacts" style="width:100%;margin-top:8px">Contatos</button><p class="err-text" id="dial-err"></p></div>`;
     $$('#app-body .dial button').forEach(x=>x.onclick=()=>{dial+=x.dataset.d;openApp(a)});
     $('#call').onclick=()=>{if(!dial){$('#dial-err').textContent='Erro: digite um número antes de ligar.';toast('Erro: digite um número.',true)}else toast(`Ligando para ${dial}…`)};
@@ -967,6 +1048,7 @@ phone.addEventListener('pointerup',e=>{
   if(!active)return;active=false;$('#back-peek').classList.remove('show');
   const dx=e.clientX-sx,dy=e.clientY-sy,dt=Date.now()-st;
   if(locked){if(dy<-60){if(faceUnlocked)unlock();else openPinpad();}else if(dy>60&&$('#pinpad').classList.contains('open'))closePinpad();return}
+  if(booting||$('#power').classList.contains('open')||$('#sos').classList.contains('open')||$('#vol').classList.contains('open')||$('#off-screen').classList.contains('on'))return;
   const r=phone.getBoundingClientRect(),x=sx-r.left,y=sy-r.top;
   const up=dy<-60,down=dy>60,left=dx<-60,right=dx>60;
   const nearBottom=safeMargins.bottom>0?(y>r.height-140&&y<r.height-safeMargins.bottom):y>r.height-80, nearTop=y<48;
@@ -1013,11 +1095,103 @@ phone.addEventListener('pointerup',e=>{
   if(!appOpen&&right&&page===1){setPage(0);return}
   if(!appOpen&&nearBottom&&(left||right)){if(recents.length){const a=recents[1]||recents[0];toast('Trocando para '+a.name);openApp(a)}return}
 });
+
+/* ---- Boot / energia / volume (docs/POWER.md) ---- */
+let booting=true;
+/* O .phone nunca rola: o scrollIntoView de um campo dentro de um app rolava o container inteiro e deslocava a homescreen para cima (o overflow:clip acima já impede; o listener é o fallback). */
+phone.addEventListener('scroll',()=>{ if(phone.scrollTop||phone.scrollLeft){ phone.scrollTop=0; phone.scrollLeft=0; } },{passive:true});
+let volLevel=70, volMode='ring';
+let powerState={holding:false,start:0,taps:0,tapTimer:0,raf:0,idle:0};
+const POWER_HOLD_OFF=1000, POWER_HOLD_RESTART=5000, POWER_IDLE_MS=8000;
+function startBoot(done){
+  const b=$('#boot'); if(!b){booting=false;if(done)done();return}
+  booting=true;
+  b.classList.remove('done'); b.style.display='flex';
+  const svg=b.querySelector('svg'); svg.classList.remove('run'); void svg.offsetWidth; svg.classList.add('run');
+  setTimeout(()=>{ b.classList.add('done'); setTimeout(()=>{ b.style.display='none'; booting=false; if(done)done(); },520); },2600);
+}
+function playShutdown(next){
+  const s=$('#shutdown'); s.classList.add('on');
+  setTimeout(()=>{ s.classList.remove('on'); if(next)next(); },1500);
+}
+function powerOff(){ closePower(); playShutdown(()=>{ $('#off-screen').classList.add('on'); }); }
+function powerRestart(){ closePower(); playShutdown(()=>{ lockPhone(); startBoot(); }); }
+function setRing(frac){ const c=$('#power-ring'); if(c) c.style.strokeDashoffset=String(440*(1-Math.min(frac,1))); }
+function setPowerLabel(t){ const l=$('#power-label'); if(l) l.textContent=t; }
+function armPowerIdle(){ clearTimeout(powerState.idle); powerState.idle=setTimeout(()=>{ if($('#power').classList.contains('open')){ closePower(); lockPhone(); toast('Aparelho bloqueado'); } },POWER_IDLE_MS); }
+function openPower(){ closeDrawer(); const p=$('#power'); p.classList.add('open'); setPowerLabel('Segure para desligar'); setRing(0); powerState.taps=0; armPowerIdle(); }
+function closePower(){ $('#power').classList.remove('open'); clearTimeout(powerState.idle); cancelAnimationFrame(powerState.raf); powerState.holding=false; }
+function powerHoldTick(){
+  if(!powerState.holding) return;
+  const el=Date.now()-powerState.start;
+  setRing(el/POWER_HOLD_RESTART);
+  if(el>=POWER_HOLD_RESTART){ powerRestart(); return; }
+  if(el>=POWER_HOLD_OFF) setPowerLabel('Solte para desligar · segure até 5 s para reiniciar');
+  else setPowerLabel('Segure para desligar');
+  powerState.raf=requestAnimationFrame(powerHoldTick);
+}
+(function(){
+  const btn=$('#power-btn'); if(!btn) return;
+  btn.addEventListener('pointerdown',e=>{
+    e.preventDefault(); armPowerIdle();
+    powerState.holding=true; powerState.start=Date.now();
+    powerState.raf=requestAnimationFrame(powerHoldTick);
+  });
+  const end=()=>{
+    if(!powerState.holding) return;
+    powerState.holding=false; cancelAnimationFrame(powerState.raf);
+    const el=Date.now()-powerState.start;
+    if(el>=POWER_HOLD_OFF){ powerOff(); return; }
+    powerState.taps++;
+    clearTimeout(powerState.tapTimer);
+    powerState.tapTimer=setTimeout(()=>{ powerState.taps=0; },2200);
+    if(powerState.taps>=5){ powerState.taps=0; openSOS(); return; }
+    setRing(0); setPowerLabel('Segure para desligar');
+  };
+  btn.addEventListener('pointerup',end);
+  btn.addEventListener('pointerleave',()=>{ if(powerState.holding){ powerState.holding=false; cancelAnimationFrame(powerState.raf); setRing(0); setPowerLabel('Segure para desligar'); } });
+})();
+$('#power').addEventListener('click',e=>{ if(e.target.id==='power') closePower(); });
+$('#power-cancel').onclick=()=>{ closePower(); };
+$('#off-screen').onclick=()=>{ $('#off-screen').classList.remove('on'); lockPhone(); startBoot(); };
+(function(){
+  const b=$('#sb-power'); if(!b) return; let t=null;
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t=setTimeout(()=>{ t=null; openPower(); },600); });
+  const up=()=>{ if(t){ clearTimeout(t); t=null; lockPhone(); } };
+  b.addEventListener('pointerup',up);
+  b.addEventListener('pointerleave',()=>{ if(t){ clearTimeout(t); t=null; } });
+})();
+let sosTimer=null, sosSec=0;
+function openSOS(){ closePower(); const s=$('#sos'); s.classList.add('open'); $('#sos-timer').hidden=true; $('#sos-call').textContent='Ligar para 190 (simulação)'; }
+function closeSOS(){ $('#sos').classList.remove('open'); if(sosTimer){clearInterval(sosTimer);sosTimer=null;} }
+$('#sos-call').onclick=()=>{
+  if(sosTimer){ clearInterval(sosTimer); sosTimer=null; $('#sos-timer').hidden=true; $('#sos-call').textContent='Ligar para 190 (simulação)'; toast('Chamada simulada encerrada — nenhuma ligação real foi feita'); return; }
+  sosSec=0; const t=$('#sos-timer'); t.hidden=false; t.textContent='00:00';
+  $('#sos-call').textContent='Encerrar chamada simulada';
+  sosTimer=setInterval(()=>{ sosSec++; const m=String(Math.floor(sosSec/60)).padStart(2,'0'), ss=String(sosSec%60).padStart(2,'0'); t.textContent=m+':'+ss; },1000);
+  toast('Ligação de emergência SIMULADA — nenhuma chamada real');
+};
+$('#sos-cancel').onclick=()=>{ closeSOS(); lockPhone(); };
+function openVolume(){ closeDrawer(); const v=$('#vol'); v.classList.add('open'); syncVolUI(); }
+function closeVolume(){ $('#vol').classList.remove('open'); }
+function syncVolUI(){
+  $('#vol-pct').textContent=volLevel+'%';
+  const s=$('#vol-slider'); if(s) s.value=volLevel;
+  $$('#vol-mode button').forEach(b=>b.classList.toggle('on',b.dataset.mode===volMode));
+  const d=$('#vol-dnd'); if(d) d.classList.toggle('on', SHORTCUTS.find(x=>x.id==='dnd').on);
+}
+$('#vol-slider').oninput=e=>{ volLevel=+e.target.value; $('#vol-pct').textContent=volLevel+'%'; };
+$('#vol-slider').onchange=()=>toast('Volume '+volLevel+'%');
+$$('#vol-mode button').forEach(b=>b.onclick=()=>{ volMode=b.dataset.mode; syncVolUI(); toast({ring:'Toque ligado',vibrate:'Vibrar ligado',silent:'Silêncio ligado'}[volMode]); });
+$('#vol-dnd').onclick=e=>{ const s=SHORTCUTS.find(x=>x.id==='dnd'); s.on=!s.on; e.currentTarget.classList.toggle('on',s.on); renderShortcuts(); toast(s.on?'Não perturbar ligado':'Não perturbar desligado'); };
+$('#vol-close').onclick=closeVolume;
+
 renderApps();
 renderRam();
 renderGuides();
 renderLockWall();
 renderLock();
+startBoot();
 $('#lock-plus').onclick=()=>{const e=$('#lock-extra');e.hidden=!e.hidden;$('#lock-plus').textContent=e.hidden?'+':'−'};
 </script>
 </body>

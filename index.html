@@ -1424,21 +1424,23 @@
       .lt-face.recognized .lf-dot { background: var(--green); opacity: 1; animation: none; }
       .lockscreen.wall-dark .lt-face.recognized { color: var(--green); }
 
-      /* Animação de check do rosto reconhecido: círculo que se desenha,
-         check que surge com mola e um brilho suave — sobre a tela de
-         bloqueio, sem sair dela */
-      .face-check { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; opacity: 0; visibility: hidden; }
+      /* Selo de rosto reconhecido: COMPACTO (48 px) e ancorado no topo,
+         logo abaixo da data, na faixa vazia do papel de parede — NUNCA
+         sobre o card, o relógio ou as estatísticas. Círculo que se desenha
+         + check com mola, some sozinho (~2,1 s) e nunca aparece com o
+         pinpad/senha aberto. */
+      .face-check { position: absolute; left: 50%; top: calc(116px + var(--sat)); transform: translateX(-50%); z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; opacity: 0; visibility: hidden; }
       .face-check.show { opacity: 1; visibility: visible; }
-      .face-check .fc-badge { width: 104px; height: 104px; border-radius: 50%; background: rgba(252,250,245,.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 44px rgba(40,32,16,.22); }
+      .face-check .fc-badge { width: 48px; height: 48px; border-radius: 50%; background: rgba(252,250,245,.94); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(40,32,16,.22); }
       .face-check.show .fc-badge { animation: fc-pop .55s cubic-bezier(.34,1.56,.64,1) both; }
       @keyframes fc-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
-      .face-check svg { width: 76px; height: 76px; display: block; }
+      .face-check svg { width: 36px; height: 36px; display: block; }
       .face-check .fc-ring { fill: none; stroke: var(--green); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 214; stroke-dashoffset: 214; transform: rotate(-90deg); transform-origin: center; }
       .face-check .fc-tick { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 44; stroke-dashoffset: 44; }
       .face-check.show .fc-ring { animation: fc-draw .5s ease-out .05s forwards; }
       .face-check.show .fc-tick { animation: fc-draw .34s ease-out .42s forwards; }
       @keyframes fc-draw { to { stroke-dashoffset: 0; } }
-      .face-check .fc-label { font: 700 14.5px "Space Grotesk"; letter-spacing: .04em; color: #241F16; background: rgba(252,250,245,.92); padding: 7px 16px; border-radius: 999px; box-shadow: 0 10px 26px rgba(40,32,16,.18); }
+      .face-check .fc-label { font: 700 11px "Space Grotesk"; letter-spacing: .04em; color: #241F16; background: rgba(252,250,245,.92); padding: 4px 10px; border-radius: 999px; box-shadow: 0 6px 16px rgba(40,32,16,.18); white-space: nowrap; }
       .face-check.show .fc-label { animation: fc-label-in .4s ease-out .3s both; }
       @keyframes fc-label-in { from { opacity: 0; transform: translateY(8px); } }
       .lockscreen.wall-dark .face-check .fc-label { color: #241F16; }
@@ -2335,6 +2337,9 @@
         $("#sbBatt").setAttribute("width", (17 * b.level).toFixed(1));
         $("#battState").textContent = b.charging ? "carregando" : "na bateria";
         $("#battNote").textContent = b.charging ? "Carregando — deslize ↕ para trocar de cartão" : "Deslize ↕ na pilha para trocar de cartão";
+        /* o nível chegou depois do primeiro desenho do bloqueio: redesenha
+           as estatísticas para a linha BATERIA aparecer com o valor real */
+        if (lockState.locked) renderLock();
       }
       if (navigator.getBattery) {
         navigator.getBattery().then(function (b) {
@@ -2882,7 +2887,7 @@
           "<span>CHAMADAS PERDIDAS : " + lockMissed() + "</span>" +
           "<span>MENSAGENS NÃO LIDAS : " + (byId.mensagens.badge || 0) + "</span>" +
           "<span>EMAILS NÃO LIDOS : " + (byId.email.badge || 0) + "</span>" +
-          "<span>BATERIA : " + (battTxt === "—" ? "—" : battTxt) + "</span>";
+          (battTxt === "—" || !battTxt.trim() ? "" : "<span>BATERIA : " + battTxt + "</span>");
         $("#lockStats").style.display = lockState.showSummary ? "" : "none";
         var ci = $("#lockCardIcons"); ci.innerHTML = "";
         [["i-phone", "#3A3630"], ["i-chat", "#C4742C"], ["i-mail", "#8A6D4A"]].forEach(function (p) {
@@ -2946,6 +2951,9 @@
       function showAuth(method) {
         if (lockState.faceUnlocked) { unlock(); return; }   /* rosto já reconhecido: deslize vai direto p/ a tela inicial */
         if (Date.now() < lockState.lockoutEnd) { startLockoutMsg(); return; }
+        /* selo de rosto some ao abrir a autenticação — nunca sobre o PIN/senha */
+        clearTimeout(lockState.faceCheckTimer);
+        var fc0 = $("#faceCheck"); if (fc0) { fc0.classList.remove("show"); fc0.setAttribute("aria-hidden", "true"); }
         lockAuthEl.classList.add("open");
         setLockMethod(method || lockState.method);
       }
