@@ -20,7 +20,7 @@
          domínio dela. Por isso esta página só oferece o botão "Instalar"
          quando o Chrome dispara beforeinstallprompt de verdade; em qualquer
          outro contexto, o cartão é um aviso honesto — sem caminho inventado. -->
-    <meta name="maze-version" content="24" />
+    <meta name="maze-version" content="25" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, instalável em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -369,7 +369,7 @@
       /* Widget Clima — modelo da referencia 1000002990_5_2m3x.jpg: cartao escuro,
          cidade + condicao em caixa alta, temperatura gigante, max/min com setas,
          faixa de 6 dias com esferas translucidas, dia selecionado em Corporate. */
-      .w-wx { background: #10131A; color: #F6F7FB; }
+      .home .widget.w-wx { background: #10131A; color: #F6F7FB; }
       .w-wx .minus { background: rgba(246, 247, 251, .18); color: #F6F7FB; }
       .w-wx .wxw-top { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
       .w-wx .wxw-ic { flex: none; display: flex; }
@@ -390,7 +390,7 @@
 
       /* Widget Timer — modelo da referencia 1000002991_3_k5z0.jpg: chips 5/10/20,
          cartao escuro, tempo gigante + Stop, anel ciano com pausa no centro. */
-      .w-timer { background: transparent; padding: 0; }
+      .home .widget.w-timer { background: transparent; padding: 0; }
       .w-timer .tm-chips { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
       .w-timer .tm-chip { border: 0; border-radius: 10px; background: var(--surface-3); color: var(--ink-2); font: 600 13px "Inter", system-ui, sans-serif; padding: 8px 16px; cursor: pointer; min-height: 34px; transition: background .2s, color .2s; }
       .w-timer .tm-chip.on { background: #143C4B; color: #21B4E0; }
