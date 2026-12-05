@@ -7,7 +7,7 @@
     <!-- Maze OS — protótipo de interface do sistema (uso interno de desenvolvimento/teste).
      O sistema não tem navegador nem canal web: esta página é só o protótipo visual,
      e o canal de atualização é o app Atualização do sistema, com instalação pelo Maze Recovery. -->
-    <meta name="maze-version" content="30" />
+    <meta name="maze-version" content="31" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -1904,6 +1904,25 @@
         .power-btn { animation: none; }
       }
 
+      /* ---------- Tela de escolha de rota (v31): Status x Interface ----------
+         Full flat, escala de cinza, sem bordas/sombras/relevo. */
+      .route-screen { position: absolute; inset: 0; z-index: 220; display: none; align-items: center; justify-content: center; background: var(--bg); padding: 24px; }
+      .route-screen.show { display: flex; }
+      .route-card { width: 100%; max-width: 340px; text-align: center; }
+      .route-mark { width: 56px; height: 56px; margin: 0 auto 14px; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+      .route-mark svg { width: 56px; height: 56px; }
+      .route-card h1 { font: 700 28px "Space Grotesk", "Inter", system-ui, sans-serif; margin: 0 0 4px; color: var(--ink); }
+      .route-card .route-sub { margin: 0 0 22px; font-size: 14px; color: var(--ink-3); }
+      .route-btn { display: block; width: 100%; border: 0; cursor: pointer; text-align: left; padding: 16px 18px; margin-bottom: 10px; background: var(--surface-2); color: var(--ink); }
+      .route-btn b { display: block; font: 700 17px "Space Grotesk", "Inter", system-ui, sans-serif; }
+      .route-btn span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-3); }
+      .route-btn.primary { background: var(--ink); color: var(--bg); }
+      .route-btn.primary span { color: var(--bg); opacity: .7; }
+      .route-btn:focus-visible { outline: 2px solid var(--corp); outline-offset: 2px; }
+      .route-note { margin: 14px 0 0; font-size: 12.5px; color: var(--ink-3); }
+      .lock-route { display: block; margin: 10px auto 0; border: 0; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 6px 10px; }
+      .lock-route:focus-visible { outline: 2px solid var(--corp); outline-offset: 2px; }
+
       /* ---------- Desligamento: só o fundo do tema + rodinha ---------- */
       .shutdown-screen { position: absolute; inset: 0; z-index: 205; display: none; align-items: center; justify-content: center; background: var(--bg); }
       .shutdown-screen.show { display: flex; }
@@ -2522,6 +2541,7 @@
             <button class="lock-swipe" id="lockSwipeHint"><svg width="20" height="20"><use href="#i-chev-up"/></svg><span id="lockSwipeText">Deslize para cima</span></button>
             <button class="lock-shortcut" id="lockCamBtn" aria-label="Câmera"><svg><use href="#i-camera"/></svg></button>
           </div>
+          <button class="lock-route" id="lockRouteBtn">Trocar de rota</button>
         </div>
 
         <div class="face-check" id="faceCheck" aria-hidden="true">
@@ -2570,6 +2590,18 @@
         <div class="kb-suggest" id="kbSuggest"></div>
         <div class="kb-accent" id="kbAccent"></div>
         <div class="kb-rows" id="kbRows"></div>
+      </div>
+
+      <!-- ===== ESCOLHA DE ROTA (v31): Status x Interface ===== -->
+      <div class="route-screen" id="routeScreen" role="dialog" aria-label="Escolha por onde começar">
+        <div class="route-card">
+          <div class="route-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-maze"/></svg></div>
+          <h1>Maze</h1>
+          <p class="route-sub">Escolha por onde começar</p>
+          <button class="route-btn" id="routeStatusBtn"><b>Status</b><span>Andamento do desenvolvimento</span></button>
+          <button class="route-btn primary" id="routeInterfaceBtn"><b>Interface</b><span>Tela de bloqueio e tela inicial</span></button>
+          <p class="route-note">Você pode trocar de rota quando quiser.</p>
+        </div>
       </div>
 
       <!-- ===== BOOT (v18): SÓ o labirinto animado, sem texto ===== -->
@@ -7587,7 +7619,34 @@
         clearTimeout(bootTimer);
         bootTimer = setTimeout(finishBoot, 2600);
       }
-      playBoot();
+
+      /* ---------- Rotas (v31): Status x Interface ----------
+         Sem parâmetro, abre a tela de escolha. ?route=status vai direto
+         para o Status; ?route=interface pula a escolha e segue o fluxo
+         normal (boot, tela de bloqueio, tela inicial). A escolha pode
+         ser reaberta pela tela de bloqueio ("Trocar de rota") ou
+         recarregando a página sem o parâmetro. */
+      var routeEl = $("#routeScreen");
+      function showRouteChoice() { if (routeEl) routeEl.classList.add("show"); }
+      function hideRouteChoice() { if (routeEl) routeEl.classList.remove("show"); }
+      function enterInterface() { hideRouteChoice(); playBoot(); }
+      var routeParam = null;
+      try { routeParam = new URLSearchParams(window.location.search).get("route"); } catch (e) {}
+      if (routeParam === "status") {
+        window.location.replace("./maze-status.html");
+      } else if (routeParam === "interface") {
+        playBoot();
+      } else {
+        showRouteChoice();
+      }
+      var routeStatusBtn = $("#routeStatusBtn");
+      if (routeStatusBtn) routeStatusBtn.addEventListener("click", function () { window.location.href = "./maze-status.html"; });
+      var routeInterfaceBtn = $("#routeInterfaceBtn");
+      if (routeInterfaceBtn) routeInterfaceBtn.addEventListener("click", enterInterface);
+      var lockRouteBtn = $("#lockRouteBtn");
+      if (lockRouteBtn) lockRouteBtn.addEventListener("click", showRouteChoice);
+      window.__mazeShowRoute = showRouteChoice;
+      window.__mazeEnterInterface = enterInterface;
 
       /* ---------- Desligar / reiniciar ---------- */
       function showShutdown(next) {

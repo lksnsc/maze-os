@@ -3,12 +3,16 @@
    A cada abertura do app instalado, a página e os arquivos são buscados
    frescos na rede (cache: no-store); o cache só entra como reserva
    offline. Assim, uma nova publicação no mesmo link aparece ao fechar
-   e reabrir o app — sem desinstalar. */
-var CACHE = "maze-os-v30";
+   e reabrir o app — sem desinstalar.
+   Rotas (v31): a Interface (index.html) e o Status (maze-status.html)
+   são páginas distintas no mesmo escopo. Cada navegação é cacheada com
+   a sua própria URL e o fallback offline de cada uma é ela mesma. */
+var CACHE = "maze-os-v31";
 var PAGE = "./";       // este SW vive na raiz do site; a página está no mesmo nível
 var CORE = [
   PAGE,
   PAGE + "index.html",
+  "./maze-status.html",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
@@ -59,19 +63,24 @@ self.addEventListener("fetch", function (event) {
   if (!sameOrigin && !/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return;
 
   if (isNav || sameOrigin) {
-    /* Network-first: sempre tenta a versão publicada mais recente. */
+    /* Network-first: sempre tenta a versão publicada mais recente.
+       Navegação para o Status é cacheada com a URL dela — nunca como
+       index.html — e o fallback offline dela é o próprio Status. */
+    var isStatusNav = isNav && url.pathname.indexOf("maze-status.html") !== -1;
     event.respondWith(
       fetch(req, { cache: "no-store" }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) {
-            cache.put(isNav ? PAGE + "index.html" : req, copy);
+            cache.put((isNav && !isStatusNav) ? PAGE + "index.html" : req, copy);
           });
         }
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match(PAGE + "index.html");
+          if (hit) return hit;
+          if (isStatusNav) return caches.match("./maze-status.html");
+          return caches.match(PAGE + "index.html");
         });
       })
     );
