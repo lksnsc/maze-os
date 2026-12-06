@@ -199,6 +199,15 @@ ainda TODO (passos 3.2–3.5).**
    → morto sem deixar processo fantasma. Fechar o app libera a RAM
    imediatamente.
 6. **Memória** — GC do Kotlin Native por app, com limite por app;
+
+**Gate do runtime (C4, DONE 2026-12-06):** `maze-runtimed` é o
+porteiro — consulta `maze.security.v1` (`check_launch`) antes de
+fork+exec e compõe rota + Permission Manager em `permcheck`
+(ambos têm de permitir); o serviço mínimo do portão é
+`maze-securityd` (`/system/security/`). Gates no kernel #19:
+guest PASS (matriz 26/26, R1–R7, `out/maze-security-c4.log`),
+host PASS, C3/C1/Fase 3 re-gates PASS. Detalhes em
+`docs/MAZE_SECURITY_SERVICE.md` §11.5.
    o kernel e os serviços não confiam em nada que o app afirme.
 7. **Permissões em tempo de execução** — o runtime pergunta ao
    Permission Manager antes de cada acesso sensível. Negado por padrão.
@@ -251,7 +260,12 @@ caminho de instalação; sistema uid 1101–1199, usuário uid 1201–1299).
 emulador); firewall por app via nftables (hoje é no nível do serviço);
 seccomp com filtros + política SELinux (sandbox hoje é DAC +
 namespaces); Maze Security como módulo (`/system/security/`, motor da
-rota de segurança — em implementação); Maze Recovery (em
+rota de segurança — **metade do portão DONE 2026-12-06 (C4:
+`maze-securityd` com `check_launch` / `check_permission` /
+`audit_event` / `quarantine_status`; o serviço C5 completo —
+`request_grant`, `check_grant`, `set_auth_level`,
+`set_trusted_place`, `request_sensitive_change`, `audit_query`,
+`integrity_status`, autenticador de passkeys — segue TODO)**); Maze Recovery (em
 implementação); serviço de notificações; DNS, VPN e email (lacunas —
 ver `docs/FIRMWARE.md` §12.13); Media Service e Location Service;
 **serviço de conta MMS (Maze Mobile Services — `maze.account.v1`:
