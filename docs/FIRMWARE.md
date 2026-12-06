@@ -1,4 +1,4 @@
-# Maze OS — Listagem de componentes e recursos do firmware
+# Maze — Listagem de componentes e recursos do firmware
 
 > **Documento:** listagem completa de componentes e recursos para a
 > formação de um firmware totalmente estável e funcional.
@@ -9,10 +9,10 @@
 > O firmware é genérico: a HAL tem plugins por SoC (Qualcomm,
 > Exynos, MediaTek, Kirin, UNISOC) + `virtio` para o emulador, mas
 > o firmware não depende de um SoC específico e não tem um aparelho
-> de referência único — aparelho de referência: **A DEFINIR**. Cada
+> de referência único — aparelho de referência: **Moto G52 (Snapdragon 680, 4 GB RAM)**. Cada
 > modelo real ganha um BSP próprio (ver `docs/SOC_SUPPORT.md`) e só
 > entra na lista de "suportado" depois de boot + testes naquele
-> hardware.
+> hardware. O núcleo é virgem: o pacote recebe os dados personalizados por fabricante e modelo, sem que o núcleo seja construído para um aparelho específico (ordem do Lucas, 2026-12-05).
 >
 > **Meta: firmware utilizável no dia a dia** — interface completa,
 > gerenciamento total do sistema (imagem, áudio, câmeras, redes,
@@ -42,7 +42,9 @@ descompactado ~42 MB. Composição: kernel 12,3 MB + initramfs
 animações 0,01 MB. Sem blobs de aparelho real; no hardware real o
 pacote pesa mais (firmwares de GPU, modem e câmera do BSP).
 `/data`, `/cache`, `/vault` e `/user` são runtime/dados e não entram
-no firmware.
+no firmware. O formato do pacote OTA é `.mzf` (Maze Firmware,
+`docs/MZF_FORMAT.md`) — o zip acima foi o veículo de medição
+pré-`.mzf`; o pacote de atualização do Maze é `.mzf`, não zip.
 
 ---
 
@@ -50,13 +52,13 @@ no firmware.
 
 | Item | Status | Localização / arquivo | O que falta |
 |---|---|---|---|
-| Linux 6.12.117 LTS, `ARCH=arm64` | **presente** | `out/Image-maze` (12.304.896 bytes, build **#8**, `#8 SMP Fri Dec 4 21:16:06 UTC 2026`); build #5 preservado em `out/Image-maze-build5` (SHA `e793a64a…`) | Congelar a baseline: regressão completa + prova de reprodutibilidade ainda não rodaram sobre a build #8 (ver §12.1) |
+| Linux 6.12.117 LTS, `ARCH=arm64` | **presente** | `out/Image-maze` (13.249.024 bytes, build **#21**, `#21 SMP Sun Dec  6 18:07:11 UTC 2026`, SHA256 `ab2502bc…`); build #19 preservada em `out/Image-maze-build19`, build #14 em `out/Image-maze-build14`, build #12 em `out/Image-maze-build12`, build #10 em `out/Image-maze-build10`, build #8 em `out/Image-maze-build8`, build #5 em `out/Image-maze-build5` | Nada — baseline **CONGELADA em 2026-12-06** (regressão + estabilidade + reprodutibilidade provadas sobre a build #21, ver §12.1) |
 | Fonte Debian 6.12.117 assinada via apt | **presente** | `kernel/linux/` (com `debian/`, sem `.git`); tarball + `.dsc` preservados em `kernel/` | Nada — fonte fixada. A rota kernel.org está fechada por decisão do Lucas (clone descartado sem processar) |
-| `maze_defconfig` | **presente** | `kernel/configs/maze_defconfig` — auditoria: 63/64 opções efetivas; `CONFIG_DRM_MSM=n` removido (símbolo invisível sem o SoC correspondente); `CONFIG_LOCALVERSION_AUTO=n` adicionado | Nada no emulador. Drivers por SoC entram no defconfig do BSP daquele aparelho, não aqui |
+| `maze_defconfig` | **presente** | `kernel/configs/maze_defconfig` — auditoria 2026-12-06: 84 opções, 0 divergências reais (step 0.5: `CONFIG_SWAP=y` + `CONFIG_PSI=y`); `CONFIG_DRM_MSM=n` removido (símbolo invisível sem o SoC correspondente); `CONFIG_LOCALVERSION_AUTO=n` adicionado | Nada no emulador. Drivers por SoC entram no defconfig do BSP daquele aparelho, não aqui |
 | Namespaces (USER/PID/NET/UTS/IPC) | **presente** | `CONFIG_NAMESPACES`, `CONFIG_USER_NS`, `CONFIG_PID_NS`, `CONFIG_NET_NS`, `CONFIG_UTS_NS`, `CONFIG_IPC_NS` | Nada no kernel — o uso é do sandbox (§5) |
 | Seccomp-bpf | **parcial** | `CONFIG_SECCOMP=y`, `CONFIG_SECCOMP_FILTER=y` no kernel | O sandbox ainda não instala filtros (ver §12.3) |
 | SELinux (LSM) | **parcial** | `CONFIG_SECURITY_SELINUX=y` — o LSM inicializa no boot (`LSM: initializing lsm=capability,selinux`) | Nenhuma política carregada — SELinux inativo (ver §12.3) |
-| Assinatura de módulos | **presente** | `CONFIG_MODULE_SIG=y`, `CONFIG_MODULE_SIG_ALL=y` (RSA/SHA-512); `CONFIG_CRYPTO_SHA256=y`; chave fixada (nunca vai para o repositório); `build/build-emulator-image.sh` (passo 3e) assina o `.ko` explicitamente com `scripts/sign-file` e falha o build se `modinfo` não mostrar a assinatura | `CONFIG_MODULE_SIG_FORCE` NÃO setado (decisão: módulo sem assinatura carrega com taint; a assinatura que vale é a do pacote `.mzp`, verificada antes do carregamento). Endurecer para `=y` é trabalho futuro, junto com a assinatura Ed25519 dos pacotes |
+| Assinatura de módulos | **presente** | `CONFIG_MODULE_SIG=y`, `CONFIG_MODULE_SIG_ALL=y` (RSA/SHA-512); `CONFIG_CRYPTO_SHA256=y`; chave fixada (nunca vai para o repositório); `build/build-emulator-image.sh` (passo 3e) assina o `.ko` explicitamente com `scripts/sign-file` e falha o build se `modinfo` não mostrar a assinatura | `CONFIG_MODULE_SIG_FORCE` NÃO setado (decisão: módulo sem assinatura carrega com taint; a assinatura que vale é a do pacote `.mzp`, verificada antes do carregamento). Endurecer para `=y` é trabalho futuro (a assinatura Ed25519 dos pacotes está pronta desde o passo 1.3) |
 | `CONFIG_MODULE_UNLOAD=y` | **presente** | defconfig (build #5 em diante) — `rmmod` funciona para carga em estágio e rollback de drivers | Nada |
 | dm-verity / dm-crypt / FBE | **parcial** | `CONFIG_DM_VERITY=y`, `CONFIG_DM_CRYPT=y`, `CONFIG_FS_ENCRYPTION=y`, `CONFIG_KEYS=y` no kernel | Não implementados: no emulador não há dispositivo de bloco com partições (ver §12.2) |
 | Netfilter (firewall por app) | **presente** | `CONFIG_NETFILTER=y`, `CONFIG_NF_TABLES=y` | O firewall atual é no nível do serviço; nftables por app é o caminho de produção (§5) |
@@ -75,12 +77,12 @@ no firmware.
 |---|---|---|---|
 | Bootloader do fabricante desbloqueado | **presente** (modelo) | A cadeia NÃO depende de bootloader travado. Não há como travar de volta com OS próprio (só aparelhos que permitem travar com chave própria, como Pixel, são exceção). A tela de segurança mostra o estado REAL ("Bootloader: Desbloqueado · Cadeia Maze: verificada") | Nada — o modelo é esse por decisão. Impedir fisicamente o flash só seria possível com hardware próprio (chaves NSC gravadas) |
 | Bootloader Maze + Maze Recovery (verificação NSC) | **parcial** | `docs/RECOVERY.md` (desenho aprovado); implementação em `platform/recovery/` — **em andamento** pelo agente do kernel (ainda não existe no disco) | Implementar o Recovery (ver §8) e o estágio Maze de verificação; hoje a verificação de pacotes é feita pelo runtime/instalador, não por um bootloader próprio |
-| Kernel → initramfs | **presente** | `out/Image-maze` + `out/initramfs.cpio.gz` (14.142.523 bytes); QEMU `-kernel` + `-initrd` | Nada no emulador; no hardware, partição `boot` dedicada com verified boot |
+| Kernel → initramfs | **presente** | `out/Image-maze` + `out/initramfs.cpio.gz` (47.754.329 bytes em 2026-12-06; era 46.466.785 bytes; 14.142.523 bytes em 4 de dez); QEMU `-kernel` + `-initrd` | Nada no emulador; no hardware, partição `boot` dedicada com verified boot |
 | maze-init (PID 1) v0.6.0 | **presente** | `platform/init/maze_init.c` — monta o layout completo de partições, verifica o sistema antes de subir serviços, sobe os serviços na ordem (crypto → HAL → permission manager → network → UI), supervisiona serviços (restart com limite, falha registrada e contida, nunca trava o boot) e é dono do estado de energia. Flags: `maze.boot`, `maze.failtest`, `maze.phase2`, `maze.phase3` | Nada no emulador |
 | Verificação do sistema no boot | **parcial** | maze-init confere `/system` e `/vendor` como somente-leitura em `/proc/mounts` (se não estiverem `ro`, desliga em vez de mascarar a falha); pacotes `.mzp` verificados por hashes + assinatura | dm-verity de `/system` (plano de hardware); verified boot por hardware (sem chip de confiança) |
 | Animação de boot `.mza` | **presente** | `out/boot.mza` (6.270 bytes), `animations/boot/` (8 frames SVG, 8 × 150 ms = 1200 ms); player `system/bin/maze-anim-player`; ferramenta `tools/mza.py`; frames gerados por `animations/build-anim.py`. Arte aprovada: **só o labirinto, nada mais** (espiral que se desenha + losango no centro) | Renderização real em framebuffer (no emulador o player imprime os frames; no hardware ele renderiza o SVG na tela) |
 | Animação de shutdown `.mza` | **presente** | `out/shutdown.mza` (3.743 bytes), `animations/shutdown/` (4 frames × 200 ms = 800 ms, o labirinto desvanece e o losango encolhe) | Idem (framebuffer) |
-| Recusa de pacote de animação adulterado/sem assinatura | **presente** | Player verifica hashes + assinatura ANTES de reproduzir (adulterado → saída 3; sem assinatura → saída 5); teste `maze.phase3=anim` → `out/emulator-phase3-anim.log` | Assinatura Ed25519 (hoje SHA256 placeholder — ver §9) |
+| Recusa de pacote de animação adulterado/sem assinatura | **presente** | Player verifica hashes + assinatura ANTES de reproduzir (adulterado → saída 3; sem assinatura → saída 5); teste `maze.phase3=anim` → `out/emulator-phase3-anim.log` | Assinatura Ed25519 (Floor 1, passo 1.3, 2026-12-05) — placeholder SHA256 rejeitado |
 
 ---
 
@@ -97,7 +99,7 @@ Especificação: `docs/PARTITIONS.md` v0.3. Implementação:
 | root | `/` | **presente** | initramfs (`rootfs`, ramfs) | initramfs | Nada |
 | system | `/system` | **presente** (ro de fato) | bind do initramfs, remontado `MS_RDONLY` | Partição dedicada (ext4/squashfs) + dm-verity | dm-verity (§12.2) |
 | vendor | `/vendor` | **presente** (ro de fato) | bind do initramfs, remontado `MS_RDONLY` | Partição `vendor` por SoC | Nada além do BSP por modelo |
-| data | `/data` | **parcial** | tmpfs 256M, 0755 (volátil) | Partição dedicada (ext4/f2fs) + dm-crypt + FBE | dm-crypt + FBE + persistência (§12.2) |
+| data | `/data` | **parcial** | tmpfs 256M, 0755 (volátil) sem disco; disco persistente ext4 (/dev/vda, virtio-blk) quando o emulador anexa um (MAZE_DATA_DISK, passo 1.5); SQLite 3.54.1 como motor de banco de dados (`platform/db/`, `/data/db/`) | Partição dedicada (ext4/f2fs) + dm-crypt + FBE | dm-crypt + FBE (§12.2) |
 | cache | `/cache` | **presente** | tmpfs 128M, 0755 | Partição `cache` | Nada |
 | vault | `/vault` | **presente** | tmpfs 64M, 0700 | Área dedicada do Crypto Vault | Keystore de hardware (plano) |
 | secure | `/secure` | **presente** | tmpfs 16M, 0700, root-only | Partição dedicada + dm-crypt | dm-crypt da partição (plano); templates biométricos reais |
@@ -151,7 +153,7 @@ de adaptação no layout Maze — decisão de desenho na Fase 4.
 | Módulo de teste `maze-hello.ko` | **presente** | `drivers/maze-hello/`; `out/maze-hello.ko` (6.177 bytes); vermagic `6.12.117 SMP mod_unload aarch64`; assinado no build (passo 3e), carrega **sem taint** | Nada |
 | Driver virtio-hal | **presente** | `drivers/virtio-hal/`; `out/virtio-hal.driver.mzp` (772.317 bytes); `out/hal-virtio.component.mzp` (772.006 bytes) | Nada |
 | Drivers de aparelho real (GPU, modem, ISP, áudio, sensores) | **ausente** | — | BSP por modelo + blobs do fabricante verificados (ver §12.7). Drivers fechados só funcionam com o blob/firmware do fabricante; sem o blob, o driver não existe — e o sistema diz isso |
-| Chaves de assinatura de drivers | **presente** | Em `/secure` (só o instalador do sistema as usa) | Migração para Ed25519 (§9) |
+| Chaves de assinatura de drivers | **presente** | Em `/secure` (só o instalador do sistema as usa) | Assinatura Ed25519 dos pacotes pronta (passo 1.3); falta a chave dedicada de assinatura de módulos em `/secure` |
 
 **Garantia do modelo:** um aparelho por vez, com BSP documentado
 por modelo. Não há promessa genérica de "funciona em todos os
@@ -170,7 +172,7 @@ maze-init v0.6.0 sobe e supervisiona os daemons.
 | Permission Manager (`maze.permission.v1`: `check`/`grant`/`revoke`/`list`/`audit`) | **presente** | `platform/security/maze_permd.c`; política em `/data/permissions/grants/<app-id>` (uma permissão por linha; sem linha = NEGADO); grant/revoke só por uid 0; app só consulta a si mesmo (uid via SO_PEERCRED resolvido no registro `/data/apps/registry`); toda decisão auditada (`/data/permissions/audit.log`). Ferramenta `maze-permctl`. Vocabulário de 12 permissões (`platform/security/maze_permissions.h`, espelhado em `tools/mzp.py`): `camera`, `microphone`, `location_precise`, `location_approx`, `contacts`, `sms`, `phone`, `storage_shared`, `network`, `sensors`, `notifications`, `vault` | Nada no modelo. Permissão é temporária, por uso, com expiração; revogar mata o acesso na hora |
 | Sandbox (`maze-sandbox`) | **parcial** | `platform/security/maze_sandbox.c` — user namespace (app = uid 0 dentro, uid próprio fora; o mapa é escrito pelo pai), mount namespace (coberturas vazias sobre `/vault`, `/data/permissions`, `/data/network`, `/secure` e apps alheios), network namespace (sem interfaces), IPC namespace, PID namespace (app = PID 1 dentro). Testado: leitura de `/vault` e de outro app bloqueadas, rede direta bloqueada, segredo da vítima intacto, violações auditadas. Sandbox v0.2 conhece as duas raízes (`/data/apps/` e `/user/apps/`); armazenamento compartilhado só com `storage_shared`; `/user/updates`, `/user/backups`, `/user/tmp` e `/data/logs` sempre cobertos | **Seccomp com lista mínima de syscalls e política LSM (SELinux) não instalados** — o bloqueio atual é DAC + namespaces (ver §12.3). `/proc` dentro do sandbox ainda mostra o namespace de PID do host (cosmético). `/tmp` continua visível como rascunho compartilhado |
 | Crypto Vault (`maze.crypto.v1`: `seal`/`unseal`/`list`) | **presente** | `platform/security/maze_vaultd.c`; blob `/vault/<uid>/<nome>.blob` (0600): `"MZV1"` + salt(16) + iv(16) + hmac(32) + ciphertext; chave = PBKDF2(passphrase, salt, 4096, 32); cifra = AES-256-CTR; hmac = HMAC-SHA256 (encrypt-then-MAC). Frase errada → HMAC diverge → recusado. Primitivas em `platform/security/maze_crypto.c` (SHA-256, HMAC-SHA256, PBKDF2, AES-256-CTR), verificadas contra 7 vetores conhecidos no host (`tests/phase2-crypto-host.sh`) | Keystore de hardware e FBE por arquivo (o kernel tem `FS_ENCRYPTION=y`; a criptografia hoje é no nível do serviço) |
-| Network + Firewall (`maze.network.v1`: `request`/`addrule`/`rules`/`status`) | **parcial** | `platform/network/maze_netd.c`; regras em `/data/network/rules` (`app-id|host|port`); `request` confere a regra e só então conecta (GET, timeout 5 s, até 2048 bytes); sem regra → `DENIED`, bloqueado e registrado. Ferramenta `maze-netctl` | Filtragem hoje é no nível do serviço (o daemon é o porteiro); o caminho de produção é netfilter/nftables por app (`CONFIG_NETFILTER=y` já está no kernel). Rede do guest é só slirp do QEMU, literais IP (sem DNS) |
+| Network + Firewall (`maze.network.v1`: `request`/`addrule`/`rules`/`status`) | **parcial** | `platform/network/maze_netd.c`; regras em `/data/network/rules` (`app-id|host|port`); `request` confere a regra e só então conecta (GET, timeout 5 s, até 2048 bytes); sem regra → `DENIED`, bloqueado e registrado. Ferramenta `maze-netctl` | Filtragem hoje é no nível do serviço (o daemon é o porteiro); o caminho de produção é netfilter/nftables por app (`CONFIG_NETFILTER=y` já está no kernel). Rede do guest é só slirp do QEMU, com DNS (passo 1.4) |
 | Maze IPC v1 | **presente** | `platform/ipc/maze_ipc.c` / `maze_ipc.h` — Unix stream sockets, header + payload, autenticação do par com `SO_PEERCRED` (uid/pid preenchidos pelo kernel); sem chamada anônima; chamadas sensíveis auditadas. Serviço de teste `maze.hal.v1` (método `info`) e cliente/servidor de teste em `platform/ipc/test/`; teste no host + guest (`tests/phase1-ipc.sh`) | Nada |
 | maze-init como supervisor | **presente** | `platform/init/maze_init.c` — `run_supervised_service`: restart com limite, falha registrada e contida; teste de falha de serviço (`maze.failtest=1`, `system/services/svc-failtest.sh`) com 3 falhas contidas e sistema continua | Nada |
 | Runtime | **presente** | `platform/runtime/maze-runtime.sh` — verifica o launcher, roda os testes de fase (`maze.phase2=<secao|all>`, `maze.phase3=<secao|all>`); espera pelos sockets dos serviços antes de testar | Nada |
@@ -304,7 +306,7 @@ Modelo completo: `docs/PRIVACY_SECURITY.md`.
 | Permitir apps desconhecidos | **presente** (modelo) | Ajustes › Segurança, padrão DESLIGADO; ligar exige o Controle Administrativo; desligar é imediato | Nada no modelo |
 | Locais confiáveis + atraso de 1 h | **parcial** | Ajustes › Segurança (lista casa/trabalho/outro; local atual em seletor). Fora de um local confiável, alteração sensível (contas, senhas, biometria, desenvolvimento, instalação de apps não reconhecidos) entra num **atraso de 1 hora** (pendente com contagem, confirmação só ao fim do prazo, cancelável antes); dentro de um local confiável não há atraso | Timer de 1 h mantido pelo kernel (não burlável matando o userspace) — hoje simulado na interface |
 | Maze Store — assinatura NSC + quarentena | **parcial** | Todo app da Store exibe "Assinado pela NSC Studios" (assinatura de código obrigatória; só a NSC Studios concede, após aprovação do código-fonte pelas ferramentas de aprovação e diretrizes do Lucas). App sem assinatura: **quarentena de 7 dias** (contagem regressiva), dados em `/sandbox`, **zero privilégios**; ao expirar, app + dados do `/sandbox` são **DESTRUÍDOS, sem exceção**. **NÃO existe assinatura pelo sistema** (correção do Lucas, 2026-12-04) | Assinatura Ed25519 dos pacotes; o caminho de aprovação é do Lucas (ferramentas próprias — a interface só informa, não cria fluxo falso) |
-| Assinaturas `.mzp` / `.mza` | **parcial** | **Hoje: SHA256 placeholder (v0.1)** — `SIGNATURE` = sha256 de `MANIFEST.sha256`, verificado pelo instalador/player antes de instalar/reproduzir | **Migração para Ed25519 (v0.2)** — pendente (ver §12.4). Assinatura de módulo passa a usar chave dedicada do Maze OS (em `/secure`) em vez da chave autogerada do build |
+| Assinaturas `.mzp` / `.mza` | **presente** | **Ed25519 (v1.0, Floor 1 passo 1.3, 2026-12-05)** — `SIGNATURE` = Ed25519 de `MANIFEST.sha256` (128 hex chars), chave NSC Studios (libsodium 1.0.20); privada em `.private/` (fora do repo), pública em `platform/security/mzp_signing_pubkey.hex` e no guest em `/system/security/`; placeholder SHA256 **rejeitado** em todos os verificadores (host e guest) | Pacotes assinados antes da migração precisam ser re-assinados. Assinatura de módulo passa a usar chave dedicada do Maze (em `/secure`) em vez da chave autogerada do build |
 | Auditoria | **parcial** | `/data/permissions/audit.log` (decisões de permissão), `/secure/audit.log` (acessos a `/secure`), logs de chamadas sensíveis do IPC | Log append-only com hash encadeado em `/secure` (Maze Security); auditoria de negação DAC via LSM (hoje o kernel não registra negação DAC sem auditd) |
 | Boot verificado / detecção + selamento | **parcial** | Cadeia verificada a partir do estágio Maze (bootloader Maze + Recovery verificam assinaturas NSC); se a cadeia quebrar, o Maze Security mantém o `/secure` selado, os dados não abrem e a adulteração fica auditada | dm-verity no hardware; atestado por hardware (sem chip, fora de escopo) |
 | Sem telemetria / sem conta | **presente** | Zero envio de dados, zero ID de publicidade, zero analytics; sem conta obrigatória; logs no aparelho com rotação e apagamento pelo usuário | Nada |
@@ -330,18 +332,18 @@ Modelo completo: `docs/PRIVACY_SECURITY.md`.
 | Item | Status | Localização / arquivo | O que falta |
 |---|---|---|---|
 | Maze SDK v0.1 | **presente** | `platform/sdk/maze_sdk.h` + `maze_sdk.c` (+ `platform/sdk/README.md`): identidade do app pelo ambiente, chamada IPC, checagem e auditoria de permissão, cofre e rede por uma API só. Biblioteca estática `out/libmaze_sdk.a` | UI Toolkit + compositor (o SDK v0.1 não tem kit de UI — os apps rodam headless no guest) |
-| `tools/mzp.py` | **presente** | `pack` / `verify` / `info` (só stdlib); vocabulário de permissões espelhado; validação de componentes (`validate_component()`) | Migração da assinatura para Ed25519 (§9) |
+| `tools/mzp.py` | **presente** | `pack` / `verify` / `info` (só stdlib); vocabulário de permissões espelhado; validação de componentes (`validate_component()`) | Nada — assinatura Ed25519 (passo 1.3) |
 | `tools/mza.py` | **presente** | `pack` / `verify` / `info` de animações `.mza` | Idem (Ed25519) |
 | `tools/gen-system-sounds.py` | **presente** | Gera os WAVs do sistema no build | Nada |
 | `tools/make-bad-pkg.py` | **presente** | Gera variantes de teste negativo (adulterado/sem assinatura) para `.mzp`/`.mza` | Nada |
 | `tools/bc-shim.py` | **presente** | Substituto do `bc` (validado byte a byte contra o `bc` real) para o build de módulos | Nada |
-| Build do kernel | **presente** | `build/build-kernel.sh` (build limpo; `--repro` faz dois builds com carimbo fixo e compara o SHA256); `build/build.sh --check` valida a toolchain | Prova de reprodutibilidade da build #8 (ver §12.1) |
+| Build do kernel | **presente** | `build/build-kernel.sh` (build limpo; `--repro` faz dois builds com carimbo fixo e compara o SHA256); `build/build.sh --check` valida a toolchain | Nada — prova de reprodutibilidade feita sobre a build #14 em 2026-12-05 (re-run serializado), byte-identical (ver §12.1) |
 | Build da imagem do emulador | **presente** | `build/build-emulator-image.sh` (userspace + initramfs; recompila e assina o `maze-hello.ko`); `build/make_initramfs.py` | Nada |
 | Emulador | **presente** | QEMU 8.2.2 (`qemu-system-aarch64`, máquina `virt`, CPU `cortex-a76`/`max`); `emulator/qemu-run.sh`; `virtio-gpu`, `virtio-net`, `virtio-blk`, `virtio-input` | Nada (é o testbed; hardware real é Fase 4) |
 | Testes Fase 1 | **presente** | `tests/phase1-{reboot,failtest,ipc,regression}.sh` + `tests/phase1-regression.sh`; logs `out/emulator-boot-maze-kernel.log`, `out/emulator-reboot-test.log`, `out/emulator-failtest.log`, `out/emulator-ipc-test.log` — 0 panic/error/fail, QEMU exit 0 | Nada |
 | Testes Fase 2 | **presente** | `tests/phase2-{all,crypto-host,permissions,sandbox,vault,network,sdk}.sh`; logs `out/emulator-phase2-*.log` — 4 PASS por seção, 0 FAIL | Nada |
 | Testes Fase 3 | **presente** | `tests/phase3-{all,all-apps,<app>×14,components,anim,secure,drivers,installer}.sh`; `system/bin/maze-phase3-test`; logs `out/emulator-phase3-*.log` — gate `tests/phase3-all.sh` com 19 `RESULTADO: … PASS`, 0 FALHOU | Re-testar a suíte sem o Navegador (o gate mantém o Navegador como fixture de regressão até lá) |
-| Teste de estabilidade do kernel | **presente** | `tests/kernel-stability.sh` — 5 boots + 3× reboot + stress do instalador + varredura extra (BUG/WARNING/Call Trace/OOM/taint); logs `out/kernel-stability*.log` | Rodar sobre a build #8 e preencher `docs/KERNEL_STABLE.md` §6 |
+| Teste de estabilidade do kernel | **presente** | `tests/kernel-stability.sh` — 5 boots + 3× reboot + stress do instalador + varredura extra (BUG/WARNING/Call Trace/OOM/taint); logs `out/kernel-stability*.log` | Nada — rodado sobre a build #14 em 2026-12-05 (re-run serializado): PASS (5 boots + 3× reboot), varredura zerada, `docs/KERNEL_STABLE.md` §6 preenchido |
 | Teste do Recovery | **parcial** | `tests/recovery-all.sh` (desenho em `docs/RECOVERY.md`) | Implementação do Recovery (§8) para o teste existir de fato |
 | Teste do instalador | **presente** | `system/bin/maze-install-app` v0.2 + `tests/phase3-installer.sh` → `out/emulator-phase3-installer.log` (PASS=4) | Nada |
 
@@ -357,27 +359,27 @@ levantado do projeto real. A maioria dos módulos de hardware ainda
 
 | Módulo | Status | Localização / arquivo | O que falta |
 |---|---|---|---|
-| Interface completa (UI/compositor) | **ausente** | SDK v0.1 sem UI Toolkit (`platform/sdk/`); interface vive só no protótipo (`ui/homescreen/index.html`, `index.html`); desenho DRM/KMS + Mesa em `docs/ROADMAP.md` (Fase 2) e `ARCHITECTURE.md` | UI Toolkit + compositor (DRM/KMS + Mesa); apps nativos com UI real. Hoje os 13 apps rodam headless no guest |
-| Gerenciamento de imagem/display | **parcial** | `platform/hal/include/maze_hal.h`: `display_get` / `display_set_brightness`; `virtio-gpu` no emulador | Gerenciamento de brilho/resolução/taxa de atualização por aparelho; DRM por SoC; compositor. Hoje só brilho via HAL + tela do emulador |
-| Gerenciamento de áudio | **parcial** | `platform/hal/include/maze_hal.h`: `audio_set_volume` / `audio_mute`; sons WAV (`tools/gen-system-sounds.py`) e OGG (`ui/sounds/`); equalizador especificado (app Música) | Serviço de áudio / Media Service (mixer, roteamento, captura); áudio real por HAL no hardware. Hoje não há serviço de áudio |
-| Gerenciamento de câmeras | **ausente** | App Câmera headless (`apps/camera/`); HAL v1 adia câmera para header próprio v1.1 (`maze_hal_camera.h` — não existe) | Interface HAL de câmera, ISP por SoC, captura real, gerenciamento (modos, foco, zoom). Hoje modos + pipeline de teste |
-| Gerenciamento de redes | **parcial** | `platform/network/maze_netd.c` (nível de serviço, GET, IP literal, sem DNS); permissão `network` | Gerenciamento de Wi-Fi, dados móveis e rádio; nftables por app; DNS (linha abaixo) |
-| Gerenciamento de sensores | **ausente** | HAL v1 adia sensores para `maze_hal_sensors.h` (não existe); permissão `sensors` existe no vocabulário (`platform/security/maze_permissions.h`) | Interface HAL de sensores + serviço (acelerômetro, giroscópio, proximidade, luz, bússola). Hoje nada lê sensor |
+| Interface completa (UI/compositor) | **ausente** | SDK v0.1 sem UI Toolkit (`platform/sdk/`); interface vive só no protótipo (`ui/homescreen/index.html`, `index.html`); a base DRM/KMS + Mesa + EGL/GLES2 está provada no emulador (passo 2.3, 2026-12-05: `maze-drm-test` faz modeset e lê pixels de volta, `maze-egl-test` renderiza e confere pixels — `out/floor2-2.3-hal.log`) | UI Toolkit + compositor (passo 5.2); apps nativos com UI real. Hoje os 13 apps rodam headless no guest |
+| Gerenciamento de imagem/display | **parcial** | Contrato HAL completo `platform/hal/include/maze_hal_display.h` (modo, taxa de atualização, HDR, AOD, brilho, DisplayPort alt mode, dobrável/capa — passo 2.1 + extensões, 30 contratos no total); renderização via DRM/KMS + Mesa provada no emulador (passo 2.3, 2026-12-05) | Gerenciamento de brilho/resolução/taxa de atualização por aparelho; DRM por SoC; compositor. Hoje a pilha de renderização funciona no emulador, mas não há compositor nem gerenciamento por aparelho |
+| Gerenciamento de áudio | **parcial** | Contrato HAL `platform/hal/include/maze_hal_audio.h` (passo 2.1); roteamento via PipeWire 1.2.7 provado no emulador (passo 2.3, 2026-12-05: tom de 440 Hz por 2 s roteado ao null sink com links reais no grafo — `out/floor2-2.3-hal.log`); sons WAV (`tools/gen-system-sounds.py`) e OGG (`ui/sounds/`); equalizador especificado (app Música) | Serviço de áudio / Media Service (mixer, roteamento, captura); áudio real por HAL no hardware. Hoje o roteamento funciona no grafo, mas não há serviço de áudio nem hardware de som no guest (kernel sem drivers de som — null sink apenas) |
+| Gerenciamento de câmeras | **ausente** | App Câmera headless (`apps/camera/`); contrato HAL `maze_hal_camera.h` existe (passo 2.1, 2026-12-05) com stub virtio que reporta ausência no emulador | Interface HAL de câmera (existe como contrato), ISP por SoC, captura real, gerenciamento (modos, foco, zoom). Hoje modos + pipeline de teste |
+| Gerenciamento de redes | **parcial** | `platform/network/maze_netd.c` (nível de serviço, GET, com DNS desde o passo 1.4); permissão `network` | Gerenciamento de Wi-Fi, dados móveis e rádio; nftables por app; DoT/DoH (opção futura) |
+| Gerenciamento de sensores | **ausente** | Contrato HAL `maze_hal_sensors.h` existe (passo 2.1 + extensão, 2026-12-05: 15 tipos); permissão `sensors` existe no vocabulário (`platform/security/maze_permissions.h`); stub virtio reporta ausência no emulador | Serviço de sensores (acelerômetro, giroscópio, proximidade, luz, bússola). Hoje nada lê sensor |
 | Componentes de segurança para aparelhos compatíveis | **parcial** | Maze Security (§9, em implementação); `/secure`; biometria com diretórios vazios; sem keystore de hardware | Implementação do módulo; templates biométricos reais; keystore de hardware. "Compatível" = aparelho com BSP verificado; sem chip, sem raiz de confiança em hardware |
 | Interface completa de navegação | **parcial** | Launcher, gestos, gaveta e Recentes no protótipo (`ui/homescreen/index.html`, `index.html`; `docs/GESTURES.md`, `docs/LAUNCHER.md`) | Interface de navegação nativa (compositor + UI Toolkit). Hoje a navegação só existe no protótipo |
-| Rede — protocolos de internet | **parcial** | `platform/network/maze_netd.c`: GET, timeout 5 s, até 2048 bytes, IPs literais | Protocolos completos (HTTP/HTTPS pleno, sockets); DNS (linha abaixo) |
-| Rede — DNS | **ausente** | `platform/network/maze_netd.c`: "Somente IPs literais (sem DNS no guest)" | Resolvedor DNS do sistema (com DoT/DoH como opção), cache, DNS por app |
+| Rede — protocolos de internet | **parcial** | `platform/network/maze_netd.c`: GET, timeout 5 s, até 2048 bytes, com DNS (passo 1.4) | Protocolos completos (HTTP/HTTPS pleno, sockets); DoT/DoH (opção futura) |
+| Rede — DNS | **presente** | `platform/network/maze_dns.c` + `maze_dns.h`: resolvedor próprio (UDP:53, /etc/hosts primeiro, CNAME até 3, cache 16 entradas TTL 30–300 s, fallback 10.0.2.3); `platform/network/maze_dhcp.c`: cliente DHCP one-shot (DISCOVER/OFFER/REQUEST/ACK com retransmissão, roda no boot pelo maze-init); método `resolve` no `maze_netd.c`; `maze-netctl resolve` | DoT/DoH como opção; DNS por app |
 | Rede — VPN | **ausente** | Só política ("VPN permitida para qualquer app de VPN Maze", `docs/PRIVACY_SECURITY.md`) + slot de UI no protótipo | Serviço de VPN do sistema (tun, perfis, kill switch), API para apps de VPN |
 | Rede — email e outros | **parcial** | App Email headless (`apps/mail/`); IMAP/SMTP real é futuro | IMAP/SMTP real, push, anexos |
-| Interface NFC | **ausente** | Só ícone/slot na statusbar do protótipo (`i-nfc`, `sbExtras.nfc` sem toggle de UI, `docs/DESIGN_SYSTEM.md`) | Tudo: interface HAL de NFC, serviço, permissão, uso por aproximação. Hoje nem contrato HAL existe |
-| Interface de operação de leitura e escrita USB | **ausente** | Nada de USB host/OTG, MTP/PTP ou montagem de armazenamento USB; USB só aparece no escopo do BSP (§12.7) | Detecção de dispositivo USB, montagem, leitura/escrita via app Arquivos, transferência de arquivos, OTG. Hoje nada |
+| Interface NFC | **ausente** | Só ícone/slot na statusbar do protótipo (`i-nfc`, `sbExtras.nfc` sem toggle de UI, `docs/DESIGN_SYSTEM.md`); contrato HAL `maze_hal_nfc.h` existe (passo 2.1, 2026-12-05) com stub virtio que reporta ausência no emulador | Serviço de NFC, permissão, uso por aproximação. Hoje só o contrato existe |
+| Interface de operação de leitura e escrita USB | **parcial** | Contrato HAL `maze_hal_usb.h` existe (passo 2.1) + backend libusb 1.0.30 (LGPL-2.1, biblioteca dinâmica separada); kernel #14 com subsistema USB (`CONFIG_USB` + xHCI + storage) — passo 2.4 CONCLUÍDO em 2026-12-05 (`tests/floor2-2.4-complete.sh`, exit 0): dispositivo USB enumerado no guest, GET_DESCRIPTOR + BOT INQUIRY funcionam, `/dev/sda` via usb-storage | Montagem, leitura/escrita via app Arquivos, MTP/PTP, OTG em hardware real |
 | Atualizações de sistema, apps e recursos | **parcial** | §8 (pacote OTA, app Atualização do sistema, Recovery); Store protótipo (§6) | Update Manager como serviço; canal NSC real; atualização de apps via Store assinada; atualização de recursos (sons, fontes). Recovery implementado |
 | Maze Security acessível pelo usuário | **parcial** | §9; acesso via Ajustes › Segurança + central de Segurança do Recovery (protótipo); rota do kernel simulada (`__mazeSecRoute`) | Módulo implementado; rota do kernel real; central no Recovery funcionando no aparelho |
 | Apps com pacotes de descompactação, plugins e ferramentas em `.mzp` | **parcial** | 13 apps + launcher com `.mzp` em `out/`; Atualização do sistema, Galeria e Contatos sem `.mzp` nativo; extensões com mecanismo ok mas hospedeiro do adblock aposentado; ferramentas `.mzp` presentes (§7) | `.mzp` nativos de Atualização do sistema, Galeria e Contatos; hospedeiros ativos para extensões; verificação Ed25519 (§9) |
 
-**Leitura rápida:** de 17 linhas, **7 ausentes totais**
-(interface/compositor, câmeras, sensores, DNS, VPN, NFC, USB) e
-10 parciais. Nenhum módulo de hardware de uso diário está presente
+**Leitura rápida:** de 17 linhas, **5 ausentes totais**
+(interface/compositor, câmeras, sensores, VPN, NFC) e
+12 parciais. Nenhum módulo de hardware de uso diário está presente
 por completo.
 
 ---
@@ -392,11 +394,11 @@ seção "Uso diário" acima; aqui está o que falta em cada um.
 
 | # | Bloqueio para uso diário | Subseção |
 |---|---|---|
-| 1 | Baseline do kernel não congelada (portão) | 12.1 |
+| 1 | ~~Baseline do kernel não congelada (portão)~~ — **RESOLVIDA em 2026-12-05: baseline congelada na build #14** (USB + pstore; antes #12, passo 0.4) | 12.1 |
 | 2 | Sem interface completa nem navegação nativa (compositor) | 12.8 |
 | 3 | Sem gerenciamento de hardware (display, áudio, câmera, redes, sensores) | 12.14 |
-| 4 | Rede incompleta: sem DNS, sem VPN, email local, protocolos mínimos | 12.13 |
-| 5 | Sem NFC e sem USB (leitura/escrita) | 12.12 |
+| 4 | Rede incompleta: sem VPN, email local, protocolos mínimos (DNS resolvido no passo 1.4) | 12.13 |
+| 5 | Sem NFC (USB resolvido no passo 2.4 — ver §12.12) | 12.12 |
 | 6 | Segurança incompleta: SHA256, Maze Security e seccomp/SELinux | 12.4, 12.5, 12.3 |
 | 7 | Sem dm-verity/FBE/A-B e sem persistência | 12.2, 12.9 |
 | 8 | Sem Recovery e sem canal de atualização real | 12.6 |
@@ -404,17 +406,55 @@ seção "Uso diário" acima; aqui está o que falta em cada um.
 | 10 | Nenhum BSP de aparelho real (qualquer SoC) | 12.7 |
 | 11 | Itens administrativos e de distribuição | 12.10 |
 
-### 12.1 Baseline do kernel não congelada (bloqueio nº 1)
+### 12.1 Baseline do kernel — CONGELADA (bloqueio nº 1 RESOLVIDO em 2026-12-05)
 
-A build #8 está compilada e instalada (`out/Image-maze`, `#8 SMP
-Fri Dec 4 21:16:06 UTC 2026`), mas a regressão completa
-(`tests/phase3-all.sh`) e a prova de reprodutibilidade
-(`build/build-kernel.sh --repro`) ainda não rodaram sobre ela, e
-`docs/KERNEL_STABLE.md` §2 e §6 seguem com campos "(a preencher)".
-O cabeçalho do documento diz "CONGELADA", mas o congelamento só
-vale quando os resultados estiverem preenchidos. **Nada de Fase 4
-ou novos recursos até a baseline estar congelada** — decisão do
-Lucas. Dono: agente de estabilização (em andamento).
+**Resolvido.** A baseline está congelada na **build #14**
+(`out/Image-maze`, 13.246.976 bytes, `#14 SMP Sat Dec  5 20:35:00 UTC
+2026`, SHA256 `b1b8ac52…`; build #12 preservada em
+`out/Image-maze-build12`, build #10 em `out/Image-maze-build10`).
+Build #14 (2026-12-05): USB + pstore habilitados no defconfig (10
+opções; auditoria: 80 opções, 0 divergências reais). Provas com log,
+todas em 2026-12-05 (re-run serializado, após duas tentativas
+fracassadas por causas externas ao kernel — erro de link no
+harness do host e uma corrida de rebuild da imagem do emulador;
+ver `docs/KERNEL_STABLE.md` §2): regressão completa
+(`tests/phase3-all.sh`,
+`out/phase3-gate-2026-12-05-14-rerun.log` — "FASE 3 COMPLETA — TODOS
+OS TESTES PASS", 19 RESULTADO lines, 0 panic/error/fail, QEMU exit
+0); estabilidade (`tests/kernel-stability.sh`,
+`out/kernel-stability-2026-12-05-14.log` — 5/5 boots, 3/3 reboots,
+varredura extra zerada: 0 BUG / 0 WARNING / 0 Call Trace / 0 OOM /
+0 taint de assinatura / 0 panic); reprodutibilidade
+(`build/build-kernel.sh --repro-only`,
+`out/kernel-repro-2026-12-05-14.log` — dois builds byte-identical,
+mesmo SHA256 `43b105e0…`). `docs/KERNEL_STABLE.md` §2/§6 atualizados
+com os resultados reais da build #14; a baseline anterior (#12) foi
+congelada em 2026-12-05, passo 0.4 (Landlock + IMA/EVM).
+**O portão está aberto: o Andar 3 pode começar (somente por ordem).**
+Ressalvas registradas em `docs/KERNEL_STABLE.md`: o módulo
+`maze-hello.ko` carrega com assinatura válida, mas o kernel ainda
+imprime o aviso de módulo out-of-tree (a flag 'O' vale para qualquer
+módulo fora da árvore, assinado ou não); a build #14 é 669.696 bytes
+maior que a #12 (os novos subsistemas USB + pstore); a build #12 é
+335.872 bytes maior que a #10 (os novos subsistemas de segurança);
+a build #10 era 63.488 bytes menor que a #8 com o mesmo defconfig e
+toolchain (causa não investigada, impacto zero nos testes); o backup
+da chave de assinatura do módulo foi salvo no MEGA do usuário em
+2026-12-05 (pasta "Maze", `maze-signing-key-backup.zip`) — a chave
+original segue em `kernel/linux/certs/`, fora do repo.
+
+**Atualização 2026-12-06 — baseline movida para a build #21** (step 0.5,
+`CONFIG_SWAP=y` + `CONFIG_PSI=y` no defconfig, `docs/ERAM.md` §13;
+a build #19 ficou preservada em `out/Image-maze-build19`). Build #21
+(`out/Image-maze`, 13.249.024 bytes, `#21 SMP Sun Dec  6 18:07:11 UTC
+2026`, SHA256 `ab2502bc…`): regressão completa 19 PASS
+(`out/phase3-gate-21.log`), segurança C1 23 checks PASS + C3 re-gate
+55/55 + host PASS + C4 re-gate 26/26 + host PASS, estabilidade 5/5
+boots + 3/3 reboots + instalador (`out/kernel-stability.log`),
+reprodutibilidade byte-identical SHA256 `f08683a3…`
+(`out/kernel-repro21.log`), auditoria do defconfig 84 opções /
+0 divergências (`out/defconfig-audit-2026-12-06-swap-psi21.log`).
+Detalhes em `docs/KERNEL_STABLE.md` §2/§6.
 
 ### 12.2 dm-verity / dm-crypt / FBE e A/B não implementados
 
@@ -438,12 +478,15 @@ compartilhado.
 
 ### 12.4 Assinaturas SHA256 placeholder → Ed25519
 
-`.mzp` e `.mza` seguem com `SIGNATURE` = SHA256 de
-`MANIFEST.sha256` (v0.1). A migração para Ed25519 (v0.2) está
-aberta e é pré-requisito do Maze Security e do Recovery (a
-verificação Ed25519 + anti-rollback é o que o Recovery exige
-antes de aplicar um update). Junto: chave dedicada do Maze OS
-para assinatura de módulos (em `/secure`) e endurecer
+`.mzp` e `.mza` usam `SIGNATURE` = Ed25519 de `MANIFEST.sha256`
+(v1.0) desde o Floor 1, passo 1.3 (2026-12-05): libsodium 1.0.20,
+chave NSC Studios (privada em `.private/`, fora do repo; pública
+em `platform/security/mzp_signing_pubkey.hex` e no guest em
+`/system/security/`). O placeholder SHA256 (v0.1) é rejeitado por
+todos os verificadores — pacotes antigos precisam ser
+re-assinados. A verificação Ed25519 + anti-rollback é o que o
+Recovery exige antes de aplicar um update. Falta: chave dedicada
+do Maze para assinatura de módulos (em `/secure`) e endurecer
 `MODULE_SIG_FORCE=y` (recusar módulos não assinados).
 
 ### 12.5 Maze Security e rota de segurança do kernel
@@ -467,7 +510,7 @@ gerenciados.
 
 ### 12.7 Nenhum BSP de aparelho real; HAL por SoC só virtio
 
-Nenhum modelo real tem BSP. Aparelho de referência **A DEFINIR**.
+Nenhum modelo real tem BSP. Aparelho de referência: **Moto G52 (Snapdragon 680, 4 GB RAM), codinome `rhode`** — decidido em 2026-12-05; BSP ainda não iniciado.
 GPU/modem/ISP de câmera/áudio/sensores dependem de blobs fechados
 do fabricante; sem o blob verificado no aparelho de referência, o
 driver não existe. O BSP v1 honesto de qualquer modelo é boot +
@@ -511,7 +554,7 @@ usuário é função do Recovery (§8).
 - **Canal de atualização NSC real:** servidor + assinatura +
   distribuição (hoje o download é simulado no protótipo).
 
-### 12.12 NFC e USB — ausentes totais
+### 12.12 NFC — ausente total; USB — HAL/kernel presente, integração de arquivos pendente
 
 **NFC:** não existe nada — nem contrato HAL, nem serviço, nem
 permissão, nem stack. O único traço no projeto é o ícone/slot na
@@ -519,19 +562,26 @@ statusbar do protótipo (`i-nfc`, `sbExtras.nfc` sem toggle de UI).
 Falta: interface HAL de NFC, serviço, permissão, uso por
 aproximação (pagamento, pareamento, etiquetas).
 
-**USB (leitura/escrita):** não existe interface de operação com
-armazenamento USB — nada de host/OTG, MTP/PTP, montagem ou
-transferência de arquivos. O app Arquivos só opera no
-armazenamento local. Falta: detecção de dispositivo USB, montagem,
-leitura/escrita via Arquivos, OTG. (O "USB" que aparece no escopo
-do BSP, §12.7, é conectividade do aparelho, não a interface de
-arquivos.)
+**USB (leitura/escrita):** passo 2.4 CONCLUÍDO em 2026-12-05
+(`tests/floor2-2.4-complete.sh`, exit 0, sobre o kernel congelado
+#14): dispositivo USB enumerado no emulador, controle
+GET_DESCRIPTOR + bulk BOT INQUIRY funcionam, `/dev/sda` presente
+via usb-storage do kernel. Falta: montagem, leitura/escrita via app
+Arquivos, MTP/PTP, OTG em hardware real. (O "USB" que aparece no
+escopo do BSP, §12.7, é conectividade do aparelho, não a interface
+de arquivos.)
 
 ### 12.13 Rede completa: DNS, VPN, email e protocolos
 
-**DNS: ausente.** O `netd` só trabalha com IPs literais ("Somente
-IPs literais (sem DNS no guest)"). Falta o resolvedor DNS do
-sistema, com cache e opção de DoT/DoH.
+**DNS: presente desde o passo 1.4 (2026-12-05).** Resolvedor
+próprio em `platform/network/maze_dns.c` (UDP:53, /etc/hosts
+primeiro, CNAME até 3, cache 16 entradas TTL 30–300 s, fallback
+10.0.2.3) + cliente DHCP one-shot em `platform/network/maze_dhcp.c`
+(roda no boot pelo maze-init, com retransmissão). Falta DoT/DoH
+como opção e DNS por app. Nota de ambiente: no sandbox do host o
+UDP de saída é bloqueado, então o DNS do slirp (10.0.2.3) não
+responde neste ambiente — o teste usa o stub local
+`maze_dns_stub.c` (loopback) e o slirp é best-effort.
 
 **VPN: ausente.** Existe só a política ("VPN permitida para
 qualquer app de VPN Maze") e o slot de UI no protótipo. Falta o
@@ -547,23 +597,29 @@ push e anexos são trabalho futuro.
 
 ### 12.14 Gerenciamento de hardware: display, áudio, câmera, sensores
 
-**Display: parcial.** A HAL expõe `display_get` e
-`display_set_brightness`; falta gerenciar brilho/resolução/taxa de
+**Display: parcial.** O contrato HAL completo existe
+(`maze_hal_display.h`: modo, taxa de atualização, HDR, AOD,
+brilho, DisplayPort alt mode, dobrável/capa) e a pilha de
+renderização DRM/KMS + Mesa + EGL/GLES2 está provada no emulador
+(passo 2.3, 2026-12-05). Falta gerenciar brilho/resolução/taxa de
 atualização por aparelho, DRM por SoC e o compositor (ver 12.8).
 
-**Áudio: parcial.** A HAL expõe volume/mute e os sons do sistema
-existem como arquivos; falta o serviço de áudio (mixer,
-roteamento, captura) e o áudio real por HAL no hardware.
+**Áudio: parcial.** O contrato HAL existe (`maze_hal_audio.h`) e
+o roteamento via PipeWire 1.2.7 está provado no emulador (passo
+2.3, 2026-12-05: tom de 440 Hz roteado ao null sink com links
+reais no grafo). Falta o serviço de áudio (mixer, roteamento,
+captura) e o áudio real por HAL no hardware — o kernel congelado
+não tem drivers de som, então o guest só prova o grafo.
 
-**Câmera: ausente.** A HAL v1 adia câmera para um header próprio
-v1.1 que não existe; o app Câmera é headless. Falta interface HAL
-de câmera, ISP por SoC e captura real.
+**Câmera: ausente.** O contrato HAL existe (`maze_hal_camera.h`,
+passo 2.1, 2026-12-05); o app Câmera é headless e o stub virtio
+reporta ausência no emulador. Falta ISP por SoC e captura real.
 
-**Sensores: ausente.** A HAL v1 adia sensores para
-`maze_hal_sensors.h`, que não existe; a permissão `sensors`
-existe no vocabulário, mas nenhum serviço lê sensor. Falta a
-interface HAL + serviço (acelerômetro, giroscópio, proximidade,
-luz, bússola).
+**Sensores: ausente.** O contrato HAL existe
+(`maze_hal_sensors.h`, passo 2.1 + extensão, 2026-12-05: 15
+tipos); a permissão `sensors` existe no vocabulário, mas nenhum
+serviço lê sensor. Falta o serviço (acelerômetro, giroscópio,
+proximidade, luz, bússola).
 
 **Redes (gerenciamento): parcial.** O `netd` existe no nível do
 serviço; falta gerenciar Wi-Fi, dados móveis e rádio, e o
