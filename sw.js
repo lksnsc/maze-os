@@ -7,7 +7,7 @@
    Rotas (v31): a Interface (index.html) e o Status (maze-status.html)
    são páginas distintas no mesmo escopo. Cada navegação é cacheada com
    a sua própria URL e o fallback offline de cada uma é ela mesma. */
-var CACHE = "maze-os-v32";
+var CACHE = "maze-os-v33";
 var PAGE = "./";       // este SW vive na raiz do site; a página está no mesmo nível
 var CORE = [
   PAGE,

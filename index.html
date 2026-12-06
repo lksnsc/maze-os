@@ -7,7 +7,7 @@
     <!-- Maze OS — protótipo de interface do sistema (uso interno de desenvolvimento/teste).
      O sistema não tem navegador nem canal web: esta página é só o protótipo visual,
      e o canal de atualização é o app Atualização do sistema, com instalação pelo Maze Recovery. -->
-    <meta name="maze-version" content="32" />
+    <meta name="maze-version" content="33" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -322,7 +322,10 @@
       .sb-btn { background: none; border: 0; padding: 6px 2px; margin: -6px -2px; cursor: pointer; color: inherit; display: flex; align-items: center; gap: 6px; min-height: 36px; }
 
       /* ============ ÁREA PRINCIPAL / PÁGINAS ============ */
-      .home { position: absolute; inset: 0; padding-top: calc(80px + var(--sat)); padding-bottom: var(--sab); display: flex; flex-direction: column; }
+      .home { position: absolute; inset: 0; padding-top: calc(80px + var(--sat)); padding-bottom: calc(20px + var(--sab)); display: flex; flex-direction: column; }
+      /* Folga do dock (Figma 2261–2365, navbar em 2389): o dock flutua
+         20 px acima da borda inferior — 8 px (24 px em 1080×2400) acima
+         do topo do indicador da navbar (12 px + sab) — nunca toca nela. */
       .pages-clip { flex: 1; overflow: hidden; position: relative; }
       .pages { display: flex; height: 100%; will-change: transform; }
       .page { width: 100%; flex: none; height: 100%; overflow-y: auto; padding: 8px 20px 12px; scrollbar-width: none; }
@@ -2144,13 +2147,20 @@
         <symbol id="i-finger" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"><path d="M9.5 19.5a14.5 14.5 0 0 1 29 0v5.5c0 3.4-.4 6.8-1.2 10"/><path d="M15 20.5a9 9 0 0 1 18 0v6c0 4.4-.7 8.7-2 12.8"/><path d="M20.5 21.5a3.5 3.5 0 0 1 7 0v7.5c0 4.8-.9 9.4-2.6 13.7"/><path d="M12.5 27.5c.3 4.6-.2 9-1.5 13.2"/></g></symbol>
         <symbol id="i-flip" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17a15 15 0 0 1 25-6l3 3"/><path d="M38 8v7h-7"/><path d="M38 31a15 15 0 0 1-25 6l-3-3"/><path d="M10 40v-7h7"/></g></symbol>
         <symbol id="i-chev-up" viewBox="0 0 48 48"><path d="M10 29.5L24 15.5l14 14" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-browser" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9 24h30M24 9c-5 4.5-5 25.5 0 30M24 9c5 4.5 5 25.5 0 30" fill="none" stroke="currentColor" stroke-width="4"/></g><circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="4.4"/><path d="M9 24h30M24 9c-5 4.5-5 25.5 0 30M24 9c5 4.5 5 25.5 0 30" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><rect x="7" y="13" width="32" height="24" rx="7" fill="currentColor"/></g><rect x="7" y="13" width="32" height="24" rx="7" fill="currentColor"/><rect x="24" y="21" width="15" height="9" rx="4.5" fill="#fff" opacity=".28"/><circle cx="31.5" cy="25.5" r="2" fill="#fff"/></symbol>
+        <symbol id="i-radio" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M18 38L24 16l6 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="12" r="3" fill="currentColor"/></g><path d="M14 8a14 14 0 0 1 20 0M10 4a20 20 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M18 38L24 16l6 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="12" r="3.2" fill="currentColor"/></symbol>
+        <symbol id="i-tools" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><circle cx="24" cy="24" r="15" fill="currentColor"/></g><circle cx="24" cy="24" r="15" fill="currentColor"/><path d="M30 18l-3 8-8 3 3-8z" fill="#fff" opacity=".92"/><circle cx="24" cy="24" r="2.4" fill="currentColor"/></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><rect x="6" y="14" width="34" height="20" rx="6" fill="currentColor"/></g><rect x="6" y="14" width="34" height="20" rx="6" fill="currentColor"/><g fill="#fff" opacity=".9"><rect x="11" y="19" width="4" height="3" rx="1"/><rect x="18" y="19" width="4" height="3" rx="1"/><rect x="25" y="19" width="4" height="3" rx="1"/><rect x="32" y="19" width="4" height="3" rx="1"/><rect x="11" y="25" width="4" height="3" rx="1"/><rect x="18" y="25" width="4" height="3" rx="1"/><rect x="25" y="25" width="4" height="3" rx="1"/><rect x="32" y="25" width="4" height="3" rx="1"/></g><rect x="18" y="30" width="12" height="2.6" rx="1.3" fill="#fff" opacity=".7"/></symbol>
+        <symbol id="i-health" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><path d="M24 40C12 31 9 23 9 17.5A8 8 0 0 1 24 12a8 8 0 0 1 15 5.5C39 23 36 31 24 40z" fill="currentColor"/></g><path d="M24 40C12 31 9 23 9 17.5A8 8 0 0 1 24 12a8 8 0 0 1 15 5.5C39 23 36 31 24 40z" fill="currentColor"/><path d="M14 24h6l3-6 4 10 3-4h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-vault" viewBox="0 0 48 48"><g transform="translate(3 -2.5)" opacity=".35"><rect x="8" y="10" width="30" height="28" rx="6" fill="currentColor"/></g><rect x="8" y="10" width="30" height="28" rx="6" fill="currentColor"/><circle cx="23" cy="24" r="7" fill="#fff" opacity=".92"/><circle cx="23" cy="24" r="3" fill="currentColor"/><rect x="34" y="21" width="4" height="6" rx="2" fill="#fff" opacity=".7"/></symbol>
       </defs>
     </svg>
 
     <!-- Painel lateral: visível só em telas largas -->
     <aside class="side" aria-label="Guia de gestos do Maze OS">
       <h1>Maze OS</h1>
-      <p class="sub">Tela inicial com navegação 100% por gestos, no estilo iOS, e a suíte nativa completa integrada: Telefone e Contatos, Mensagens SMS/RCS/chat, Câmera Pro, Calendário, Notas, Gravador, Arquivos ZIP/RAR, Maze Store, Música com equalizador, Relógio completo, Email, Calculadora científica e Ajustes por setores — cada app com ícone próprio Maze, compartilhando contatos, arquivos e notificações.</p>
+      <p class="sub">Tela inicial com navegação 100% por gestos, no estilo iOS, e a suíte nativa completa integrada (v0.3, 28 apps): Telefone e Contatos, Mensagens SMS/RCS/chat, Navegador, Câmera Pro, Galeria, Música com equalizador, Senhas, Calendário, Notas, Calculadora científica, Jogos, Relógio completo, Gravador, Carteira, Explorador ZIP/RAR, E-mail, Ajustes por setores, Maze Store, Mapas, Clima, Rádio FM, Ferramentas e Cofre — cada app com ícone próprio Maze, compartilhando contatos, arquivos e notificações.</p>
       <div class="card raised">
         <h2>Gestos</h2>
         <div class="gesture-row"><span class="arr">↑</span><p><b>Na tela de bloqueio, deslize para cima</b> — revela a autenticação: PIN com desbloqueio automático (demo: 1234) ou senha (demo: maze), com o leitor de digitais logo abaixo do teclado. O rosto fica sempre ativo (ícone discreto no topo): ao reconhecer, mostra o check e fica na tela de bloqueio — o próximo deslize ↑ entra direto na tela inicial. Ajustes › Tela de bloqueio troca o método e o papel de parede</p></div>
@@ -2171,7 +2181,7 @@
         <div class="gesture-row"><span class="arr">→</span><p><b>Para a direita</b> — página anterior; da borda esquerda num app, voltar com a tela seguindo o dedo</p></div>
         <div class="gesture-row"><span class="arr">≣</span><p><b>Barra de RAM</b> — aparece só na tela de Apps Recentes: consumo do sistema + apps abertos, ao vivo; cai imediatamente quando um app é fechado nos Recentes</p></div>
         <div class="gesture-row"><span class="arr">↓</span><p><b>Para baixo no meio da tela</b> — busca de apps</p></div>
-        <div class="gesture-row"><span class="arr">◐</span><p><b>Toque longo</b> — editar widgets (adicionar / remover)</p></div>
+        <div class="gesture-row"><span class="arr">◐</span><p><b>Toque longo</b> — em ícones e widgets, editar (adicionar / remover); num espaço vazio da tela inicial, o menu de opções (Widgets, Planos de fundo, Atalhos, Ajustes)</p></div>
         <div class="gesture-row"><span class="arr">↕</span><p><b>Na pilha de widgets</b> — deslize para trocar o cartão</p></div>
       </div>
       <div class="card raised">
@@ -2439,8 +2449,8 @@
             <svg width="17" height="17" style="color:var(--ink-3)"><use href="#i-search"/></svg>
             <span style="color:var(--ink-3);font-size:15px">Buscar</span>
           </div>
-          <h4>Suíte Maze</h4>
-          <div class="lib-cat raised" id="libSuite"></div>
+          <h4>Apps</h4>
+          <div class="lib-cat raised" id="libApps"></div>
           <h4>Sistema</h4>
           <div class="lib-cat raised" id="libSystem"></div>
           <p class="empty-note">Deslize de baixo para cima para voltar à tela inicial</p>
@@ -2487,6 +2497,22 @@
           <div id="lpFolderCreate" hidden style="margin-top:10px">
             <input class="field" id="lpFolderName" data-nodrag placeholder="Nome da pasta" maxlength="24" />
             <button class="btn primary block" id="lpFolderCreateBtn" style="margin-top:8px">Criar pasta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MENU DE TOQUE LONGO (espaço vazio da tela inicial) ===== -->
+      <div class="overlay sheet-wrap" id="lpMenuOverlay" role="dialog" aria-label="Opções da tela inicial">
+        <div class="scrim" data-close="lpMenu"></div>
+        <div class="sheet raised">
+          <div class="grab"></div>
+          <h3>Opções da tela inicial</h3>
+          <p class="sub">Toque longo num espaço vazio da homescreen.</p>
+          <div class="list" id="lpMenuList">
+            <div class="list-row" id="lpmWidgets" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-plus"/></svg></span><div class="grow"><b>Widgets</b><span>catálogo do Espaço Maze</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpmWallpaper" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-image"/></svg></span><div class="grow"><b>Planos de fundo</b><span>papel de parede da tela de bloqueio — a homescreen fica lisa</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpmShortcuts" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-sliders"/></svg></span><div class="grow"><b>Atalhos</b><span>editar os atalhos da gaveta</span></div><span class="chev">›</span></div>
+            <div class="list-row" id="lpmSettings" role="button" tabindex="0"><span class="set-icon"><svg width="19" height="19"><use href="#i-gear"/></svg></span><div class="grow"><b>Ajustes</b><span>Ajustes › Launcher e setores do sistema</span></div><span class="chev">›</span></div>
           </div>
         </div>
       </div>
@@ -3471,25 +3497,41 @@
       };
 
       /* ---------- Dados dos apps ---------- */
+      /* Suíte nativa v0.3 (docs/NATIVE_APPS.md, 2026-12-05): os 28 apps em
+         ordem, com o Launcher como "Maze Homescreen". Os 4 sem ícone no
+         launcher (Teclado, Saúde, Cofre — ocultos por especificação — e o
+         próprio Launcher) entram na Biblioteca para conferência do estado,
+         com a rota especificada em cada vista. Extras do protótipo:
+         Privacidade, Pacotes, Terminal (categoria Sistema). */
       var APPS = [
         { id: "telefone", name: "Telefone", icon: "i-phone", cat: "suite" },
         { id: "contatos", name: "Contatos", icon: "i-contacts", cat: "suite" },
         { id: "mensagens", name: "Mensagens", icon: "i-chat", cat: "suite", badge: 2 },
-        { id: "sysupdate", name: "Atualização do sistema", icon: "i-flip", cat: "sistema" },
+        { id: "navegador", name: "Navegador", icon: "i-browser", cat: "suite" },
         { id: "camera", name: "Câmera", icon: "i-camera", cat: "suite" },
+        { id: "galeria", name: "Galeria", icon: "i-image", cat: "suite" },
+        { id: "musica", name: "Música", icon: "i-music", dark: true, cat: "suite" },
+        { id: "senhas", name: "Senhas", icon: "i-lock", cat: "suite" },
         { id: "calendario", name: "Calendário", icon: "i-calendar", cat: "suite" },
         { id: "notas", name: "Notas", icon: "i-note", cat: "suite" },
-        { id: "gravador", name: "Gravador", icon: "i-mic", dark: true, cat: "suite" },
-        { id: "arquivos", name: "Arquivos", icon: "i-folder", cat: "suite" },
-        { id: "loja", name: "Maze Store", icon: "i-store", cat: "suite" },
-        { id: "musica", name: "Música", icon: "i-music", dark: true, cat: "suite" },
-        { id: "relogio", name: "Relógio", icon: "i-clock", cat: "suite" },
-        { id: "email", name: "Email", icon: "i-mail", cat: "suite", badge: 3 },
         { id: "calc", name: "Calculadora", icon: "i-calc", cat: "suite" },
-        { id: "galeria", name: "Galeria", icon: "i-image", cat: "suite" },
-        { id: "clima", name: "Clima", icon: "i-clima", cat: "suite" },
+        { id: "jogos", name: "Jogos", icon: "i-play", cat: "suite" },
+        { id: "relogio", name: "Relógio", icon: "i-clock", cat: "suite" },
+        { id: "homescreen", name: "Maze Homescreen", icon: "i-maze", cat: "suite" },
+        { id: "gravador", name: "Gravador", icon: "i-mic", dark: true, cat: "suite" },
+        { id: "carteira", name: "Carteira", icon: "i-wallet", cat: "suite" },
+        { id: "arquivos", name: "Explorador", icon: "i-folder", cat: "suite" },
+        { id: "email", name: "E-mail", icon: "i-mail", cat: "suite", badge: 3 },
+        { id: "ajustes", name: "Ajustes", icon: "i-gear", cat: "suite" },
+        { id: "loja", name: "Maze Store", icon: "i-store", cat: "suite" },
         { id: "mapas", name: "Mapas", icon: "i-pin", cat: "suite" },
-        { id: "ajustes", name: "Ajustes", icon: "i-gear", cat: "sistema" },
+        { id: "clima", name: "Clima", icon: "i-clima", cat: "suite" },
+        { id: "cofre", name: "Cofre", icon: "i-vault", cat: "suite" },
+        { id: "teclado", name: "Teclado", icon: "i-keyboard", cat: "suite" },
+        { id: "sysupdate", name: "Atualização do sistema", icon: "i-flip", cat: "suite" },
+        { id: "saude", name: "Saúde do dispositivo", icon: "i-health", cat: "suite" },
+        { id: "radio", name: "Rádio FM", icon: "i-radio", cat: "suite" },
+        { id: "ferramentas", name: "Ferramentas", icon: "i-tools", cat: "suite" },
         { id: "privacidade", name: "Privacidade", icon: "i-shield", dark: true, cat: "sistema" },
         { id: "pacotes", name: "Pacotes", icon: "i-box", cat: "sistema" },
         { id: "terminal", name: "Terminal", icon: "i-term", dark: true, cat: "sistema" }
@@ -3543,7 +3585,7 @@
       PAGE1.forEach(function (id) { $("#appsP1").appendChild(appButton(byId[id])); });
       PAGE2.forEach(function (id) { $("#appsP2").appendChild(appButton(byId[id])); });
       DOCK.forEach(function (id) { $("#dock").appendChild(appButton(byId[id], true)); });
-      APPS.filter(function (a) { return a.cat === "suite"; }).forEach(function (a) { $("#libSuite").appendChild(appButton(a)); });
+      APPS.filter(function (a) { return a.cat === "suite"; }).forEach(function (a) { $("#libApps").appendChild(appButton(a)); });
       APPS.filter(function (a) { return a.cat === "sistema"; }).forEach(function (a) { $("#libSystem").appendChild(appButton(a)); });
 
       /* ---------- Launcher: grade, biblioteca, dock, pastas, painel ---------- */
@@ -3599,7 +3641,7 @@
       }
       function renderLibrary() {
         var cols = launcher.appearance === "home+apps" ? "repeat(" + launcher.libGrid.c + ", 1fr)" : "repeat(4, 1fr)";
-        [["#libSuite", "suite"], ["#libSystem", "sistema"]].forEach(function (pair) {
+        [["#libApps", "suite"], ["#libSystem", "sistema"]].forEach(function (pair) {
           var box = $(pair[0]); box.innerHTML = ""; box.style.gridTemplateColumns = cols;
           APPS.filter(function (a) { return a.cat === pair[1] && launcher.hideApps.indexOf(a.id) === -1; }).forEach(function (a) { box.appendChild(appButton(a)); });
         });
@@ -3680,6 +3722,19 @@
       function openSoundSettings() { closeAll(true); openApp("ajustes"); setTimeout(function () { var b = $("#setOpenSound"); if (b) b.click(); }, 350); }
       $("#lpGrid").addEventListener("click", openLauncherSettings);
       $("#lpSettings").addEventListener("click", openLauncherSettings);
+      /* Menu de toque longo: destinos — Widgets abre o catálogo do Espaço
+         Maze; Planos de fundo abre o seletor de papel de parede da TELA DE
+         BLOQUEIO (a homescreen fica lisa, sem fundo, por especificação);
+         Atalhos abre o editor de atalhos da gaveta; Ajustes abre
+         Ajustes › Launcher. */
+      /* Planos de fundo: o seletor vive na vista principal de Ajustes
+         (cartão "Tela de bloqueio e segurança") — abre Ajustes e rola
+         até ele. A homescreen fica lisa, sem fundo, por especificação. */
+      function openWallpaperSettings() { closeAll(true); openApp("ajustes"); setTimeout(function () { var s = $("#wpSwatches"); if (s) s.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350); }
+      $("#lpmWidgets").addEventListener("click", function () { closeAll(true); renderWidgetList(); openOverlay("sheet"); });
+      $("#lpmWallpaper").addEventListener("click", openWallpaperSettings);
+      $("#lpmShortcuts").addEventListener("click", function () { openDrawer("edit"); renderScEdit(); });
+      $("#lpmSettings").addEventListener("click", openLauncherSettings);
       $("#folderAddBtn").addEventListener("click", function () {
         var pk = $("#folderPicker");
         if (pk.hidden) { renderFolderPicker(currentFolder); pk.hidden = false; $("#folderAddBtn").textContent = "Fechar lista"; }
@@ -3772,7 +3827,7 @@
       }
 
       /* ---------- Overlays ---------- */
-      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay"), launcherPanel: $("#launcherPanelOverlay"), folderSheet: $("#folderSheetOverlay") };
+      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay"), launcherPanel: $("#launcherPanelOverlay"), folderSheet: $("#folderSheetOverlay"), lpMenu: $("#lpMenuOverlay") };
       var appView = $("#appView");
       function anyOverlayOpen() { return Object.keys(overlays).some(function (k) { return overlays[k].classList.contains("open"); }) || appView.classList.contains("open"); }
       function openOverlay(k) { if (k === "drawer") { openDrawer("quick"); return; } if (k === "library" && launcher.appearance === "home-only") { toast("Aparência: apenas a tela inicial — todos os apps estão nas páginas", "gray"); return; } closeAll(true); overlays[k].classList.add("open"); if (k === "search") setTimeout(function () { $("#searchInput").focus(); }, 280); }
@@ -3790,6 +3845,7 @@
          recentes → biblioteca → aba inicial do app → launcher → página 1.
          Voltar NUNCA fecha um app nem libera RAM: só desfaz a camada atual. */
       function goBack() {
+        if (overlays.lpMenu.classList.contains("open")) { closeAll(true); return; }
         if (overlays.launcherPanel.classList.contains("open") || overlays.folderSheet.classList.contains("open")) { closeAll(true); return; }
         if (overlays.sheet.classList.contains("open")) { closeAll(true); return; }
         if (overlays.drawer.classList.contains("open")) {
@@ -4298,7 +4354,7 @@
       ================================================================ */
       var RAM_TOTAL = 8192; /* 8 GB */
       var ramBase = 1660, ramDrift = null;
-      var APP_RAM = { telefone: 118, contatos: 104, mensagens: 176, sysupdate: 120, camera: 412, calendario: 102, notas: 92, gravador: 138, arquivos: 148, loja: 226, musica: 208, relogio: 56, email: 258, calc: 62, galeria: 238, mapas: 348, ajustes: 126, privacidade: 68, pacotes: 86, terminal: 72 };
+      var APP_RAM = { telefone: 118, contatos: 104, mensagens: 176, sysupdate: 120, camera: 412, calendario: 102, notas: 92, gravador: 138, arquivos: 148, loja: 226, musica: 208, relogio: 56, email: 258, calc: 62, galeria: 238, mapas: 348, ajustes: 126, privacidade: 68, pacotes: 86, terminal: 72, navegador: 210, senhas: 96, jogos: 320, carteira: 140, cofre: 88, teclado: 74, saude: 92, radio: 110, ferramentas: 84, homescreen: 60 };
       var openAppsList = [];   /* ids, mais recente por último */
       var fgApp = null;        /* app em primeiro plano (appView aberto) */
       function fmtGB(mb) { return (mb / 1024).toFixed(2).replace(".", ",") + " GB"; }
@@ -4899,7 +4955,7 @@
       function enterEdit() { if (launcher.lockLayout) { toast("Layout travado — destrave em Ajustes › Launcher", "red"); return; } state.editing = true; phone.classList.add("editing"); renderWidgetList(); }
       function exitEdit() { state.editing = false; phone.classList.remove("editing"); swapFirst = null; renderSwapSel(); }
       $("#doneEditBtn").addEventListener("click", exitEdit);
-      $("#addWidgetBtn").addEventListener("click", function () { openOverlay("sheet"); });
+      $("#addWidgetBtn").addEventListener("click", function () { renderWidgetList(); openOverlay("sheet"); });
       var wxW = $("#wxWidget"); if (wxW) wxW.addEventListener("click", function () { openApp("clima"); });
       $$("[data-remove]").forEach(function (btn) {
         btn.addEventListener("click", function (e) {
@@ -5065,8 +5121,24 @@
       /* Toque num canto vazio da tela inicial abre o painel do launcher
          (sem copiar a One UI: painel original Maze, em folha inferior). */
       var cornerTap = null;
-      $("#homeView").addEventListener("pointerdown", function (e) { cornerTap = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target }; });
+      var lpMenuTimer = null;
+      function lpMenuIsEmptyTarget(tg) { return tg && !tg.closest(".app, .widget, .pagebar .dot, .search-pill, .editbar, .hint-chip, .sys-card, .dock"); }
+      function openLpMenu() { closeAll(true); overlays.lpMenu.classList.add("open"); }
+      $("#homeView").addEventListener("pointerdown", function (e) {
+        cornerTap = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target };
+        clearTimeout(lpMenuTimer); lpMenuTimer = null;
+        /* Toque longo (550 ms) num espaço vazio abre o menu de opções da
+           tela inicial — Widgets / Planos de fundo / Atalhos / Ajustes.
+           Em ícones e widgets, o toque longo é o de edição (560 ms). */
+        if (!state.editing && !anyOverlayOpen() && lpMenuIsEmptyTarget(e.target)) {
+          /* 550 ms < 560 ms do timer de edição: o menu ganha a corrida e
+             cancela o enterEdit() — senão o launcher entraria em edição
+             por trás do menu (o timer de edição só é limpo no pointerup). */
+          lpMenuTimer = setTimeout(function () { lpMenuTimer = null; cornerTap = null; clearTimeout(lpTimer); lpTimer = null; openLpMenu(); }, 550);
+        }
+      });
       $("#homeView").addEventListener("pointerup", function (e) {
+        clearTimeout(lpMenuTimer); lpMenuTimer = null;
         if (!cornerTap) return;
         var moved = Math.abs(e.clientX - cornerTap.x) > 10 || Math.abs(e.clientY - cornerTap.y) > 10;
         var dt = Date.now() - cornerTap.t;
@@ -5086,7 +5158,7 @@
         }
         if (g.topEdge) g.holdMs = Date.now() - g.t0;   /* segurar no topo = gaveta expandida */
         var dx = g.x - g.x0, dy = g.y - g.y0;
-        if (Math.abs(dx) > 9 || Math.abs(dy) > 9) { g.moved = true; clearTimeout(lpTimer); }
+        if (Math.abs(dx) > 9 || Math.abs(dy) > 9) { g.moved = true; clearTimeout(lpTimer); clearTimeout(lpMenuTimer); lpMenuTimer = null; }
         /* VOLTAR avaliado ANTES de qualquer trava de eixo/rolagem: um
            deslize predominantemente horizontal a partir da faixa da
            borda esquerda é sempre o gesto de voltar — nunca é comido
@@ -5233,6 +5305,9 @@
 
       function openApp(id) {
         var a = byId[id]; if (!a) return;
+        /* Maze Homescreen: o launcher É a tela inicial — abrir é voltar a
+           ela, rodando, com o estado atual (páginas, widgets, dock). */
+        if (id === "homescreen") { closeAll(true); goHome(); toast("Maze Homescreen — em execução", "blue"); return; }
         kbHide();
         closeAll(true);
         fgApp = id; trackOpen(id);
@@ -5413,6 +5488,89 @@
             '<div class="list-row"><div class="grow"><b>HAL</b></div><span class="val">Qualcomm · Exynos · MediaTek · Kirin · UNISOC</span></div>' +
             '<div class="list-row"><div class="grow"><b>Formato de apps</b></div><span class="val">.mzp</span></div>' +
             '<div class="list-row"><div class="grow"><b>Ambiente de testes</b></div><span class="val">QEMU ARM64 virt</span></div></div>';
+        },
+        /* Vistas mínimas (protótipo v33): os apps novos da suíte v0.3 e os
+           existentes sem vista. O launcher é o entregável aqui — cada app
+           abre com o seu resumo da spec (docs/NATIVE_APPS.md v0.3) e a
+           interface completa chega com os apps nativos do Andar 6. */
+        contatos: function () {
+          return '<div class="card raised"><h4>Contatos</h4><p>Agenda do Maze — integrada ao Telefone e às Mensagens. Os contatos ficam só neste aparelho.</p>' +
+            '<div class="list-row"><div class="grow"><b>Contatos salvos</b></div><span class="val">3</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Grupos</b></div><span class="val">Família · Trabalho</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: a agenda completa chega com os apps nativos do Andar 6.</p>';
+        },
+        calendario: function () {
+          return '<div class="card raised"><h4>Calendário</h4><p>Eventos e lembretes, integrado às Notas e ao widget de pilha da tela inicial.</p>' +
+            '<div class="list-row"><div class="grow"><b>Hoje</b></div><span class="val">3 eventos</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Próximo</b></div><span class="val">13:00 — Turno MOBI PHONE</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: o calendário completo chega com os apps nativos do Andar 6.</p>';
+        },
+        email: function () {
+          return '<div class="card raised"><h4>E-mail</h4><p>Mail — com recursos de privacidade. As mensagens ficam só neste aparelho.</p>' +
+            '<div class="list-row"><div class="grow"><b>Caixa de entrada</b></div><span class="val">3 não lidas</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Conta</b></div><span class="val">local · sem servidor</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: o Mail completo chega com os apps nativos do Andar 6.</p>';
+        },
+        sysupdate: function () {
+          return '<div class="card raised"><h4>Atualização do sistema</h4><p>Verifica, baixa e prepara a atualização do firmware. A instalação é só pelo Maze Recovery, em slots A/B assinados.</p>' +
+            '<div class="list-row"><div class="grow"><b>Versão atual</b></div><span class="val">build 33</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Nova versão</b></div><span class="val">nenhuma</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: o preparo de update é simulado — a instalação real é Recovery-only.</p>';
+        },
+        navegador: function () {
+          return '<div class="card raised"><h4>Maze Browser</h4><p>Navegador próprio do Maze — sem Chrome, sem Google, sem WebView alheio.</p>' +
+            '<div class="list-row"><div class="grow"><b>Extensões</b></div><span class="val">compatível</span></div>' +
+            '<div class="list-row"><div class="grow"><b>VPN</b></div><span class="val">integrada</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Modo privativo</b></div><span class="val">com senha</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Multi-abas · adblocker</b></div><span class="val">nativo</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: a navegação completa chega com os apps nativos do Andar 6.</p>';
+        },
+        senhas: function () {
+          return '<div class="card raised"><h4>Senhas</h4><p>Gerenciador de credenciais do Maze Security — a rota única para tudo que é sensível.</p>' +
+            '<div class="list-row"><div class="grow"><b>Passkeys</b></div><span class="val">FIDO2 / WebAuthn</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Senhas salvas</b></div><span class="val">em /secure</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Códigos de acesso</b></div><span class="val">TOTP</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: o cofre de credenciais real é o módulo Maze Security (Andar 4, passo 4.5).</p>';
+        },
+        jogos: function () {
+          return '<div class="card raised"><h4>Game Suit</h4><p>Central de jogos do Maze — biblioteca, progresso e partidas no aparelho.</p>' +
+            '<div class="list-row"><div class="grow"><b>Jogos instalados</b></div><span class="val">0</span></div></div>' +
+            '<p class="kbd-hint">Protótipo: a central completa chega com os apps nativos do Andar 6.</p>';
+        },
+        carteira: function () {
+          return '<div class="card raised"><h4>Maze Wallet</h4><p>Cartões, NFC, documentos, tickets, criptomoedas e fidelidade — pagamentos só com a concessão do kernel pela rota do Maze Security.</p>' +
+            '<div class="list-row"><div class="grow"><b>Cartões</b></div><span class="val">nenhum</span></div>' +
+            '<div class="list-row"><div class="grow"><b>NFC</b></div><span class="val">aguarda a HAL de NFC</span></div></div>' +
+            '<p class="kbd-hint">Pagamentos por NFC dependem da HAL de NFC — lacuna total do firmware hoje.</p>';
+        },
+        cofre: function () {
+          return '<div class="card raised"><h4>Maze Vault</h4><p>Container seguro em sandbox de baixo nível, protegido pelo Maze Security — para mídias, documentos, arquivos e cópias isoladas de apps.</p>' +
+            '<div class="list-row"><div class="grow"><b>Estado</b></div><span class="val">desativado</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Ativar em</b></div><span class="val">Ajustes › Privacidade</span></div></div>' +
+            '<p class="kbd-hint">O Cofre não tem ícone no launcher por especificação — esta vista existe só para conferência.</p>';
+        },
+        teclado: function () {
+          return '<div class="card raised"><h4>Maze Keyboard</h4><p>Teclado nativo do Maze — componente do sistema, não app de tela.</p>' +
+            '<div class="list-row"><div class="grow"><b>Layout</b></div><span class="val">QWERTY pt-BR</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Modo seguro</b></div><span class="val">paleta neutra p/ senhas</span></div></div>' +
+            '<p class="kbd-hint">Configure em Ajustes › Teclado. O bloqueio do teclado Android no protótipo segue parado.</p>';
+        },
+        saude: function () {
+          return '<div class="card raised"><h4>Saúde do dispositivo</h4><p>App oculta, sem ícone no launcher: abre só pelo discador.</p>' +
+            '<div class="list-row"><div class="grow"><b>Abrir pelo discador</b></div><span class="val">*#6293#</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Conteúdo</b></div><span class="val">hardware · bateria · testes · falhas</span></div></div>' +
+            '<p class="kbd-hint">Esta vista existe só para conferência — no sistema, a Saúde abre pelo código do discador.</p>';
+        },
+        radio: function () {
+          return '<div class="card raised"><h4>Rádio FM</h4><p>Rádio FM do Maze — desinstalável, disponível na Maze Store.</p>' +
+            '<div class="list-row"><div class="grow"><b>Sintonizador</b></div><span class="val">não detectado</span></div></div>' +
+            '<p class="kbd-hint">Sem sintonizador FM no aparelho, o app não aparece. Protótipo: o rádio completo chega no Andar 6.</p>';
+        },
+        ferramentas: function () {
+          return '<div class="card raised"><h4>Maze Tools</h4><p>Ferramentas do Maze — bússola, nível, régua e conversor de medidas num só app.</p>' +
+            '<div class="list-row"><div class="grow"><b>Bússola</b></div><span class="val">aguarda sensores</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Nível · régua · conversor</b></div><span class="val">disponíveis</span></div></div>' +
+            '<p class="kbd-hint">Bússola e nível dependem de sensores — lacuna total do firmware hoje; sem sensor, não aparecem.</p>';
         }
       };
 
@@ -5991,7 +6149,7 @@
           '<div class="card raised"><h4>Atualização do sistema</h4>' +
           row("i-flip", "Verificar atualização", "busca a versão mais recente publicada e aplica sem desinstalar", '<button class="mini-btn raised-sm" id="sysSetUpdate">Verificar atualização</button>') +
           row("i-download", "Atualização do sistema", "versão atual, nova versão, download e instalação pelo Recovery", '<button class="mini-btn raised-sm" id="setSysUpdateRow">Abrir</button>') +
-          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 32 · 1080×2400 (20:9)</span></div></div></div>' +
+          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 33 · 1080×2400 (20:9)</span></div></div></div>' +
           '<div class="card raised"><h4>Sistema</h4>' +
           row("i-gear", "Sobre o Maze OS", "Fase 0 · kernel Linux 6.12 LTS ARM64", '<span class="val">Detalhes</span>') +
           row("i-box", "HAL de hardware", "Qualcomm · Exynos · MediaTek · Kirin · UNISOC", '<span class="val">5 famílias</span>') +
