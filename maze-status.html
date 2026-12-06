@@ -212,7 +212,7 @@
       #widget-view .w-sub{font-size:12px;color:var(--muted);font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #widget-view .w-pill{background:var(--amber);color:#231800;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;text-transform:uppercase}
       #widget-view .w-track{height:7px;background:var(--ring-track);flex:none}
-      #widget-view .w-fill{height:100%;width:69%;background:var(--blue)}
+      #widget-view .w-fill{height:100%;width:77%;background:var(--blue)}
       #widget-view .w-sub.long{display:none}
       #widget-view .w-sub.short{display:none}
       html[data-hatch-size="small"] #widget-view .w-sub.full{display:none}
@@ -234,11 +234,11 @@
         Maze
         <span class="w-pill">Pausado</span>
       </div>
-      <div class="w-pct">69%</div>
+      <div class="w-pct">77%</div>
       <div class="w-track"><div class="w-fill"></div></div>
-      <div class="w-sub full">9 de 13 marcos concluídos</div>
-      <div class="w-sub short">9/13 marcos</div>
-      <div class="w-sub long">Kernel build #14 congelado · USB 2.4 ✓<br />Diagnóstico e2e PASS · Andar 3 — passo 3.2 ✓</div>
+      <div class="w-sub full">10 de 13 marcos concluídos</div>
+      <div class="w-sub short">10/13 marcos</div>
+      <div class="w-sub long">Kernel build #19 congelado · Andar 3 concluído ✓<br />Sandbox + IPC + piloto Kotlin · Fase 3 19 PASS</div>
     </section>
 
     <!-- ======================= APP ======================= -->
@@ -272,11 +272,11 @@
 
         <div class="paused-note rise d1" role="note">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="4.5" height="14" fill="#F5AD38"/><rect x="14.5" y="5" width="4.5" height="14" fill="#F5AD38"/></svg>
-          <p><strong>Andar 0 concluído</strong> — baseline re-congelada na <strong>build #14</strong> (USB + pstore): portão da Fase 3 com 19 PASS, estabilidade PASS (5 boots + 3 reboots + instalador), reprodutibilidade byte-identical (SHA256 43b105e0…) e auditoria do defconfig com 80 opções e 0 divergências. A build #12 segue preservada. O <strong>Andar 1 (base nativa)</strong> foi concluído: maze-init v1.0, daemons próprios, Ed25519, DNS + DHCP e SQLite, com o portão da Fase 3 aprovado de novo. O <strong>Andar 2 (HAL)</strong> também foi concluído: 30 contratos HAL, plugins virtio, Mesa + DRM/KMS + PipeWire — e o passo <strong>2.4 (USB) foi concluído</strong>: o guest enumerou o storage USB do QEMU (GET_DESCRIPTOR + bulk BOT INQUIRY, fornecedor “QEMU”, /dev/sda presente), com desligamento limpo e 0 panic. <strong>Diagnóstico de crashes concluído</strong> — crashd, arquivos maze-crash .ini, marcador de boot e hooks de erro na HAL provados (host 75 checks PASS, guest #14 PASS); o teste de ponta a ponta <strong>PASS</strong>: pânico real → pstore → crashd, com 8 checks OK. <strong>Saúde do dispositivo</strong> — partes dos Andares 0–2 concluídas (leitores de dados provados no host e no guest; 2 lacunas registradas: kernel sem CPU_FREQ/THERMAL/POWER_SUPPLY e HAL de energia sem ciclos). O <strong>Andar 3 (Shadow Runtime)</strong> começou: a especificação do passo 3.1 está pronta (SHADOW_RUNTIME.md + KOTLIN_BASE.md) e o <strong>Kotlin foi fixado na versão 2.5.0</strong>; o loader .mzp (3.2) foi concluído: implementado em C (maze-loader), com L1–L10 PASS no kernel #14 e o portão da Fase 3 aprovado de novo (19 PASS). Próximos: 3.3 sandbox, 3.4 IPC/lifecycle/memória e 3.5 piloto Kotlin.</p>
+          <p><strong>Andar 0 concluído</strong> — baseline re-congelada na <strong>build #19</strong> (USB + pstore + LSM maze): portão da Fase 3 com 19 PASS, estabilidade PASS (5 boots + 3 reboots + instalador), reprodutibilidade byte-identical (SHA256 2ea305a7…) e auditoria do defconfig com 82 opções e 0 divergências. A build #14 segue preservada. O <strong>Andar 1 (base nativa)</strong> foi concluído: maze-init v1.0, daemons próprios, Ed25519, DNS + DHCP e SQLite, com o portão da Fase 3 aprovado de novo. O <strong>Andar 2 (HAL)</strong> também foi concluído: 30 contratos HAL, plugins virtio, Mesa + DRM/KMS + PipeWire — e o passo <strong>2.4 (USB) foi concluído</strong>: o guest enumerou o storage USB do QEMU (GET_DESCRIPTOR + bulk BOT INQUIRY, fornecedor “QEMU”, /dev/sda presente), com desligamento limpo e 0 panic. <strong>Diagnóstico de crashes concluído</strong> — crashd, arquivos maze-crash .ini, marcador de boot e hooks de erro na HAL provados (host 75 checks PASS, guest #14 PASS); o teste de ponta a ponta <strong>PASS</strong>: pânico real → pstore → crashd, com 8 checks OK. <strong>Saúde do dispositivo</strong> — partes dos Andares 0–2 concluídas (leitores de dados provados no host e no guest; 2 lacunas registradas: kernel sem CPU_FREQ/THERMAL/POWER_SUPPLY e HAL de energia sem ciclos). O <strong>Andar 3 (Shadow Runtime)</strong> foi concluído em 6 de dezembro de 2026 sobre o kernel #19: sandbox (3.3) com seccomp default-deny (198 syscalls) + Landlock, IPC + lifecycle + memória (3.4) com maze-runtimed, e o piloto Kotlin (3.5) medido — binário 2,12× OK, RSS 6,29× TRIP (investigado, não é falha pela spec), GC p99 2,613 ms OK; portão da Fase 3 aprovado de novo (19 PASS) em cada passo. Decisões abertas (§10): Gradle, sysroot, guardrails, memória, migração e Kotlin em serviços privilegiados — migração só por ordem dele.</p>
         </div>
 
         <div class="simple-hero rise d2">
-          <div class="ring-box" role="img" aria-label="Desenvolvimento geral: 69 por cento, 9 de 13 marcos concluídos">
+          <div class="ring-box" role="img" aria-label="Desenvolvimento geral: 77 por cento, 10 de 13 marcos concluídos">
             <svg width="208" height="208" viewBox="0 0 208 208">
               <circle cx="104" cy="104" r="88" fill="none" stroke="var(--ring-track)" stroke-width="14"/>
               <circle id="ring" cx="104" cy="104" r="88" fill="none" stroke="#008FEC" stroke-width="14"
@@ -284,11 +284,11 @@
             </svg>
             <div class="ring-num"><b><span id="pct">0</span>%</b><span class="ring-label">desenvolvimento geral</span></div>
           </div>
-          <p class="marcos-line">9 de 13 marcos concluídos <span>· protótipo completo, Andar 2 concluído</span></p>
+          <p class="marcos-line">10 de 13 marcos concluídos <span>· protótipo completo, Andar 3 concluído</span></p>
           <div class="hero-facts">
-            <div class="fact"><b>Build #14</b><span>kernel congelado · USB + pstore</span></div>
+            <div class="fact"><b>Build #19</b><span>kernel congelado · USB + pstore + LSM</span></div>
             <div class="fact"><b>QEMU PASS</b><span>boot do protótipo validado</span></div>
-            <div class="fact"><b>Andar 2</b><span>concluído · 2026-12-05</span></div>
+            <div class="fact"><b>Andar 3</b><span>concluído · 2026-12-06</span></div>
           </div>
         </div>
 
@@ -310,25 +310,25 @@
 
         <article class="now-card rise d4" aria-labelledby="h-next">
           <div class="now-head">
-            <h2 id="h-next">Andar 3 — Shadow Runtime em andamento</h2>
-            <span class="now-tag wait">Em andamento</span>
+            <h2 id="h-next">Andar 3 — Shadow Runtime concluído</h2>
+            <span class="now-tag done">Concluído</span>
           </div>
-          <p style="margin-bottom:0">A especificação do passo 3.1 está pronta (SHADOW_RUNTIME.md + KOTLIN_BASE.md) e o Kotlin foi fixado na versão 2.5.0. O loader .mzp (passo 3.2) foi concluído: maze-loader em C — verificação em 6 passos, assinatura Ed25519, install com os mesmos homes/registries/uids do maze-install-app e re-verificação no launch. L1–L10 PASS no kernel #14; portão da Fase 3 aprovado de novo (19 PASS). Próximos: 3.3 sandbox, 3.4 IPC/lifecycle/memória, 3.5 piloto Kotlin.</p>
+          <p style="margin-bottom:0">Concluído em 6 de dezembro de 2026 sobre o kernel #19 (SHA256 2ea305a7…): sandbox (3.3) — seccomp default-deny com 198 syscalls permitidas, Landlock, maze-sandbox-exec e probe .mzp, "RESULTADO: FLOOR 3 PASSO 3.3 PASS (S1-S10)"; IPC + lifecycle + memória (3.4) — maze-runtimed + maze.runtime.v1, identidade por SO_PEERCRED, RLIMIT_AS do manifesto (padrões 256/512 MB propostos, pendentes de confirmação), "RESULTADO: FLOOR 3 PASSO 3.4 PASS (I1-I10)"; piloto Kotlin (3.5) — Kotlin 2.5.0, JDK 17.0.21.1, Gradle 9.8.1, LLVM 21.1.0, Calculadora Kotlin Native linuxArm64 (1.531.618 B .mzp), "RESULTADO: FLOOR 3 PASSO 3.5 PILOT MEASURED". Portão da Fase 3 aprovado de novo (19 PASS, 0 FAIL) em cada passo. RSS 6,29× TRIP (limite 3×) investigado: custo fixo de startup do runtime, ~1% do limite de 512 MB — INVESTIGATE, não falha, pela spec §5.3.</p>
         </article>
 
-        <div class="mini-tower rise d5" aria-label="Torre de construção: andar 0 concluído, andar 1 concluído, andar 2 concluído">
+        <div class="mini-tower rise d5" aria-label="Torre de construção: andar 0 concluído, andar 1 concluído, andar 2 concluído, andar 3 concluído">
           <h2>Torre de construção</h2>
           <div class="mt-row">
             <div class="mt-floor done"><div class="mt-block">0</div><span>Fundação</span></div>
             <div class="mt-floor done"><div class="mt-block">1</div><span>Base nativa</span></div>
             <div class="mt-floor done"><div class="mt-block">2</div><span>HAL</span></div>
-            <div class="mt-floor next"><div class="mt-block">3</div><span>Runtime</span></div>
+            <div class="mt-floor done"><div class="mt-block">3</div><span>Runtime</span></div>
             <div class="mt-floor"><div class="mt-block">3</div><span>Runtime</span></div>
-            <div class="mt-floor"><div class="mt-block">4</div><span>Serviços</span></div>
+            <div class="mt-floor next"><div class="mt-block">4</div><span>Serviços</span></div>
             <div class="mt-floor"><div class="mt-block">5</div><span>Apps</span></div>
             <div class="mt-floor"><div class="mt-block">6</div><span>Release</span></div>
           </div>
-          <p>Andar 0 concluído · Andar 1 concluído · Andar 2 concluído · nada sobe sobre andar que falhou</p>
+          <p>Andar 0 concluído · Andar 1 concluído · Andar 2 concluído · Andar 3 concluído · nada sobe sobre andar que falhou</p>
         </div>
 
         <button type="button" class="cta-advanced" id="cta-advanced">
@@ -342,7 +342,7 @@
 
         <div class="paused-note" role="note" style="margin-top:16px">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="4.5" height="14" fill="#F5AD38"/><rect x="14.5" y="5" width="4.5" height="14" fill="#F5AD38"/></svg>
-          <p><strong>Andar 0 concluído. Andar 1 concluído em 5 de dezembro de 2026. Andar 2 concluído em 5 de dezembro de 2026 — incluindo o passo 2.4 (USB).</strong> A HAL está pronta: 30 contratos (câmera, sensores, áudio, NFC, USB + 25 extensões — GPU, NPU, DSP, ISP, vídeo, microSD, tela, toque, biometria, Wi-Fi, Bluetooth, UWB, GNSS, FM, IR, vibração, gatilhos, energia, térmico, cooler, caneta, elemento seguro, LED, dobradiça, acessórios), plugins virtio no emulador e Mesa + DRM/KMS + PipeWire provados. O USB foi provado no guest: enumeração do storage do QEMU, GET_DESCRIPTOR + bulk BOT INQUIRY e /dev/sda presente via usb-storage, com 0 panic. <strong>Baseline re-congelada na build #14</strong> (USB + pstore): portão da Fase 3 com 19 PASS, estabilidade PASS, reprodutibilidade byte-identical (SHA256 43b105e0…) e auditoria do defconfig com 80 opções e 0 divergências; a build #12 segue preservada. <strong>Diagnóstico de crashes concluído</strong>, com o teste de ponta a ponta PASS (pânico real → pstore → crashd, 8 checks OK). O <strong>Andar 3 (Shadow Runtime)</strong> começou: especificação do passo 3.1 pronta, Kotlin 2.5.0 fixado, e o loader .mzp (3.2) foi concluído (L1–L10 PASS no kernel #14; portão da Fase 3 aprovado de novo, 19 PASS). Os demais trabalhos parados em <strong>4 de dezembro de 2026, às 21:03</strong> seguem aguardando a sua liberação.</p>
+          <p><strong>Andar 0 concluído. Andar 1 concluído em 5 de dezembro de 2026. Andar 2 concluído em 5 de dezembro de 2026 — incluindo o passo 2.4 (USB). Andar 3 concluído em 6 de dezembro de 2026.</strong> A HAL está pronta: 30 contratos (câmera, sensores, áudio, NFC, USB + 25 extensões — GPU, NPU, DSP, ISP, vídeo, microSD, tela, toque, biometria, Wi-Fi, Bluetooth, UWB, GNSS, FM, IR, vibração, gatilhos, energia, térmico, cooler, caneta, elemento seguro, LED, dobradiça, acessórios), plugins virtio no emulador e Mesa + DRM/KMS + PipeWire provados. O USB foi provado no guest: enumeração do storage do QEMU, GET_DESCRIPTOR + bulk BOT INQUIRY e /dev/sda presente via usb-storage, com 0 panic. <strong>Baseline re-congelada na build #19</strong> (USB + pstore + LSM maze): portão da Fase 3 com 19 PASS, estabilidade PASS, reprodutibilidade byte-identical (SHA256 2ea305a7…) e auditoria do defconfig com 82 opções e 0 divergências; a build #14 segue preservada. <strong>Diagnóstico de crashes concluído</strong>, com o teste de ponta a ponta PASS (pânico real → pstore → crashd, 8 checks OK). O <strong>Andar 3 (Shadow Runtime)</strong> foi concluído em 6 de dezembro de 2026 sobre o kernel #19: sandbox (3.3), IPC + lifecycle + memória (3.4) e piloto Kotlin (3.5) medido; portão da Fase 3 aprovado de novo (19 PASS) em cada passo. Os demais trabalhos parados em <strong>4 de dezembro de 2026, às 21:03</strong> seguem aguardando a sua liberação.</p>
         </div>
 
         <!-- BARS -->
@@ -354,7 +354,7 @@
               <div class="track"><div class="fill g" data-w="100" style="width:100%"></div></div>
             </div>
             <div class="bar-row">
-              <div class="bar-top"><label>Kernel estável<small>build #14 · USB + pstore · Fase 3 com 19 PASS · reprodutibilidade byte-identical</small></label><output>100%</output></div>
+              <div class="bar-top"><label>Kernel estável<small>build #19 · USB + pstore + LSM · Fase 3 com 19 PASS · reprodutibilidade byte-identical</small></label><output>100%</output></div>
               <div class="track"><div class="fill g" data-w="100" style="width:100%"></div></div>
             </div>
             <div class="bar-row">
@@ -370,8 +370,8 @@
               <div class="track"><div class="fill a" data-w="71" style="width:71%"></div></div>
             </div>
             <div class="bar-row">
-              <div class="bar-top"><label>Reconstrução em torre<small>Andar 0 concluído · Andar 1 (base nativa) concluído · Andar 2 (HAL) concluído</small></label><output>3/7 andares · 43%</output></div>
-              <div class="track"><div class="fill" data-w="43" style="width:43%"></div></div>
+              <div class="bar-top"><label>Reconstrução em torre<small>Andar 0 concluído · Andar 1 (base nativa) concluído · Andar 2 (HAL) concluído · Andar 3 (Shadow Runtime) concluído</small></label><output>4/7 andares · 57%</output></div>
+              <div class="track"><div class="fill" data-w="57" style="width:57%"></div></div>
             </div>
             <div class="bar-row">
               <div class="bar-top"><label>Porte para o Moto G52<small>aparelho definido, em mãos · porte não iniciado</small></label><output>0%</output></div>
@@ -382,19 +382,19 @@
 
         <!-- CHECKLIST -->
         <section aria-labelledby="h-marcos">
-          <div class="sec-head"><h2 id="h-marcos">Marcos principais</h2><span>é daqui que saem os 69%</span></div>
+          <div class="sec-head"><h2 id="h-marcos">Marcos principais</h2><span>é daqui que saem os 77%</span></div>
           <div class="checks">
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Fases 0–3 do protótipo</b><span>Kernel, init, launcher, HAL virtio, IPC v1, Permission Manager, Sandbox, Crypto Vault, rede/firewall e SDK v0.1.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Kernel — baseline anterior na build #10</b><span>Baseline do Andar 0 antes do passo 0.4, preservada depois do re-congelamento na build #12.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Suíte nativa completa no emulador</b><span>14 apps: Telefone, Mensagens, Câmera, Calendário, Notas, Gravador, Arquivos, Maze Store, Música, Relógio, Email, Calculadora, Atualização do sistema e Configurações.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Base legal e documentação</b><span>Apache 2.0 com copyright NSC Studios, inventário em LICENSES.md, plano de reconstrução e plano em torre escritos.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Chave de assinatura com backup</b><span>Backup da chave da build #10 salvo no MEGA, na pasta “Maze”.</span></div></div>
-            <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>v33 publicada</b><span>Nova seção "Apps" com o Maze Homescreen rodando de forma interativa (28 apps, widgets Data e Foco, dock, busca, Espaço Maze, menu de toque longo, Ajustes e grade de apps). Playwright 31/31 PASS; publicado no GitHub Pages (head 77a64193), verificado ao vivo.</span></div></div>
+            <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>v34 publicada</b><span>Rota Apps no topo da tela inicial (Status / Interface / Apps): os 28 apps da suíte listados separadamente, um por um, cada um com a referência do desenho do Figma; Maze Homescreen abre o launcher funcionando. Playwright 21/21 na suíte nova + 31/31 na regressão v33; publicado no GitHub Pages (head 39e303a0), verificado ao vivo.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Passo 0.4 concluído — baseline re-congelada na build #12</b><span>Landlock + IMA/EVM habilitados no defconfig, com auditoria de 70 opções e 0 divergências. Nova baseline: Linux 6.12.117 #12, 12.577.280 bytes, SHA256 5fe61899… — Fase 3 com 19 PASS, estabilidade 5/5 boots e 3/3 reboots, varredura zerada e reprodutibilidade byte-identical. É este passo que fecha o Andar 0.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Andar 1 — base nativa (concluído em 2026-12-05)</b><span>1.1 maze-init v1.0 · 1.2 daemons próprios (logd, healthd, storaged) · 1.3 Ed25519 via libsodium · 1.4 resolver DNS + cliente DHCP · 1.5 SQLite 3.54.1. Portão da Fase 3 aprovado de novo sobre o kernel #12.</span></div></div>
             <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Andar 2 — HAL (concluído em 2026-12-05)</b><span>30 contratos HAL, plugins virtio, Mesa + DRM/KMS + PipeWire provados. Passo 2.4 concluído: guest enumerou o storage USB do QEMU (GET_DESCRIPTOR + bulk BOT INQUIRY, /dev/sda presente), com 0 panic. Portão da Fase 3 aprovado de novo.</span></div></div>
-            <div class="check"><div class="box">10</div><div><b>Shadow Runtime real</b><span>Loader .mzp (3.2) implementado: maze-loader em C (ZIP in-process + zlib, SHA-256 + Ed25519, validação do manifesto, install com os mesmos homes/registries/uids do maze-install-app, re-verificação no launch, auditoria). L1–L10 PASS no kernel #14; portão da Fase 3 aprovado de novo (19 PASS). Próximos: 3.3 sandbox, 3.4 IPC/lifecycle/memória, 3.5 piloto Kotlin.</span></div></div>
-            <div class="check"><div class="box">11</div><div><b>Serviços e Maze Security no código</b><span>O desenho nas 6 camadas está pronto; a rota real no kernel está sendo implementada — ordenada em 2026-12-04, trabalho iniciado em 2026-12-05 a partir da fundação (rota no kernel → base → HAL → runtime). O kernel segue congelado na build #14 até uma build nova passar no portão completo.</span></div></div>
+            <div class="check ok"><div class="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg></div><div><b>Shadow Runtime real — Andar 3 concluído (2026-12-06)</b><span>3.3 sandbox DONE: seccomp default-deny (198 syscalls), Landlock, maze-sandbox-exec, probe .mzp — "RESULTADO: FLOOR 3 PASSO 3.3 PASS (S1-S10)". 3.4 IPC + lifecycle + memória DONE: maze-runtimed + maze.runtime.v1, identidade por SO_PEERCRED, RLIMIT_AS do manifesto (padrões 256/512 MB propostos, pendentes de confirmação) — "RESULTADO: FLOOR 3 PASSO 3.4 PASS (I1-I10)". 3.5 piloto Kotlin MEDIDO (não é pass/fail): Kotlin 2.5.0, JDK 17.0.21.1, Gradle 9.8.1, LLVM 21.1.0; Calculadora Kotlin Native linuxArm64 (1.531.618 B .mzp) — "RESULTADO: FLOOR 3 PASSO 3.5 PILOT MEASURED (C vs Kotlin, 3 runs each)"; binário 2,12× OK (limite 10×), RSS 6,29× TRIP (limite 3×) — investigado: custo fixo de startup, estável, ~1% do limite de 512 MB, INVESTIGATE não falha (§5.3); GC p99 2,613 ms OK (limite 100 ms); launch 88,3/108 ms vs C 54,7/55 ms. Cada passo re-rodou o portão da Fase 3 (19 PASS, 0 FAIL) no kernel #19 congelado (SHA 2ea305a7…). Decisões abertas (§10): Gradle, sysroot, guardrails, memória, migração, Kotlin em serviços privilegiados — migração só por ordem dele.</span></div></div>
+            <div class="check"><div class="box">11</div><div><b>Serviços e Maze Security no código</b><span>C1 (kernel, Andar 0) REDESENHADO (v0.2) e baseline RE-CONGELADA na build #19 (13.246.976 bytes, SHA256 2ea305a7…, banner #19 SMP Sun Dec 6 04:23:41 UTC 2026): todos os portões passam — guest “MAZE-SECURITY-GUEST PASS (kernel #19)” (23 checks OK, hook disparou: ptrace negado uid=65534, zero RCU stall/panic); Fase 3 19 PASS; estabilidade PASS (5 boots + 3 reboots + instalador); reprodutibilidade byte-idêntica; defconfig 82 opções, 0 divergências. O redesenho: o LSM audita o que o framework deixa ver; negações pré-emptadas pelo DAC/clássico são auditadas em userspace no log de auditoria encadeado do C2 (/secure/audit.log, AUDIT2); maze_file_open() agora descobre o mount /secure antes do desvio para root; mais três correções (probe dumpable, deadlock de ptrace via task->comm sem lock, contagem LSM 5→6 para o EVM registrar de fato — a baseline #14 congelada carregava um DEFEITO SILENCIOSO de EVM desde 2026-12-04: o EVM parecia inicializado mas não verificava nada; corrigido na #19). #14 anterior preservada intacta (out/Image-maze-build14, SHA b1b8ac52…). Verificado em 2026-12-06 13:13: out/Image-maze guarda a #19 (SHA256 2ea305a7…, idêntico a out/Image-maze-build19) — a ressalva anterior sobre a #14 estava desatualizada. Próxima build será a #21 (.version lê 20). C2 (base, Andar 1) CONCLUÍDO e verificado (Vault v2, AEAD, Argon2id, auditoria encadeada, “RESULTADO: MAZE SECURITY C2 PASS”). C3 (HAL) ▶️ INICIADO em 2026-12-06 13:12 (sequência contínua ordenada: C3 → C4 → build #21); C4 (runtime) só com o protocolo do portão definido; contratos C5/C6 prontos (MAZE_SECURITY_SERVICE.md, MAZE_SECURITY_UI.md); implementação nos Andares 4/5.</span></div></div>
             <div class="check part"><div class="box">12</div><div><b>Apps nativos .mzp completos</b><span>Faltam os pacotes de Atualização do sistema, Galeria e Contatos.</span></div></div>
             <div class="check"><div class="box">13</div><div><b>Porte bootável para o Moto G52 e release de uso diário</b><span>O device tree de referência (rhode) existe no LineageOS, mas o porte mainline está incompleto. Release: firmware genérico multi-SoC, pacote OTA do emulador hoje com ~26 MB.</span></div></div>
           </div>
@@ -404,12 +404,12 @@
         <section aria-labelledby="h-torre">
           <div class="sec-head"><h2 id="h-torre">Torre de construção</h2><span>nada sobe sobre andar que falhou</span></div>
           <div class="tower">
-            <article class="floor done"><div class="n">0</div><div><h3>Fundação</h3><p>Chão legal (Apache 2.0, CLA, marca) e baseline do kernel re-congelada na build #14 (USB + pstore). Build #12 preservada.</p></div><span class="tag done">Concluído</span></article>
+            <article class="floor done"><div class="n">0</div><div><h3>Fundação</h3><p>Chão legal (Apache 2.0, CLA, marca) e baseline do kernel re-congelada na build #19 (USB + pstore + LSM maze). Build #14 preservada.</p></div><span class="tag done">Concluído</span></article>
             <article class="floor done"><div class="n">1</div><div><h3>Base nativa</h3><p>Concluída em 5 de dezembro de 2026 sobre o kernel #12: 1.1 maze-init v1.0 · 1.2 daemons próprios · 1.3 Ed25519 · 1.4 DNS/DHCP · 1.5 SQLite. Portão da Fase 3 aprovado de novo.</p></div><span class="tag done">Concluído</span></article>
             <article class="floor done"><div class="n">2</div><div><h3>HAL v1.1</h3><p>Concluído em 5 de dezembro de 2026: 30 contratos, plugins virtio, Mesa + DRM/KMS + PipeWire. Passo 2.4 concluído (USB enumerado + transferência provada no kernel #14).</p></div><span class="tag done">Concluído</span></article>
-            <article class="floor next"><div class="n">3</div><div><h3>Shadow Runtime</h3><p>Loader .mzp (3.2) concluído: L1–L10 PASS no kernel #14; portão da Fase 3 aprovado de novo. Próximos: 3.3 sandbox, 3.4 IPC/lifecycle/memória, 3.5 piloto Kotlin.</p></div><span class="tag wait">Em andamento</span></article>
-            <article class="floor"><div class="n">3</div><div><h3>Shadow Runtime</h3><p>Runtime próprio do Maze. Loader .mzp (3.2) concluído (L1–L10 PASS); próximos: 3.3 sandbox, 3.4 IPC/lifecycle/memória, 3.5 piloto Kotlin.</p></div><span class="tag wait">Loader pronto</span></article>
-            <article class="floor"><div class="n">4</div><div><h3>Serviços</h3><p>Inclui o Maze Security em /system/security, com engine em /secure.</p></div><span class="tag wait">Aguardando</span></article>
+            <article class="floor done"><div class="n">3</div><div><h3>Shadow Runtime</h3><p>Concluído em 6 de dezembro de 2026 sobre o kernel #19: sandbox (3.3) PASS (S1-S10), IPC + lifecycle + memória (3.4) PASS (I1-I10) e piloto Kotlin (3.5) medido; portão da Fase 3 aprovado de novo (19 PASS) em cada passo.</p></div><span class="tag done">Concluído</span></article>
+            <article class="floor"><div class="n">3</div><div><h3>Shadow Runtime</h3><p>Runtime próprio do Maze. Andar 3 concluído: sandbox (3.3), IPC + lifecycle + memória (3.4) e piloto Kotlin (3.5) medido.</p></div><span class="tag done">Concluído</span></article>
+            <article class="floor next"><div class="n">4</div><div><h3>Serviços</h3><p>Inclui o Maze Security em /system/security, com engine em /secure.</p></div><span class="tag wait">Em andamento</span></article>
             <article class="floor"><div class="n">5</div><div><h3>Framework e apps</h3><p>Suíte pronta no emulador; faltam 3 pacotes .mzp nativos.</p></div><span class="tag wait">Parcial</span></article>
             <article class="floor"><div class="n">6</div><div><h3>Telhado — release</h3><p>Firmware para uso diário e canal de atualização OTA.</p></div><span class="tag wait">Aguardando</span></article>
           </div>
@@ -420,19 +420,19 @@
           <div class="sec-head"><h2 id="h-tech">Kernel e aparelho</h2></div>
           <div class="grid two">
             <article class="card">
-              <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="#008FEC"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#008FEC" stroke-width="2"/></svg>Kernel — build #14</h3>
-              <div class="kv"><span>Build</span><b class="mono">Linux 6.12.117 #14 SMP Sat Dec 5 20:35:00 UTC 2026</b></div>
+              <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" fill="#008FEC"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#008FEC" stroke-width="2"/></svg>Kernel — build #19</h3>
+              <div class="kv"><span>Build</span><b class="mono">Linux 6.12.117 #19 SMP Sun Dec 6 04:23:41 UTC 2026</b></div>
               <div class="kv"><span>Tamanho</span><b class="mono">13.246.976 bytes</b></div>
-              <div class="kv"><span>SHA256</span><b class="mono">b1b8ac52…</b></div>
+              <div class="kv"><span>SHA256</span><b class="mono">2ea305a7…</b></div>
               <div class="kv"><span>Base</span><b>Linux 6.12 · Debian 6.12.117 assinada</b></div>
               <div class="kv"><span>Segurança (0.4)</span><b>Landlock + IMA/EVM habilitados</b></div>
-              <div class="kv"><span>Defconfig (0.4)</span><b class="ok">80 opções · 0 divergências</b></div>
+              <div class="kv"><span>Defconfig (0.4)</span><b class="ok">82 opções · 0 divergências</b></div>
               <div class="kv"><span>Portão da Fase 3</span><b class="ok">19 PASS · varredura zerada</b></div>
               <div class="kv"><span>Reprodutibilidade</span><b class="ok">Byte-identical</b></div>
               <div class="kv"><span>Estabilidade</span><b class="ok">5/5 boots · 3/3 reboots</b></div>
               <div class="kv"><span>Init / SDK / IPC</span><b class="mono">maze-init v1.0.0 · SDK v0.1 · IPC v1</b></div>
-              <div class="kv"><span>Estado</span><b class="ok">Congelado · USB + pstore</b></div>
-              <p class="note">A build #12 segue preservada como baseline anterior (e a #10 também). Ressalvas: o IMA/EVM entrou só como mecanismo, sem política carregada — trabalho futuro; o módulo out-of-tree ainda imprime aviso de taint mesmo assinado. O contador de versão está em 15 — a próxima build será a #15, e a #13 nunca existe como banner.</p>
+              <div class="kv"><span>Estado</span><b class="ok">Congelado · USB + pstore + LSM</b></div>
+              <p class="note">A build #14 segue preservada como baseline anterior (e a #12 e a #10 também). A #19 corrige o DEFEITO SILENCIOSO de EVM da #14 (o EVM parecia inicializado mas não verificava nada; contagem LSM 5→6) e traz o LSM maze redesenhado (v0.2). Ressalvas: o IMA/EVM entrou só como mecanismo, sem política carregada — trabalho futuro; o módulo out-of-tree ainda imprime aviso de taint mesmo assinado. O contador de versão está em 20 — a próxima build será a #21.</p>
             </article>
 
             <article class="card">
@@ -471,7 +471,7 @@
           <div class="checks">
             <div class="check"><div class="box">·</div><div><b>Upload manual de binários</b><span>PNGs 192 / 512 / maskable / apple-touch e os 5 sons OGG (Tile, Duotone, Incoming/Upscalling, Alarm) ficaram fora do push.</span></div></div>
             <div class="check"><div class="box">·</div><div><b>Testes manuais</b><span>Gestos de Recentes, gaveta e biblioteca; biometria exigindo senha no primeiro desbloqueio pós-boot; comportamentos do launcher.</span></div></div>
-            <div class="check"><div class="box">·</div><div><b>Passos parados de 4 de dezembro</b><span>O 0.4 da estabilização, a especificação da base Kotlin (3.1) e o loader .mzp (3.2) foram concluídos em 5 de dezembro, com o Kotlin 2.5.0 fixado. Seguem parados: Recovery (4.4) e o bloqueio do teclado do Android (pós-6.2). O Maze Security (4.5) NÃO está parado — a implementação da rota inteira foi ordenada em 2026-12-04 e está em andamento desde 2026-12-05.</span></div></div>
+            <div class="check"><div class="box">·</div><div><b>Passos parados de 4 de dezembro</b><span>O 0.4 da estabilização, a especificação da base Kotlin (3.1) e o loader .mzp (3.2) foram concluídos em 5 de dezembro, com o Kotlin 2.5.0 fixado. Recovery (4.4) CONCLUÍDO em 2026-12-06. Segue parado: o bloqueio do teclado do Android (pós-6.2). O Maze Security (4.5) NÃO está parado — a implementação da rota inteira foi ordenada em 2026-12-04 e está em andamento desde 2026-12-05.</span></div></div>
             <div class="check"><div class="box">·</div><div><b>Tradução para inglês (US)</b><span>Passo 6.2 do plano: docs, código e strings da interface passam a ser forjados em en-US.</span></div></div>
             <div class="check"><div class="box">·</div><div><b>Renomear “Maze OS” → “Maze” nas strings</b><span>Docs, README e GOAL já foram renomeados; strings da UI, nome do artefato e identificadores ficam para a próxima rodada de build.</span></div></div>
           </div>
@@ -500,6 +500,10 @@
             <div class="tl-item"><div class="tl-date">05 DEZ</div><div><b>Licença, nome e plano definidos</b><span>Apache 2.0 (NSC Studios), nome oficial apenas “Maze”, inglês US daqui em diante e plano de construção em torre.</span></div></div>
             <div class="tl-item"><div class="tl-date">05 DEZ</div><div><b>Backup da chave e aparelho de referência</b><span>Chave de assinatura da build #10 salva no MEGA. Moto G52 (rhode) definido como aparelho de referência — o S20 foi descartado.</span></div></div>
             <div class="tl-item"><div class="tl-date">05 DEZ</div><div><b>PWA v33 publicada — Maze Homescreen no protótipo</b><span>Nova seção "Apps" no PWA com o launcher Maze Homescreen rodando de forma interativa: 28 apps em ordem de suíte, páginas com widgets Data (p.1) e Foco (p.2), dock, busca, Espaço Maze, menu de toque longo (Widgets, Planos de fundo, Atalhos, Ajustes), tela de Ajustes e grade de aplicativos. Playwright 31/31 PASS; publicado no GitHub Pages (head 77a64193), verificado ao vivo. Marco de protótipo — não muda os números da torre.</span></div></div>
+            <div class="tl-item"><div class="tl-date">05 DEZ</div><div><b>PWA v34 publicada — rota Apps no topo</b><span>Rota Apps no topo da tela inicial (Status / Interface / Apps): os 28 apps da suíte listados separadamente, um por um, cada um com a referência do desenho do Figma; Maze Homescreen abre o launcher funcionando. Playwright 21/21 na suíte nova + 31/31 na regressão v33; publicado no GitHub Pages (head 39e303a0), verificado ao vivo. Marco de protótipo — não muda os números da torre.</span></div></div>
+            <div class="tl-item"><div class="tl-date">05 DEZ</div><div><b>Maze Security: C2 concluído, portão do C1 falhou (build #16)</b><span>C2 (base, Andar 1) concluído e verificado: Vault v2 com AEAD, Argon2id, auditoria encadeada, autodefesa, varredura de /sandbox em 7 dias, verificadores de integridade e de atualização e cliente fail-closed; “RESULTADO: MAZE SECURITY C2 PASS”, portão da Fase 3 PASS de novo. C1 (kernel, Andar 0): portão FALHOU — build #16 (SHA256 c1fc3d40…) não virou baseline, porque os hooks LSM nunca disparam nos dois casos especificados (o framework roda os hooks depois das checagens clássicas) e maze_file_open() desvia para root antes de descobrir o mount /secure. Baseline segue congelada na #14; #16 preservada. C3 não iniciado (regra da torre); C4 aguardando Andar 3 e C1; contratos C5/C6 prontos. Próximo: redesenhar os dois hooks do C1, rebuild (#17) e re-rodar o portão completo. Marco de firmware — não muda os números da torre.</span></div></div>
+            <div class="tl-item"><div class="tl-date">06 DEZ</div><div><b>Maze Security: C1 redesenhado, baseline re-congelada na build #19</b><span>C1 (kernel, Andar 0) REDESENHADO (v0.2) e baseline RE-CONGELADA na build #19 (SHA256 2ea305a7…, banner #19 SMP Sun Dec 6 04:23:41 UTC 2026): guest “MAZE-SECURITY-GUEST PASS (kernel #19)” (23 checks OK, hook disparou: ptrace negado uid=65534, zero RCU stall/panic); Fase 3 19 PASS; estabilidade PASS (5 boots + 3 reboots + instalador); reprodutibilidade byte-idêntica; defconfig 82 opções, 0 divergências. O LSM audita o que o framework deixa ver; negações pré-emptadas pelo DAC/clássico vão para o log de auditoria encadeado do C2 (/secure/audit.log, AUDIT2); maze_file_open() descobre o mount /secure antes do desvio para root; corrigido ainda o DEFEITO SILENCIOSO de EVM da #14 (o EVM parecia inicializado mas não verificava nada; contagem LSM 5→6). #14 preservada intacta. Verificado em 2026-12-06 13:13: out/Image-maze guarda a #19 (SHA256 2ea305a7…). C3 (HAL) iniciado em 2026-12-06 13:12 — sequência contínua C3 → C4 → build #21. Próxima build: #21. C2 concluído; C3 iniciado 13:12; C4 só com o protocolo; contratos C5/C6 prontos. Marco de firmware — não muda os números da torre.</span></div></div>
+            <div class="tl-item"><div class="tl-date">06 DEZ</div><div><b>Andar 3 concluído (sandbox + IPC + piloto Kotlin)</b><span>3.3 sandbox DONE: seccomp default-deny (198 syscalls), Landlock, maze-sandbox-exec, probe .mzp — "RESULTADO: FLOOR 3 PASSO 3.3 PASS (S1-S10)". 3.4 IPC + lifecycle + memória DONE: maze-runtimed + maze.runtime.v1, identidade por SO_PEERCRED, RLIMIT_AS do manifesto (padrões 256/512 MB propostos, pendentes de confirmação) — "RESULTADO: FLOOR 3 PASSO 3.4 PASS (I1-I10)". 3.5 piloto Kotlin MEDIDO (não é pass/fail): Kotlin 2.5.0, JDK 17.0.21.1, Gradle 9.8.1, LLVM 21.1.0; Calculadora Kotlin Native linuxArm64 (1.531.618 B .mzp) — "RESULTADO: FLOOR 3 PASSO 3.5 PILOT MEASURED (C vs Kotlin, 3 runs each)"; binário 2,12× OK (limite 10×), RSS 6,29× TRIP (limite 3×) — investigado: custo fixo de startup, ~1% do limite de 512 MB, INVESTIGATE não falha (§5.3); GC p99 2,613 ms OK (limite 100 ms); launch 88,3/108 ms vs C 54,7/55 ms. Cada passo re-rodou o portão da Fase 3 (19 PASS, 0 FAIL) no kernel #19 congelado (SHA 2ea305a7…, agora instalado como out/Image-maze). Torre agora 4/7 andares. Decisões abertas (§10): Gradle, sysroot, guardrails, memória, migração, Kotlin em serviços privilegiados — migração só por ordem dele. Marco de firmware — torre 4/7.</span></div></div>
           </div>
         </section>
 
@@ -515,7 +519,7 @@
         <a href="./index.html?route=interface">‹ Interface</a>
       </nav>
       <footer>
-        Snapshot de 5 de dezembro de 2026 · Maze © NSC Studios · Apache 2.0
+        Snapshot de 6 de dezembro de 2026 · Maze © NSC Studios · Apache 2.0
       </footer>
     </main>
 
@@ -526,7 +530,7 @@
         /* ---------- ring count-up ---------- */
         var ring = document.getElementById("ring");
         var pct = document.getElementById("pct");
-        var target = 69, full = 552.92, endOffset = 171.41;
+        var target = 77, full = 552.92, endOffset = 127.17;
         if (ring && pct) {
           if (reduce) {
             ring.style.strokeDashoffset = endOffset;
