@@ -7,7 +7,7 @@
     <!-- Maze OS — protótipo de interface do sistema (uso interno de desenvolvimento/teste).
      O sistema não tem navegador nem canal web: esta página é só o protótipo visual,
      e o canal de atualização é o app Atualização do sistema, com instalação pelo Maze Recovery. -->
-    <meta name="maze-version" content="33" />
+    <meta name="maze-version" content="34" />
     <meta name="description" content="Maze OS — tela inicial por gestos e suíte nativa completa, em tela cheia." />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
@@ -1926,6 +1926,22 @@
       .lock-route { display: block; margin: 10px auto 0; border: 0; background: none; color: var(--ink-3); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 6px 10px; }
       .lock-route:focus-visible { outline: 2px solid var(--corp); outline-offset: 2px; }
 
+      /* ---------- Tela de Apps (v34): índice da suíte, rota de nível superior ----------
+         Lista os 28 apps da suíte v0.3 em ordem, um por linha, cada um com o
+         desenho do Figma que o cobre. Full flat, escala de cinza. */
+      .apps-route { position: absolute; inset: 0; z-index: 46; background: var(--bg); display: none; flex-direction: column; }
+      .apps-route.open { display: flex; animation: ov-in .28s ease; }
+      .apps-route-head { padding: calc(84px + var(--sat)) 20px 10px; display: flex; align-items: center; gap: 12px; }
+      .apps-back { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0 2px 3px 0; }
+      .apps-back:focus-visible { outline: 2px solid var(--corp); outline-offset: 2px; }
+      .apps-route-head h2 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: 20px; margin: 0; }
+      .apps-route-head p { margin: 1px 0 0; font-size: 12px; color: var(--ink-3); }
+      .apps-route-list { flex: 1; overflow-y: auto; scrollbar-width: none; padding: 4px 20px calc(24px + var(--sab)); }
+      .apps-row { cursor: pointer; }
+      .apps-row .apps-tile { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex: none; }
+      .apps-row .chev { color: var(--ink-3); font-size: 18px; flex: none; }
+      .apps-route-note { margin: 0; padding: 0 20px calc(18px + var(--sab)); font-size: 12px; color: var(--ink-3); text-align: center; }
+
       /* ---------- Desligamento: só o fundo do tema + rodinha ---------- */
       .shutdown-screen { position: absolute; inset: 0; z-index: 205; display: none; align-items: center; justify-content: center; background: var(--bg); }
       .shutdown-screen.show { display: flex; }
@@ -2626,8 +2642,19 @@
           <p class="route-sub">Escolha por onde começar</p>
           <button class="route-btn" id="routeStatusBtn"><b>Status</b><span>Andamento do desenvolvimento</span></button>
           <button class="route-btn primary" id="routeInterfaceBtn"><b>Interface</b><span>Tela de bloqueio e tela inicial</span></button>
+          <button class="route-btn" id="routeAppsBtn"><b>Apps</b><span>Os 28 apps da suíte, um por um</span></button>
           <p class="route-note">Você pode trocar de rota quando quiser.</p>
         </div>
+      </div>
+
+      <!-- ===== TELA DE APPS (v34): índice da suíte, rota de nível superior ===== -->
+      <div class="apps-route" id="appsRoute" role="dialog" aria-label="Apps">
+        <div class="apps-route-head">
+          <button class="apps-back" id="appsBackBtn" aria-label="Voltar à escolha de rota">‹</button>
+          <div><h2>Apps</h2><p>Suíte Maze · 28 apps · um por um, com base no Figma</p></div>
+        </div>
+        <div class="apps-route-list" id="appsRouteList"></div>
+        <p class="apps-route-note">Toque num app para abrir sua vista · Toque no Maze Homescreen para voltar ao launcher rodando</p>
       </div>
 
       <!-- ===== BOOT (v18): SÓ o labirinto animado, sem texto ===== -->
@@ -3504,34 +3531,34 @@
          com a rota especificada em cada vista. Extras do protótipo:
          Privacidade, Pacotes, Terminal (categoria Sistema). */
       var APPS = [
-        { id: "telefone", name: "Telefone", icon: "i-phone", cat: "suite" },
-        { id: "contatos", name: "Contatos", icon: "i-contacts", cat: "suite" },
-        { id: "mensagens", name: "Mensagens", icon: "i-chat", cat: "suite", badge: 2 },
-        { id: "navegador", name: "Navegador", icon: "i-browser", cat: "suite" },
-        { id: "camera", name: "Câmera", icon: "i-camera", cat: "suite" },
-        { id: "galeria", name: "Galeria", icon: "i-image", cat: "suite" },
-        { id: "musica", name: "Música", icon: "i-music", dark: true, cat: "suite" },
-        { id: "senhas", name: "Senhas", icon: "i-lock", cat: "suite" },
-        { id: "calendario", name: "Calendário", icon: "i-calendar", cat: "suite" },
-        { id: "notas", name: "Notas", icon: "i-note", cat: "suite" },
-        { id: "calc", name: "Calculadora", icon: "i-calc", cat: "suite" },
-        { id: "jogos", name: "Jogos", icon: "i-play", cat: "suite" },
-        { id: "relogio", name: "Relógio", icon: "i-clock", cat: "suite" },
-        { id: "homescreen", name: "Maze Homescreen", icon: "i-maze", cat: "suite" },
-        { id: "gravador", name: "Gravador", icon: "i-mic", dark: true, cat: "suite" },
-        { id: "carteira", name: "Carteira", icon: "i-wallet", cat: "suite" },
-        { id: "arquivos", name: "Explorador", icon: "i-folder", cat: "suite" },
-        { id: "email", name: "E-mail", icon: "i-mail", cat: "suite", badge: 3 },
-        { id: "ajustes", name: "Ajustes", icon: "i-gear", cat: "suite" },
-        { id: "loja", name: "Maze Store", icon: "i-store", cat: "suite" },
-        { id: "mapas", name: "Mapas", icon: "i-pin", cat: "suite" },
-        { id: "clima", name: "Clima", icon: "i-clima", cat: "suite" },
-        { id: "cofre", name: "Cofre", icon: "i-vault", cat: "suite" },
-        { id: "teclado", name: "Teclado", icon: "i-keyboard", cat: "suite" },
-        { id: "sysupdate", name: "Atualização do sistema", icon: "i-flip", cat: "suite" },
-        { id: "saude", name: "Saúde do dispositivo", icon: "i-health", cat: "suite" },
-        { id: "radio", name: "Rádio FM", icon: "i-radio", cat: "suite" },
-        { id: "ferramentas", name: "Ferramentas", icon: "i-tools", cat: "suite" },
+        { id: "telefone", name: "Telefone", icon: "i-phone", figma: "2.1", figmaNote: "Dialer + contacts", cat: "suite" },
+        { id: "contatos", name: "Contatos", icon: "i-contacts", figma: "2.2", figmaNote: "Contacts", cat: "suite" },
+        { id: "mensagens", name: "Mensagens", icon: "i-chat", figma: "2.3", figmaNote: "SMS / RCS / chat", cat: "suite", badge: 2 },
+        { id: "navegador", name: "Navegador", icon: "i-browser", figma: "2.4", figmaNote: "Maze Browser: extensions, VPN, private mode, multi-tab, adblocker", cat: "suite" },
+        { id: "camera", name: "Câmera", icon: "i-camera", figma: "2.5", figmaNote: "Fullscreen, mode carousel, zoom 0.5×/1×/2×/5×, tap-to-focus, Pro + Cinema + Live Photo + QR", cat: "suite" },
+        { id: "galeria", name: "Galeria", icon: "i-image", figma: "2.6", figmaNote: "One UI style: Fotos / Álbuns / Histórias / Menu; editor + HDR + Live Photo", cat: "suite" },
+        { id: "musica", name: "Música", icon: "i-music", dark: true, figma: "2.7", figmaNote: "Player + equalizer + tag editor + ringtone creator", cat: "suite" },
+        { id: "senhas", name: "Senhas", icon: "i-lock", figma: "2.8", figmaNote: "Passwords; Maze Security credential manager", cat: "suite" },
+        { id: "calendario", name: "Calendário", icon: "i-calendar", figma: "2.9", figmaNote: "", cat: "suite" },
+        { id: "notas", name: "Notas", icon: "i-note", figma: "2.10", figmaNote: "Keep: reminders, locked notes, events", cat: "suite" },
+        { id: "calc", name: "Calculadora", icon: "i-calc", figma: "2.11", figmaNote: "0 permissions; portrait pad + landscape scientific", cat: "suite" },
+        { id: "jogos", name: "Jogos", icon: "i-play", figma: "2.12", figmaNote: "Game Suit", cat: "suite" },
+        { id: "relogio", name: "Relógio", icon: "i-clock", figma: "2.13", figmaNote: "Alarm, stopwatch, timer, sleep, world time", cat: "suite" },
+        { id: "homescreen", name: "Maze Homescreen", icon: "i-maze", figma: "§1.3", figmaNote: "Launcher — dimensionamento 1080×2400", cat: "suite" },
+        { id: "gravador", name: "Gravador", icon: "i-mic", dark: true, figma: "2.14", figmaNote: "Voice recorder; interview + Hi-Fi modes", cat: "suite" },
+        { id: "carteira", name: "Carteira", icon: "i-wallet", figma: "2.15", figmaNote: "Maze Wallet: cards, NFC, documents, tickets, crypto, loyalty", cat: "suite" },
+        { id: "arquivos", name: "Explorador", icon: "i-folder", figma: "2.16", figmaNote: "File manager (ZIP/RAR, ISO mount); user area only", cat: "suite" },
+        { id: "email", name: "E-mail", icon: "i-mail", figma: "2.17", figmaNote: "Mail; privacy features", cat: "suite", badge: 3 },
+        { id: "ajustes", name: "Ajustes", icon: "i-gear", figma: "2.18", figmaNote: "All sectors as sub-screens: Launcher, Bloqueio de tela, Biometria, Sons, Segurança, Margens seguras, Conta Maze, etc.", cat: "suite" },
+        { id: "loja", name: "Maze Store", icon: "i-store", figma: "2.19", figmaNote: "Maze Store + NSC seal + quarantine; apps, media, themes", cat: "suite" },
+        { id: "mapas", name: "Mapas", icon: "i-pin", figma: "2.20", figmaNote: "Maze Maps: GPS + Pilot mode + live location sharing (provider TBD)", cat: "suite" },
+        { id: "clima", name: "Clima", icon: "i-clima", figma: "2.21", figmaNote: "Dynamic reactive theme per condition", cat: "suite" },
+        { id: "cofre", name: "Cofre", icon: "i-vault", figma: "2.22", figmaNote: "Maze Vault (hidden app, Settings › Privacy)", cat: "suite" },
+        { id: "teclado", name: "Teclado", icon: "i-keyboard", figma: "§1.12", figmaNote: "Teclado nativo QWERTY pt-BR", cat: "suite" },
+        { id: "sysupdate", name: "Atualização do sistema", icon: "i-flip", figma: "2.23", figmaNote: "Firmware update staging → Recovery", cat: "suite" },
+        { id: "saude", name: "Saúde do dispositivo", icon: "i-health", figma: "§4", figmaNote: "Saúde do dispositivo — 5 setores", cat: "suite" },
+        { id: "radio", name: "Rádio FM", icon: "i-radio", figma: "2.24", figmaNote: "Uninstallable; via Maze Store", cat: "suite" },
+        { id: "ferramentas", name: "Ferramentas", icon: "i-tools", figma: "2.25", figmaNote: "Maze Tools: compass, level, ruler, unit converter", cat: "suite" },
         { id: "privacidade", name: "Privacidade", icon: "i-shield", dark: true, cat: "sistema" },
         { id: "pacotes", name: "Pacotes", icon: "i-box", cat: "sistema" },
         { id: "terminal", name: "Terminal", icon: "i-term", dark: true, cat: "sistema" }
@@ -3827,7 +3854,7 @@
       }
 
       /* ---------- Overlays ---------- */
-      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay"), launcherPanel: $("#launcherPanelOverlay"), folderSheet: $("#folderSheetOverlay"), lpMenu: $("#lpMenuOverlay") };
+      var overlays = { drawer: $("#drawerOverlay"), search: $("#searchOverlay"), library: $("#libraryOverlay"), sheet: $("#sheetOverlay"), recents: $("#recentsOverlay"), launcherPanel: $("#launcherPanelOverlay"), folderSheet: $("#folderSheetOverlay"), lpMenu: $("#lpMenuOverlay"), apps: $("#appsRoute") };
       var appView = $("#appView");
       function anyOverlayOpen() { return Object.keys(overlays).some(function (k) { return overlays[k].classList.contains("open"); }) || appView.classList.contains("open"); }
       function openOverlay(k) { if (k === "drawer") { openDrawer("quick"); return; } if (k === "library" && launcher.appearance === "home-only") { toast("Aparência: apenas a tela inicial — todos os apps estão nas páginas", "gray"); return; } closeAll(true); overlays[k].classList.add("open"); if (k === "search") setTimeout(function () { $("#searchInput").focus(); }, 280); }
@@ -3845,6 +3872,7 @@
          recentes → biblioteca → aba inicial do app → launcher → página 1.
          Voltar NUNCA fecha um app nem libera RAM: só desfaz a camada atual. */
       function goBack() {
+        if (overlays.apps.classList.contains("open")) { exitApps(); return; }
         if (overlays.lpMenu.classList.contains("open")) { closeAll(true); return; }
         if (overlays.launcherPanel.classList.contains("open") || overlays.folderSheet.classList.contains("open")) { closeAll(true); return; }
         if (overlays.sheet.classList.contains("open")) { closeAll(true); return; }
@@ -5489,7 +5517,7 @@
             '<div class="list-row"><div class="grow"><b>Formato de apps</b></div><span class="val">.mzp</span></div>' +
             '<div class="list-row"><div class="grow"><b>Ambiente de testes</b></div><span class="val">QEMU ARM64 virt</span></div></div>';
         },
-        /* Vistas mínimas (protótipo v33): os apps novos da suíte v0.3 e os
+        /* Vistas mínimas (protótipo v34): os apps novos da suíte v0.3 e os
            existentes sem vista. O launcher é o entregável aqui — cada app
            abre com o seu resumo da spec (docs/NATIVE_APPS.md v0.3) e a
            interface completa chega com os apps nativos do Andar 6. */
@@ -5513,7 +5541,7 @@
         },
         sysupdate: function () {
           return '<div class="card raised"><h4>Atualização do sistema</h4><p>Verifica, baixa e prepara a atualização do firmware. A instalação é só pelo Maze Recovery, em slots A/B assinados.</p>' +
-            '<div class="list-row"><div class="grow"><b>Versão atual</b></div><span class="val">build 33</span></div>' +
+            '<div class="list-row"><div class="grow"><b>Versão atual</b></div><span class="val">build 34</span></div>' +
             '<div class="list-row"><div class="grow"><b>Nova versão</b></div><span class="val">nenhuma</span></div></div>' +
             '<p class="kbd-hint">Protótipo: o preparo de update é simulado — a instalação real é Recovery-only.</p>';
         },
@@ -6149,7 +6177,7 @@
           '<div class="card raised"><h4>Atualização do sistema</h4>' +
           row("i-flip", "Verificar atualização", "busca a versão mais recente publicada e aplica sem desinstalar", '<button class="mini-btn raised-sm" id="sysSetUpdate">Verificar atualização</button>') +
           row("i-download", "Atualização do sistema", "versão atual, nova versão, download e instalação pelo Recovery", '<button class="mini-btn raised-sm" id="setSysUpdateRow">Abrir</button>') +
-          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 33 · 1080×2400 (20:9)</span></div></div></div>' +
+          '<div class="list-row"><span class="set-icon"><svg width="19" height="19"><use href="#i-maze"/></svg></span><div class="grow"><b>Versão da interface</b><span id="sysVersionLine">build 34 · 1080×2400 (20:9)</span></div></div></div>' +
           '<div class="card raised"><h4>Sistema</h4>' +
           row("i-gear", "Sobre o Maze OS", "Fase 0 · kernel Linux 6.12 LTS ARM64", '<span class="val">Detalhes</span>') +
           row("i-box", "HAL de hardware", "Qualcomm · Exynos · MediaTek · Kirin · UNISOC", '<span class="val">5 famílias</span>') +
@@ -7778,12 +7806,12 @@
         bootTimer = setTimeout(finishBoot, 2600);
       }
 
-      /* ---------- Rotas (v31): Status x Interface ----------
+      /* ---------- Rotas (v31, Apps em v34): Status x Interface x Apps ----------
          Sem parâmetro, abre a tela de escolha. ?route=status vai direto
          para o Status; ?route=interface pula a escolha e segue o fluxo
-         normal (boot, tela de bloqueio, tela inicial). A escolha pode
-         ser reaberta pela tela de bloqueio ("Trocar de rota") ou
-         recarregando a página sem o parâmetro. */
+         normal (boot, tela de bloqueio, tela inicial); ?route=apps abre
+         direto a tela de Apps. A escolha pode ser reaberta pela tela de
+         bloqueio ("Trocar de rota") ou recarregando a página sem o parâmetro. */
       var routeEl = $("#routeScreen");
       function showRouteChoice() { if (routeEl) routeEl.classList.add("show"); }
       function hideRouteChoice() { if (routeEl) routeEl.classList.remove("show"); }
@@ -7794,6 +7822,8 @@
         window.location.replace("./maze-status.html");
       } else if (routeParam === "interface") {
         playBoot();
+      } else if (routeParam === "apps") {
+        enterApps();
       } else {
         showRouteChoice();
       }
@@ -7801,10 +7831,47 @@
       if (routeStatusBtn) routeStatusBtn.addEventListener("click", function () { window.location.href = "./maze-status.html"; });
       var routeInterfaceBtn = $("#routeInterfaceBtn");
       if (routeInterfaceBtn) routeInterfaceBtn.addEventListener("click", enterInterface);
+      var routeAppsBtn = $("#routeAppsBtn");
+      if (routeAppsBtn) routeAppsBtn.addEventListener("click", enterApps);
       var lockRouteBtn = $("#lockRouteBtn");
       if (lockRouteBtn) lockRouteBtn.addEventListener("click", showRouteChoice);
       window.__mazeShowRoute = showRouteChoice;
       window.__mazeEnterInterface = enterInterface;
+
+      /* ---------- Rota Apps (v34): índice da suíte ----------
+         Tela de nível superior a partir da escolha de rota: os 28 apps da
+         suíte v0.3 em ordem, um por linha, cada um com o desenho do Figma
+         que o cobre (docs/FIGMA_SCREENS.md §2; Launcher §1.3, Teclado
+         §1.12, Saúde §4). Toque no Maze Homescreen volta ao launcher
+         rodando; toque em qualquer outro app abre sua vista mínima
+         existente (openApp) — os apps em si não são construídos aqui.
+         A rota assenta o aparelho no estado desbloqueado, sem a animação
+         de boot: esconde o boot e a tela de bloqueio. Sair da rota
+         restaura o bloqueio, para o fluxo da Interface seguir normal
+         (playBoot exige a senha alfanumérica no primeiro desbloqueio). */
+      function renderAppsRoute() {
+        var box = $("#appsRouteList"); if (!box) return;
+        box.innerHTML = "";
+        APPS.filter(function (a) { return a.cat === "suite"; }).forEach(function (a, i) {
+          var sub = "Figma " + a.figma + (a.figmaNote ? " · " + a.figmaNote : "");
+          var row = document.createElement("div");
+          row.className = "list-row apps-row";
+          row.setAttribute("role", "button"); row.setAttribute("tabindex", "0");
+          row.innerHTML = '<span class="tile raised-sm apps-tile"><svg width="21" height="21"><use href="#' + a.icon + '"/></svg></span>' +
+            '<div class="grow"><b>' + (i + 1) + ". " + a.name + '</b><span>' + sub + '</span></div><span class="chev">›</span>';
+          row.addEventListener("click", function () { openApp(a.id); });
+          row.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openApp(a.id); } });
+          box.appendChild(row);
+        });
+      }
+      function settlePhone() { bootEl.classList.add("hidden"); lockEl.classList.add("gone"); }
+      function unsettlePhone() { lockEl.classList.remove("gone"); }
+      function enterApps() { hideRouteChoice(); settlePhone(); renderAppsRoute(); openOverlay("apps"); }
+      function exitApps() { closeAll(true); unsettlePhone(); showRouteChoice(); }
+      var appsBackBtn = $("#appsBackBtn");
+      if (appsBackBtn) appsBackBtn.addEventListener("click", exitApps);
+      window.__mazeEnterApps = enterApps;
+      window.__mazeExitApps = exitApps;
 
       /* ---------- Desligar / reiniciar ---------- */
       function showShutdown(next) {
