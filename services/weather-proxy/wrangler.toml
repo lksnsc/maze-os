@@ -1,8 +1,0 @@
-name = "maze-weather-proxy"
-main = "src/index.js"
-compatibility_date = "2026-12-04"
-workers_dev = true
-
-# Segredo (NUNCA neste arquivo nem no código do cliente):
-#   wrangler secret put OWM_API_KEY
-# Use a chave NOVA do OpenWeatherMap (a antiga foi comprometida).
